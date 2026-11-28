@@ -1,0 +1,99 @@
+export const metadata = {
+  title: "The Nether and the End",
+  description: "Minecraft-GPT's road from diamonds to the dragon: the portal, the fortress, the eyes of ender, the stronghold and the fight. Written, and still being tested.",
+};
+
+# The Nether and the End
+
+<p className="lede">After the diamonds, the bot's ladder goes on: a portal, the Nether, a stronghold, the dragon. This part is written and still being tested.</p>
+
+<p className="note"><strong>Where this stands.</strong> The plan below is in the code, and its arithmetic is covered by tests: the shape of the portal frame, finding the stronghold from two throws, the order of the milestones. No part of this road has been played through in a real game yet. Expect it to get stuck. The parts that work in real games are everything up to the diamonds.</p>
+
+## How it gets this far
+
+You don't switch it on. It's the next part of [its own life](/docs/own-life/): once all of the ladder before it is done, including the full diamond armor, the bot starts on these milestones by itself.
+
+Each milestone is done in the world it belongs to. In the Nether or the End the bot works only on what can be done there; the rest of its list waits.
+
+## The road
+
+<div className="table-wrap">
+<table>
+  <thead>
+    <tr><th>Milestone</th><th>What it takes</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Flint and steel</td><td>Iron, and flint from digging gravel.</td></tr>
+    <tr><td>A Nether portal</td><td>A diamond pickaxe, a water bucket and 10 obsidian.</td></tr>
+    <tr><td>A trip to the Nether</td><td>A shield, a diamond sword and a diamond chestplate first.</td></tr>
+    <tr><td>A Nether fortress</td><td>Found by its nether bricks.</td></tr>
+    <tr><td>Blaze rods</td><td>8 of them, for 16 eyes.</td></tr>
+    <tr><td>Ender pearls</td><td>16, from endermen.</td></tr>
+    <tr><td>Eyes of ender</td><td>Crafted back in the overworld.</td></tr>
+    <tr><td>The stronghold</td><td>Found by throwing eyes.</td></tr>
+    <tr><td>The End portal</td><td>An eye in every empty frame.</td></tr>
+    <tr><td>A trip to the End</td><td>Full diamond armor and 64 blocks to build with.</td></tr>
+    <tr><td>The dragon</td><td>The fight.</td></tr>
+    <tr><td>Home from the End</td><td>Out through the exit portal.</td></tr>
+  </tbody>
+</table>
+</div>
+
+## The portal
+
+The bot needs 10 obsidian for the smallest frame: 2 wide and 3 tall inside, with no corner blocks.
+
+- It mines obsidian it can see, if that obsidian stands on solid ground and not over a lava pool.
+- With none in sight it makes some: it pours its water bucket beside a lava source, waits for the lava to turn, and takes the water back.
+- With no lava in sight either, it makes a mining trip to look for some.
+
+It builds the frame on a flat open spot a few blocks from its shelter, lights it with flint and steel, and tells you where it is. It remembers both ends of the portal, and relights one that has gone out.
+
+## In the Nether
+
+Before it goes it packs flint and steel, blocks to bridge with, and a gold helmet if it has the gold. The helmet stays on in the Nether, so piglins leave it alone. It never hits piglins, zombified piglins or endermen first.
+
+- **The fortress.** It looks for nether bricks around it. With none in sight it explores in long legs.
+- **Blaze rods.** It stands near a blaze spawner and fights the blazes that come close. Hurt, it backs off and eats before going back.
+- **The way home** is the portal it came through.
+
+## Pearls and eyes
+
+Ender pearls come from endermen in the overworld, by night as well as by day. With a lot of gold to spare it also barters with piglins for a few more.
+
+An eye of ender is one pearl and one blaze powder. It makes 16: twelve for the frame, and spares for the throws that break.
+
+## Finding the stronghold
+
+An eye of ender, thrown, flies toward the stronghold. The bot uses that the way a player does:
+
+1. It throws an eye and notes the direction it flew.
+2. It walks about 120 blocks to the side and throws another.
+3. Each throw is a line on the map. Where the two lines cross is its guess.
+4. It walks to the crossing and throws again. An eye that goes down into the ground means the stronghold is below.
+
+There it digs down in stages, looking for the portal's frame at each depth, then follows the stone bricks to the portal room. If it finds nothing, it forgets the guess and starts again.
+
+In the portal room it puts an eye in every empty frame block. It doesn't start with fewer eyes than there are empty frames.
+
+## The dragon
+
+It goes in with full diamond armor, its best sword and 64 blocks.
+
+- **Getting to the island.** It bridges to the middle with the blocks it carries.
+- **The crystals.** It shoots them only if it already carries a bow and arrows. It doesn't make those itself yet, and it doesn't climb the pillars.
+- **The fight.** It waits near the middle of the island and hits the dragon's head when the dragon comes down. It moves out of the dragon's breath and eats when its health gets low.
+- **The void.** It only steps onto end stone, obsidian or bedrock.
+
+When the dragon is dead it tells you, leaves through the exit portal and comes out at home, by its bed.
+
+If it dies in the End, the things it dropped there are given up; it walks back to the stronghold and goes in again. If it dies in the Nether, it goes back through its portal for its things.
+
+## What it can't do yet
+
+- Make a bow and arrows for the crystals.
+- Deal with caged crystals or climb the pillars.
+- Use beds, potions or a water bucket in the fight.
+- Go to the Nether or the End on your order: there's no command for it, only the ladder.
+
+<p className="note">This road is in the bot's code in <a href="https://github.com/TravnikovDev/Minecraft-GPT/tree/master/src/skills/endgame">src/skills/endgame</a>.</p>

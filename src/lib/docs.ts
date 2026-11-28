@@ -22,9 +22,15 @@ export const DOCS: DocEntry[] = [
     ready: true,
   },
   {
-    slug: "commands",
-    title: "Command reference",
-    blurb: "Everything you can ask it to do, with example phrases.",
+    slug: "own-life",
+    title: "Its own life",
+    blurb: "What it does left alone: the ladder of milestones from wooden tools to diamonds.",
+    ready: true,
+  },
+  {
+    slug: "home",
+    title: "Home and buildings",
+    blurb: "The shelter, the stone house, chests, lighting, the farm and the bridge.",
     ready: true,
   },
   {
@@ -34,46 +40,40 @@ export const DOCS: DocEntry[] = [
     ready: true,
   },
   {
-    slug: "own-life",
-    title: "Its own life",
-    blurb: "The ladder of milestones from wooden tools to diamonds.",
-    ready: false,
-  },
-  {
-    slug: "home",
-    title: "Home and buildings",
-    blurb: "The shelter, the stone house, chests, lighting, the farm and the bridge.",
-    ready: false,
-  },
-  {
     slug: "survival",
     title: "Survival and reflexes",
     blurb: "Creepers, drowning, falling gravel, food, armor, and getting its things back after a death.",
-    ready: false,
-  },
-  {
-    slug: "day-planner",
-    title: "The day planner",
-    blurb: "Its diary, how the model plans a day, and the monthly spending cap.",
-    ready: false,
+    ready: true,
   },
   {
     slug: "roles",
     title: "Companion jobs",
     blurb: "Guard, farmer, miner, hauler and builder.",
-    ready: false,
+    ready: true,
+  },
+  {
+    slug: "day-planner",
+    title: "The day planner",
+    blurb: "Its diary, how the model plans a day, and the monthly spending cap.",
+    ready: true,
   },
   {
     slug: "nether-and-end",
     title: "The Nether and the End",
-    blurb: "The road to the dragon. Still in testing.",
-    ready: false,
+    blurb: "The road from diamonds to the dragon. Written, and still being tested.",
+    ready: true,
+  },
+  {
+    slug: "commands",
+    title: "Command reference",
+    blurb: "Everything you can ask it to do, with example phrases.",
+    ready: true,
   },
   {
     slug: "architecture",
     title: "How it's built",
     blurb: "For contributors: tasks, reflexes, verified actions, and adding a command.",
-    ready: false,
+    ready: true,
   },
 ];
 

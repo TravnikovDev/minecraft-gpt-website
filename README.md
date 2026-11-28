@@ -44,8 +44,7 @@ src/
 │   └── docs/
 │       ├── layout.tsx        # Top bar, the list of docs, the page
 │       ├── page.tsx          # Docs front page
-│       ├── getting-started/  # page.mdx
-│       ├── talking/          # page.mdx
+│       ├── <slug>/           # One folder per page: page.mdx
 │       ├── mining/           # page.mdx, with the mine explorer
 │       └── commands/         # page.tsx, from src/content/commands.json
 ├── components/

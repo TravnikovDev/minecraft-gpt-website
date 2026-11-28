@@ -23,6 +23,7 @@ const FEATURES: Feature[] = [
     iconColor: "text-[#3BABE7]",
     title: "Lives its own life",
     text: "Left alone, it works up a ladder of milestones: wooden tools, a shelter, a bed, a farm, a mine, iron, diamonds.",
+    href: "/docs/own-life/",
   },
   {
     icon: FaComments,
@@ -43,24 +44,28 @@ const FEATURES: Feature[] = [
     iconColor: "text-[#E7A83B]",
     title: "Builds and keeps a home",
     text: "A shelter before the first night, then a stone house, chests, torches, a wheat field and a bridge.",
+    href: "/docs/home/",
   },
   {
     icon: RiShieldFill,
     iconColor: "text-[#F2F2F2]",
     title: "Stays alive",
     text: "Backs away from creepers, swims up for air, digs out of gravel, eats, wears armor, and goes back for its things after a death.",
+    href: "/docs/survival/",
   },
   {
     icon: FaBriefcase,
     iconColor: "text-[#E7A83B]",
     title: "Takes a job",
     text: "Make it your guard, farmer, miner, hauler or builder. It keeps the job until you say it's off duty.",
+    href: "/docs/roles/",
   },
   {
     icon: FaCalendarAlt,
     iconColor: "text-[#3BABE7]",
     title: "Plans its day",
     text: "It keeps a diary, and an AI model plans each day from it. You set a monthly spending cap it can't pass.",
+    href: "/docs/day-planner/",
   },
 ];
 
