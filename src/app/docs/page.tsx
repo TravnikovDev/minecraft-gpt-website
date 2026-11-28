@@ -14,7 +14,7 @@ export default function DocsIndex(): React.JSX.Element {
       <h1>Docs</h1>
       <p className="lede">How to run the bot, how to talk to it, and how it does what it does.</p>
 
-      <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-5" style={{ marginTop: "1.8em" }}>
+      <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-5" style={{ marginTop: "1.8em" }}>
         {DOCS.filter((doc) => doc.ready).map((doc) => (
           <Link
             key={doc.slug}
@@ -29,7 +29,7 @@ export default function DocsIndex(): React.JSX.Element {
       </div>
 
       <h2>Still to be written</h2>
-      <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-5">
+      <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-5">
         {DOCS.filter((doc) => !doc.ready).map((doc) => (
           <div key={doc.slug} className="bg-[#232B2B] pixel-border p-5 opacity-60">
             <span className="block font-minecraft text-2xl text-gray-200 mb-1">

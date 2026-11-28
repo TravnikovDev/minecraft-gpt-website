@@ -142,6 +142,12 @@ button:focus-visible {
 .video-card {
   width: 220px;
 }
+/* Wide screens: the cards fill a five-column grid */
+@media (min-width: 1024px) {
+  .video-card {
+    width: auto;
+  }
+}
 
 @media (max-width: 480px) {
   .video-card {
@@ -426,6 +432,13 @@ button:focus-visible {
   padding: 4px 4px 10px;
   scrollbar-width: thin;
 }
+/* With room for them, all the steps are in view: two rows instead of a row to scroll */
+@media (min-width: 900px) {
+  .mine-steps {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+}
 .mine-steps button {
   flex: 0 0 auto;
   display: inline-flex;
@@ -463,6 +476,11 @@ button:focus-visible {
 @media (min-width: 1180px) {
   .mine-main {
     grid-template-columns: minmax(0, 1fr) 340px;
+  }
+  /* The map stays in view while longer notes beside it are read */
+  .mine-stage {
+    position: sticky;
+    top: 16px;
   }
 }
 .mine-stage {

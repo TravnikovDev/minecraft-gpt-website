@@ -1,0 +1,265 @@
+<!doctype html>
+<!--
+  The picture shown when a link to the site is shared (public/images/share.png), 1200 x 630.
+  It is a screenshot of this page; the README has the command.
+  The scene on the right is drawn from the ROWS map below: one letter is one block.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=block" rel="stylesheet" />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: #1d1f21;
+        color: #ededed;
+        font-family: "VT323", monospace;
+      }
+      .wrap {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+      }
+      .dirt {
+        position: absolute;
+        inset: 0;
+        background: url(../public/images/dirt-bg.png);
+        opacity: 0.16;
+      }
+      .text {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 710px;
+        height: 630px;
+        padding: 54px 40px 0 60px;
+      }
+      .tag {
+        display: inline-block;
+        background: #e7a83b;
+        color: #1d1f21;
+        font-size: 30px;
+        line-height: 1;
+        padding: 7px 16px 8px;
+        box-shadow: 0 0 0 3px #000;
+      }
+      h1 {
+        font-size: 104px;
+        line-height: 0.9;
+        white-space: nowrap;
+        font-weight: 400;
+        color: #7daf2b;
+        margin-top: 34px;
+        text-shadow: 5px 5px 0 #000;
+      }
+      h2 {
+        font-size: 50px;
+        line-height: 1.02;
+        font-weight: 400;
+        color: #f2f2f2;
+        margin-top: 26px;
+        text-shadow: 3px 3px 0 #000;
+      }
+      h2 b {
+        font-weight: 400;
+        color: #e7a83b;
+      }
+      .chat {
+        position: absolute;
+        left: 60px;
+        bottom: 96px;
+        width: 590px;
+        background: rgba(0, 0, 0, 0.62);
+        box-shadow: 0 0 0 3px #000;
+        padding: 14px 20px 16px;
+        font-size: 32px;
+        line-height: 1.18;
+      }
+      .chat .you {
+        color: #7daf2b;
+      }
+      .chat .bot {
+        color: #e7a83b;
+      }
+      .site {
+        position: absolute;
+        left: 60px;
+        bottom: 38px;
+        font-size: 32px;
+        color: #b9bdb6;
+      }
+      .scene {
+        position: absolute;
+        right: 0;
+        top: 0;
+        width: 490px;
+        height: 630px;
+        box-shadow: -5px 0 0 #000;
+      }
+      .c {
+        position: absolute;
+        width: 35px;
+        height: 35px;
+      }
+      .solid {
+        box-shadow:
+          inset -4px -4px 0 rgba(0, 0, 0, 0.22),
+          inset 4px 4px 0 rgba(255, 255, 255, 0.07);
+      }
+      .star {
+        position: absolute;
+        left: 15px;
+        top: 15px;
+        width: 5px;
+        height: 5px;
+        background: #dfe7ee;
+      }
+      .torch {
+        position: absolute;
+        left: 14px;
+        top: 9px;
+        width: 8px;
+        height: 18px;
+        background: #6e5031;
+      }
+      .torch::before {
+        content: "";
+        position: absolute;
+        left: -2px;
+        top: -6px;
+        width: 12px;
+        height: 11px;
+        background: #ffd45c;
+        box-shadow:
+          0 0 0 3px rgba(255, 170, 40, 0.35),
+          0 0 22px 12px rgba(255, 180, 60, 0.28);
+      }
+      .ore {
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(var(--o), var(--o)) 7px 8px / 8px 8px no-repeat,
+          linear-gradient(var(--o), var(--o)) 20px 6px / 7px 7px no-repeat,
+          linear-gradient(var(--o), var(--o)) 13px 19px / 8px 8px no-repeat,
+          linear-gradient(var(--o), var(--o)) 24px 22px / 6px 6px no-repeat;
+      }
+      .eye {
+        position: absolute;
+        top: 13px;
+        width: 8px;
+        height: 8px;
+        background: #1d1f21;
+      }
+      .eye.l {
+        left: 6px;
+      }
+      .eye.r {
+        right: 6px;
+      }
+      .soil {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 22px;
+        background: #866043;
+        box-shadow: inset -4px -4px 0 rgba(0, 0, 0, 0.22);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="dirt"></div>
+      <div class="text">
+        <span class="tag">Open source</span>
+        <h1>Minecraft-GPT</h1>
+        <h2>An AI companion that<br /><b>lives in your Minecraft world</b></h2>
+      </div>
+      <div class="chat">
+        <div><span class="you">&lt;You&gt;</span> what are you doing?</div>
+        <div><span class="bot">&lt;Minecraft-GPT&gt;</span> Digging my mine.</div>
+      </div>
+      <div class="site">minecraft-gpt.com</div>
+      <div class="scene" id="scene"></div>
+    </div>
+    <script>
+      // A cut through the ground: the shelter, the stairs down from it, a tunnel and the bot at the ore.
+      // . sky   * star   P planks   W door   i inside the shelter   t torch inside
+      // G grass   D dirt   S stone   (space) dug out   T torch in the mine
+      // C coal   I iron   M diamond   A gold   L lava   B the bot's head   b its body
+      const ROWS = [
+        "..............",
+        ".......*....*.",
+        ".PPPPP....*...",
+        ".PtiiW........",
+        ".PiiiW...*....",
+        "GGG  GGGGGGGGG",
+        "DDDD TDDDDDDDD",
+        "DDDDD  DDDDDDD",
+        "SSSSSS  SSSSSS",
+        "SSCSSSS TSSSSS",
+        "SCCSSSSS  SSSM",
+        "SSSSSSSSS  TBM",
+        "SSSSSSSSSS  bS",
+        "SSSSIISSSSSSSS",
+        "SSSSSISSSSSASS",
+        "SSSSSSSSSSAASS",
+        "LLSSSSSSCSSSSS",
+        "LLLLSSSSCCSSSS",
+      ];
+      const CELL = 35;
+      const STONE = "#4a4e51";
+      const DUG = "#17191a";
+      const SKY = "#141c26";
+      const INSIDE = "#4a3a26";
+      const COLOR = {
+        ".": SKY,
+        "*": SKY,
+        P: "#a9743f",
+        W: "#6e5031",
+        i: INSIDE,
+        t: INSIDE,
+        G: "#5d7c15",
+        D: "#866043",
+        S: STONE,
+        " ": DUG,
+        T: DUG,
+        C: STONE,
+        I: STONE,
+        M: STONE,
+        A: STONE,
+        L: "#e2632a",
+        B: "#cfd3d6",
+        b: "#3babe7",
+      };
+      const ORE = { C: "#1b1c1d", I: "#d9a27c", M: "#5fe0d8", A: "#f0c948" };
+      const INNER = {
+        "*": '<i class="star"></i>',
+        T: '<i class="torch"></i>',
+        t: '<i class="torch"></i>',
+        B: '<i class="eye l"></i><i class="eye r"></i>',
+        G: '<i class="soil"></i>',
+      };
+      const scene = document.getElementById("scene");
+      ROWS.forEach((row, y) => {
+        [...row].forEach((ch, x) => {
+          const cell = document.createElement("div");
+          cell.className = "PGDSWCIMAL".includes(ch) ? "c solid" : "c";
+          cell.style.left = `${x * CELL}px`;
+          cell.style.top = `${y * CELL}px`;
+          cell.style.background = COLOR[ch];
+          cell.innerHTML = ORE[ch] ? `<i class="ore" style="--o:${ORE[ch]}"></i>` : (INNER[ch] ?? "");
+          scene.appendChild(cell);
+        });
+      });
+    </script>
+  </body>
+</html>

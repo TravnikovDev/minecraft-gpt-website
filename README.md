@@ -36,7 +36,9 @@ Open [http://localhost:3000](http://localhost:3000).
 ```
 src/
 ├── app/
-│   ├── layout.tsx            # Fonts and page metadata
+│   ├── layout.tsx            # Fonts, page metadata and the share tags
+│   ├── icon.svg, apple-icon.png, favicon.ico   # The site's icon: the bot's head
+│   ├── sitemap.ts, robots.ts # sitemap.xml and robots.txt
 │   ├── page.tsx              # The landing page
 │   ├── globals.css           # Palette, pixel-style utilities, docs and mine explorer styles
 │   └── docs/
@@ -52,7 +54,8 @@ src/
 ├── content/commands.json     # Generated, see below
 └── lib/                      # Site addresses and the list of docs
 scripts/sync-commands.mjs     # Writes src/content/commands.json
-public/images/                # Backgrounds, avatars, video thumbnails
+scripts/share-image.html      # The page the share picture is a screenshot of
+public/images/                # Backgrounds, avatars, video thumbnails, the share picture
 ```
 
 ## Docs
@@ -78,6 +81,18 @@ The step-by-step block map on the mining page is plain canvas code:
 - `src/components/mine/steps.ts`: the steps, their texts and their block maps. The numbers are the ones in the bot's `src/skills/mine.ts`; update both together.
 - `src/components/mine/explorer.ts`: drawing and controls, mounted into an element.
 - Its colours are the `--m-*` variables of the `.mine` rule in `globals.css`.
+
+## The share picture and the icon
+
+`public/images/share.png` (1200 x 630) is what a shared link shows. It is a screenshot of `scripts/share-image.html`; the scene on its right is drawn from a small block map in that file. After changing the page, take the screenshot again with Chrome or Chromium:
+
+```bash
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --virtual-time-budget=6000 --screenshot=public/images/share.png "file://$PWD/scripts/share-image.html"
+```
+
+Every page uses the same picture with its own title and description (`src/app/layout.tsx`).
+
+The icon is `src/app/icon.svg`, an 8 x 8 drawing. `apple-icon.png` (180 x 180) and `favicon.ico` (48 x 48) are the same drawing; remake them when it changes.
 
 ## Styling
 

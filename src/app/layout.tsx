@@ -27,6 +27,14 @@ const plexMono = IBM_Plex_Mono({
 const DESCRIPTION =
   "An open-source AI companion for Minecraft. It joins your world as a player, takes orders in chat, and left alone lives its own life: a shelter, a mine, a farm, iron, diamonds.";
 
+// The picture shown with a shared link; made from scripts/share-image.html
+const SHARE_IMAGE = {
+  url: "/images/share.png",
+  width: 1200,
+  height: 630,
+  alt: "Minecraft-GPT: an AI companion that lives in your Minecraft world. A cut through the ground shows the bot's shelter, the stairs down and the bot at the ore.",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
@@ -36,18 +44,19 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   keywords: "minecraft, bot, AI, GPT, companion, mineflayer, open source",
   authors: [{ name: "Roman Travnikov" }],
+  // Each page's own address, relative to the site
+  alternates: { canonical: "./" },
+  // Title and description are left out here: every page's own are used
   openGraph: {
-    title: "Minecraft-GPT: an AI companion for Minecraft",
-    description: DESCRIPTION,
-    url: SITE_URL,
     siteName: "Minecraft-GPT",
     locale: "en_US",
     type: "website",
+    url: "./",
+    images: [SHARE_IMAGE],
   },
   twitter: {
-    card: "summary",
-    title: "Minecraft-GPT: an AI companion for Minecraft",
-    description: DESCRIPTION,
+    card: "summary_large_image",
+    images: [SHARE_IMAGE],
   },
 };
 

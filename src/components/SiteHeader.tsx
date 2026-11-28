@@ -19,7 +19,7 @@ const SiteHeader = (): React.JSX.Element => (
         <Link href="/" className="text-2xl font-bold text-[#7DAF2B]">
           Minecraft<span className="text-[#E7A83B]">-GPT</span>
         </Link>
-        <span className="hidden md:flex space-x-6">
+        <span className="hidden md:flex space-x-7 text-xl">
           {NAV_LINKS.map((link) => (
             <a key={link.label} href={link.href} className="hover:text-[#7DAF2B] transition">
               {link.label}

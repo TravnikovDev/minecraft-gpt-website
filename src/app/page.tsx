@@ -110,7 +110,7 @@ const BUTTON =
 const FeatureCard = ({ feature }: { feature: Feature }): React.JSX.Element => {
   const Icon = feature.icon;
   return (
-    <div className="flex-shrink-0 w-[270px] sm:w-[300px]">
+    <div className="flex-shrink-0 w-[270px] sm:w-[300px] lg:w-[270px]">
       <div className="bg-[#232B2B] p-6 pixel-border h-full flex flex-col">
         <div className="bg-[#5D7C15] w-16 h-16 flex items-center justify-center mb-4 mx-auto pixel-border">
           <Icon size={36} className={feature.iconColor} />
@@ -175,11 +175,15 @@ const MinecraftBotLanding = (): React.JSX.Element => (
         <h2 className="text-3xl font-bold mb-12 text-center text-[#E7A83B]">What it does today</h2>
 
         <div className="relative">
-          <div className="absolute left-0 top-0 bottom-0 w-12 bg-gradient-to-r from-[#2F2F2F] to-transparent z-10 pointer-events-none"></div>
-          <div className="absolute right-0 top-0 bottom-0 w-12 bg-gradient-to-l from-[#2F2F2F] to-transparent z-10 pointer-events-none"></div>
+          <div className="lg:hidden absolute left-0 top-0 bottom-0 w-12 bg-gradient-to-r from-[#2F2F2F] to-transparent z-10 pointer-events-none"></div>
+          <div className="lg:hidden absolute right-0 top-0 bottom-0 w-12 bg-gradient-to-l from-[#2F2F2F] to-transparent z-10 pointer-events-none"></div>
           <RailButtons railId="features-rail" what="capabilities" />
 
-          <div id="features-rail" className="flex overflow-x-auto pb-8 hide-scrollbar space-x-6">
+          {/* A row to swipe on small screens; on wide ones every card is in view, four to a row */}
+          <div
+            id="features-rail"
+            className="flex overflow-x-auto pb-8 hide-scrollbar gap-6 lg:flex-wrap lg:justify-center lg:overflow-visible"
+          >
             {FEATURES.map((feature) => (
               <FeatureCard key={feature.title} feature={feature} />
             ))}
@@ -208,11 +212,14 @@ const MinecraftBotLanding = (): React.JSX.Element => (
         </p>
 
         <div className="relative">
-          <div className="absolute left-0 top-0 bottom-0 w-12 bg-gradient-to-r from-[#1D1F21] to-transparent z-10 pointer-events-none"></div>
-          <div className="absolute right-0 top-0 bottom-0 w-12 bg-gradient-to-l from-[#1D1F21] to-transparent z-10 pointer-events-none"></div>
+          <div className="lg:hidden absolute left-0 top-0 bottom-0 w-12 bg-gradient-to-r from-[#1D1F21] to-transparent z-10 pointer-events-none"></div>
+          <div className="lg:hidden absolute right-0 top-0 bottom-0 w-12 bg-gradient-to-l from-[#1D1F21] to-transparent z-10 pointer-events-none"></div>
           <RailButtons railId="videos-rail" what="videos" />
 
-          <div id="videos-rail" className="flex overflow-x-auto pb-8 hide-scrollbar space-x-6">
+          <div
+            id="videos-rail"
+            className="flex overflow-x-auto pb-8 hide-scrollbar gap-6 lg:grid lg:grid-cols-5 lg:gap-5 lg:overflow-visible"
+          >
             {VIDEOS.map((video) => (
               <div key={video.title} className="flex-shrink-0 video-card">
                 <div className="bg-[#232B2B] overflow-hidden pixel-border flex flex-col h-full">
@@ -224,7 +231,7 @@ const MinecraftBotLanding = (): React.JSX.Element => (
                     </div>
                     <div className={`absolute top-2 left-2 text-xs px-2 py-1 pixel-border ${video.tagClass}`}>{video.tag}</div>
                   </div>
-                  <div className="p-4 mt-auto">
+                  <div className="p-4">
                     <h3 className="text-lg font-bold text-[#7DAF2B]">{video.title}</h3>
                     <p className="text-sm text-gray-300 mt-1">{video.text}</p>
                   </div>
