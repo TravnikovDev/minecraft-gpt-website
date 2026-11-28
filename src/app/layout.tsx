@@ -1,33 +1,53 @@
 import type { Metadata } from "next";
-import { VT323 } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans, VT323 } from "next/font/google";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
+// The pixel font: headings, navigation, labels and the whole landing page
 const vt323 = VT323({
   weight: "400",
   variable: "--font-vt323",
   subsets: ["latin"],
 });
 
+// Running text in the docs
+const plexSans = IBM_Plex_Sans({
+  weight: ["400", "500", "600"],
+  variable: "--font-body",
+  subsets: ["latin"],
+});
+
+// Code and settings in the docs
+const plexMono = IBM_Plex_Mono({
+  weight: ["400", "500"],
+  variable: "--font-code",
+  subsets: ["latin"],
+});
+
+const DESCRIPTION =
+  "An open-source AI companion for Minecraft. It joins your world as a player, takes orders in chat, and left alone lives its own life: a shelter, a mine, a farm, iron, diamonds.";
+
 export const metadata: Metadata = {
-  title: "Minecraft-GPT — AI Minecraft Bot",
-  description:
-    "An advanced open-source Minecraft bot powered by GPT that accepts commands through chat and automates building, mining, farming, and combat",
-  keywords: "minecraft, bot, automation, AI, GPT, gaming, mineflayer",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Minecraft-GPT: an AI companion for Minecraft",
+    template: "%s | Minecraft-GPT",
+  },
+  description: DESCRIPTION,
+  keywords: "minecraft, bot, AI, GPT, companion, mineflayer, open source",
   authors: [{ name: "Roman Travnikov" }],
   openGraph: {
-    title: "Minecraft-GPT — AI Minecraft Bot",
-    description:
-      "Open-source Minecraft automation powered by GPT: chat commands for building, mining, farming, and combat",
-    url: "https://travnikovdev.github.io/minecraft-gpt-website/",
+    title: "Minecraft-GPT: an AI companion for Minecraft",
+    description: DESCRIPTION,
+    url: SITE_URL,
     siteName: "Minecraft-GPT",
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary",
-    title: "Minecraft-GPT — AI Minecraft Bot",
-    description:
-      "Open-source Minecraft automation powered by GPT: chat commands for building, mining, farming, and combat",
+    title: "Minecraft-GPT: an AI companion for Minecraft",
+    description: DESCRIPTION,
   },
 };
 
@@ -35,12 +55,10 @@ export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
-}>) {
+}>): React.JSX.Element {
   return (
     <html lang="en">
-      <body className={`${vt323.variable} antialiased`}>
-        {children}
-      </body>
+      <body className={`${vt323.variable} ${plexSans.variable} ${plexMono.variable} antialiased`}>{children}</body>
     </html>
   );
 }

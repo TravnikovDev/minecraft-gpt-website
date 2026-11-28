@@ -1,0 +1,1149 @@
+[
+  {
+    "name": "GoToPlayer",
+    "title": "Go to player",
+    "summary": "When user asks the bot to go to a player, the bot will navigate to the player's location.",
+    "examples": [
+      "Go to player Steve",
+      "Head towards Alex",
+      "Move to player Notch",
+      "Come to papa",
+      "Come here"
+    ],
+    "parameters": [
+      {
+        "name": "player_name",
+        "optional": true,
+        "text": "The name of the player to go to."
+      },
+      {
+        "name": "closeness",
+        "optional": true,
+        "text": "How close to get to the player."
+      }
+    ]
+  },
+  {
+    "name": "GoToCoordinates",
+    "title": "Go to coordinates",
+    "summary": "When user asks the bot to go to specific coordinates, the bot will navigate to the specified position.",
+    "examples": [
+      "Go to coordinates x=100, y=64, z=-200",
+      "Navigate to position 100, 64, -200"
+    ],
+    "parameters": [
+      {
+        "name": "x",
+        "optional": false,
+        "text": ""
+      },
+      {
+        "name": "y",
+        "optional": false,
+        "text": ""
+      },
+      {
+        "name": "z",
+        "optional": false,
+        "text": ""
+      }
+    ]
+  },
+  {
+    "name": "GoToNamedLocation",
+    "title": "Go to named location",
+    "summary": "When user asks the bot to go to a specific location, the bot will navigate to the specified place. The bot can go to the base, basement, crafting table, furnace, chest, or mine.",
+    "examples": [
+      "Go to the basement",
+      "Go to the crafting table",
+      "Go to the furnace",
+      "Go to the chest",
+      "Go to the mine"
+    ],
+    "parameters": [
+      {
+        "name": "targetName",
+        "optional": false,
+        "text": ""
+      }
+    ]
+  },
+  {
+    "name": "FollowPlayer",
+    "title": "Follow player",
+    "summary": "When user asks the bot to follow a player, the bot will follow the player at a specified distance.",
+    "examples": [
+      "Follow player Steve at a distance of 2 blocks.",
+      "Follow me",
+      "Let' go",
+      "Let' go together"
+    ],
+    "parameters": [
+      {
+        "name": "player_name",
+        "optional": false,
+        "text": "The name of the player to follow."
+      },
+      {
+        "name": "distance",
+        "optional": true,
+        "text": "The distance to keep from the player."
+      }
+    ]
+  },
+  {
+    "name": "GoToBlock",
+    "title": "Go to block",
+    "summary": "When user asks the bot to go to a block, the bot will search for the nearest block of the specified type and move towards it. If no parameters are provided, the bot will search for the nearest block within 50 blocks.",
+    "examples": [],
+    "parameters": [
+      {
+        "name": "blockType",
+        "optional": false,
+        "text": "The type of block to go to."
+      },
+      {
+        "name": "minDistance",
+        "optional": true,
+        "text": "Minimum distance to the block."
+      },
+      {
+        "name": "range",
+        "optional": true,
+        "text": "Maximum search range for the block."
+      }
+    ]
+  },
+  {
+    "name": "CollectBlocks",
+    "title": "Collect blocks",
+    "summary": "The user asks the bot to collect a certain number of blocks of a specific type. The bot will search for and collect the specified blocks.",
+    "examples": [
+      "Collect 5 diamonds",
+      "Gather 10 iron ore"
+    ],
+    "parameters": [
+      {
+        "name": "blockType",
+        "optional": false,
+        "text": "The type of block to collect."
+      },
+      {
+        "name": "range",
+        "optional": true,
+        "text": "The maximum distance to search for blocks."
+      },
+      {
+        "name": "num",
+        "optional": false,
+        "text": "The number of blocks to collect."
+      }
+    ]
+  },
+  {
+    "name": "AttackNearest",
+    "title": "Attack nearest",
+    "summary": "The user asks the bot to attack the nearest mob of a given type. The bot will search for the nearest mob of the given type and attack it using intelligent tactics.",
+    "examples": [
+      "Attack the nearest zombie.",
+      "Please hit the nearest creeper.",
+      "Attack the closest hostile mob."
+    ],
+    "parameters": [
+      {
+        "name": "mobType",
+        "optional": true,
+        "text": "The type of mob to attack."
+      },
+      {
+        "name": "range",
+        "optional": true,
+        "text": "Maximum range to search for mobs. Default is 16 blocks."
+      }
+    ]
+  },
+  {
+    "name": "Hunting",
+    "title": "Hunting",
+    "summary": "When user asks the bot to hunt, the bot looks around (what it can see within 60 blocks; animals it knows are about but can't see, up to 200 blocks, it walks to first), hunts the common game animals there (cows, pigs, sheep, chickens, rabbits), or only the kind the owner names (never babies or named pets).",
+    "examples": [
+      "kill 3 sheep",
+      "go hunting",
+      "hunt some pigs",
+      "Go hunting",
+      "Hunt for pigs",
+      "Kill 3 sheep"
+    ],
+    "parameters": [
+      {
+        "name": "maxDistance",
+        "optional": true,
+        "text": "How far to look for animals (default 60)."
+      },
+      {
+        "name": "walkFar",
+        "optional": true,
+        "text": "Walk to animals out of sight further off (default true; false: only ones close by)."
+      },
+      {
+        "name": "mobType",
+        "optional": true,
+        "text": "Minecraft ID of the animal to hunt, e.g. sheep, cow, pig, chicken. Null for all common game animals."
+      },
+      {
+        "name": "count",
+        "optional": true,
+        "text": "How many animals, only when the owner says a number; null otherwise."
+      },
+      {
+        "name": "upTo",
+        "optional": true,
+        "text": "At most this many (for a food stock); null otherwise."
+      }
+    ]
+  },
+  {
+    "name": "AvoidEnemies",
+    "title": "Avoid enemies",
+    "summary": "The user asks the bot to avoid enemies within a certain distance. The bot will move away from hostile mobs to maintain a safe distance.",
+    "examples": [
+      "Avoid enemies within 10 blocks.",
+      "Keep away from the zombies",
+      "Run from creepers"
+    ],
+    "parameters": [
+      {
+        "name": "distance",
+        "optional": true,
+        "text": "The distance to maintain from enemies (default 20)."
+      },
+      {
+        "name": "mobType",
+        "optional": true,
+        "text": "Specific mob type to avoid (e.g., 'creeper'). If not specified, avoids all hostiles."
+      },
+      {
+        "name": "duration",
+        "optional": true,
+        "text": "How long to keep avoiding enemies in seconds (default until no enemies found)."
+      }
+    ]
+  },
+  {
+    "name": "EquipBestWeapon",
+    "title": "Equip best weapon",
+    "summary": "When user asks the bot to equip the best weapon, the bot will equip the most appropriate weapon based on nearby threats or weapon type specified.",
+    "examples": [
+      "Equip the best weapon",
+      "Prepare for combat",
+      "Get your bow ready",
+      "Equip shield for defense",
+      "Use sword and shield"
+    ],
+    "parameters": [
+      {
+        "name": "weaponType",
+        "optional": true,
+        "text": "Specific type of weapon to equip (sword, axe, bow, shield)"
+      },
+      {
+        "name": "offhand",
+        "optional": true,
+        "text": "Whether to also equip a shield in the off-hand when appropriate"
+      }
+    ]
+  },
+  {
+    "name": "WearArmor",
+    "title": "Wear armor",
+    "summary": "Puts on the best armor the bot carries (helmet, chestplate, leggings, boots), one piece per slot.",
+    "examples": [
+      "Put on your armor",
+      "Wear the helmet",
+      "Equip your iron armor",
+      "Suit up"
+    ],
+    "parameters": []
+  },
+  {
+    "name": "Unstack",
+    "title": "Unstack",
+    "summary": "When the user says the bot is stuck or asks it to move away, the bot walks a short distance away from its current position.",
+    "examples": [
+      "Unstack",
+      "You're stuck",
+      "Get out of there",
+      "Move away"
+    ],
+    "parameters": [
+      {
+        "name": "distance",
+        "optional": true,
+        "text": "How far to move away, in blocks (default 10)."
+      }
+    ]
+  },
+  {
+    "name": "GatherWood",
+    "title": "Gather wood",
+    "summary": "When user asks the bot to gather wood, the bot will search for wood blocks nearby and gather them. The bot will continue gathering wood until the specified number of logs is reached.",
+    "examples": [
+      "Gather wood",
+      "Collect some logs",
+      "Collect 6 wood",
+      "Need some wood"
+    ],
+    "parameters": [
+      {
+        "name": "num",
+        "optional": false,
+        "text": "The number of wood logs to gather."
+      }
+    ]
+  },
+  {
+    "name": "CraftItem",
+    "title": "Craft item",
+    "summary": "When player is asking the bot to craft an item, the bot works out the recipe, makes the parts it can (planks from logs, sticks from planks), uses or places a crafting table, and crafts the item. If raw materials are missing it says what is missing and offers to go and get them.",
+    "examples": [
+      "iron armor",
+      "stone tools",
+      "Craft a diamond sword",
+      "Craft 5 planks",
+      "Craft 10 torches",
+      "Make me a bed"
+    ],
+    "parameters": [
+      {
+        "name": "itemName",
+        "optional": false,
+        "text": "Minecraft ID of the item to craft, or a generic name like bed or planks."
+      },
+      {
+        "name": "itemCount",
+        "optional": true,
+        "text": "The number of items to craft."
+      }
+    ]
+  },
+  {
+    "name": "CraftWoodenTools",
+    "title": "Craft wooden tools",
+    "summary": "Important action to build initial tools for the bot. Users can specify the number of each tool to craft. If no parameters are provided, the bot will craft 1 pickaxe and 1 axe.",
+    "examples": [
+      "Craft wooden tools: 2 pickaxes, 1 axe.",
+      "Please craft basic tools",
+      "Make an axe and a shovel",
+      "Craft wooden pickaxe"
+    ],
+    "parameters": [
+      {
+        "name": "toolCount",
+        "optional": true,
+        "text": "The number of each tool to craft."
+      }
+    ]
+  },
+  {
+    "name": "CraftStoneTools",
+    "title": "Craft stone tools",
+    "summary": "Important action to build stone tools for the bot. The user can specify the number of each tool to craft. If no parameters are provided, the bot will craft 2 pickaxes, 1 axe, 0 sword, and 1 shovel.",
+    "examples": [
+      "Craft stone tools: 2 pickaxes, 1 axe.",
+      "Please craft stone tools",
+      "Make a stone axe and a shovel",
+      "Make a stone pickaxe"
+    ],
+    "parameters": [
+      {
+        "name": "toolCount",
+        "optional": true,
+        "text": "The number of each tool to craft."
+      }
+    ]
+  },
+  {
+    "name": "RandomMovement",
+    "title": "Random movement",
+    "summary": "When user asks the bot to move randomly, the bot will move in a random direction for a random distance.",
+    "examples": [
+      "Move randomly",
+      "Go for a walk",
+      "Random movement",
+      "Find another spot",
+      "Roam around",
+      "GTFO"
+    ],
+    "parameters": [
+      {
+        "name": "minDistance",
+        "optional": true,
+        "text": "Minimum distance to travel"
+      },
+      {
+        "name": "maxDistance",
+        "optional": true,
+        "text": "Maximum distance to travel"
+      }
+    ]
+  },
+  {
+    "name": "SetBase",
+    "title": "Set base",
+    "summary": "When user asks the bot to set a base location, the bot will mark the location as the base, clear the area around the bot for building, build basic structures, and place essential items.",
+    "examples": [
+      "Set base location here",
+      "Build a base here"
+    ],
+    "parameters": [
+      {
+        "name": "baseName",
+        "optional": false,
+        "text": "The name of the base location"
+      }
+    ]
+  },
+  {
+    "name": "SetBasement",
+    "title": "Set basement",
+    "summary": "Finds a spot for the bot's home and digs its underground shelter there (a diagonal tunnel down to a room), the same shelter it makes on its own: it looks round for a good place first (biome, trees, animals, a dry way down for its mine, underground, and the most ore its mine will reach). With a shelter already, it checks it and mends it.",
+    "examples": [
+      "Build a shelter",
+      "Set up a basement",
+      "Search a spot for the shelter",
+      "Find a place for our home"
+    ],
+    "parameters": []
+  },
+  {
+    "name": "DigDiagonalTunnel",
+    "title": "Dig diagonal tunnel",
+    "summary": "Dig a tunnel in the specified direction. The bot will dig a tunnel of the specified depth and dimensions, placing torches at the specified interval. If no parameters are provided, the bot will dig a tunnel 10 blocks deep, 3 blocks wide, and 4 blocks high, placing a torch every 7 blocks (crafted from its coal and sticks) towards north.",
+    "examples": [
+      "Dig a tunnel 20 blocks deep",
+      "Dig a 3x3 tunnel towards east",
+      "Please dig a tunnel 10 blocks deep towards south."
+    ],
+    "parameters": [
+      {
+        "name": "depth",
+        "optional": true,
+        "text": "Depth of the tunnel"
+      },
+      {
+        "name": "torchInterval",
+        "optional": true,
+        "text": "Interval for torch placement"
+      },
+      {
+        "name": "tunnelSize",
+        "optional": true,
+        "text": "Dimensions of the tunnel"
+      },
+      {
+        "name": "direction",
+        "optional": true,
+        "text": "Tunnel direction"
+      },
+      {
+        "name": "tunnelName",
+        "optional": true,
+        "text": "Name of the tunnel"
+      }
+    ]
+  },
+  {
+    "name": "DigToSurface",
+    "title": "Dig to surface",
+    "summary": "The bot digs a diagonal tunnel up to the surface (the reverse of digging a diagonal tunnel down), one block forward and one block up per step, until it sees the sky. Use when the bot is underground and the owner wants it out.",
+    "examples": [
+      "Dig out",
+      "Get out of the cave",
+      "Go up to the surface",
+      "Escape to the surface"
+    ],
+    "parameters": [
+      {
+        "name": "maxRise",
+        "optional": true,
+        "text": "The most blocks to go up (default 120)."
+      }
+    ]
+  },
+  {
+    "name": "StoreItems",
+    "title": "Store items",
+    "summary": "Puts items from the bot's inventory into a chest (the nearest chest it remembers, or one nearby).",
+    "examples": [
+      "Put the cobblestone in the chest",
+      "Store 32 dirt",
+      "Put your resources in the chest",
+      "Put all duplicates in the chest",
+      "Empty your inventory into the chest",
+      "Your inventory is full, store something"
+    ],
+    "parameters": [
+      {
+        "name": "what",
+        "optional": false,
+        "text": "What to put away."
+      },
+      {
+        "name": "items",
+        "optional": true,
+        "text": "Minecraft ID or a category like planks, logs, food."
+      }
+    ]
+  },
+  {
+    "name": "TakeFromChest",
+    "title": "Take from chest",
+    "summary": "Takes items out of a chest (the remembered chest that has them, or the nearest one). List the items with counts, or set items to null to take everything from the nearest chest.",
+    "examples": [
+      "Take the iron from the chest",
+      "Get 16 torches from the chest",
+      "Grab your food from the chest",
+      "Take everything out of the chest"
+    ],
+    "parameters": [
+      {
+        "name": "items",
+        "optional": true,
+        "text": "Minecraft ID or a category like planks, logs, food."
+      }
+    ]
+  },
+  {
+    "name": "CheckChest",
+    "title": "Check chest",
+    "summary": "Tells what is in the nearest chest, or where an item is stored (\"Where are my diamonds?\").",
+    "examples": [
+      "Where are my diamonds?",
+      "What's in the chest?",
+      "Check the chest",
+      "Where did you put the iron?",
+      "Do we have any wool stored?"
+    ],
+    "parameters": [
+      {
+        "name": "itemName",
+        "optional": true,
+        "text": "The item to find in the chests; null to list the nearest chest."
+      }
+    ]
+  },
+  {
+    "name": "PlantSaplings",
+    "title": "Plant saplings",
+    "summary": "Plants saplings the bot carries: on the stumps of trees it cut (replanting them), or with near \"owner\" on free ground next to the owner (\"plant it here\"). Not for picking saplings up (that's pickupNearbyItems).",
+    "examples": [
+      "plant it here",
+      "Replant the trees",
+      "Plant the saplings",
+      "Plant an oak sapling here",
+      "Plant your saplings around me"
+    ],
+    "parameters": [
+      {
+        "name": "near",
+        "optional": true,
+        "text": "\"owner\" to plant next to the owner; null for the stumps of trees it cut."
+      },
+      {
+        "name": "sapling",
+        "optional": true,
+        "text": "Which sapling, e.g. oak_sapling; null for any it carries."
+      },
+      {
+        "name": "count",
+        "optional": true,
+        "text": "How many to plant; null for all it can."
+      }
+    ]
+  },
+  {
+    "name": "PickupNearbyItems",
+    "title": "Pickup nearby items",
+    "summary": "When user asks the bot to pick up nearby items, the bot will search for items on the ground within a specified radius and pick them up.",
+    "examples": [
+      "Pick up nearby items",
+      "Collect items nearby"
+    ],
+    "parameters": []
+  },
+  {
+    "name": "BuildStoneHouse",
+    "title": "Build stone house",
+    "summary": "When user asks the bot to build a stone house, the bot will build a stone house with cobblestone walls, a wooden roof, and essential items inside the house. If no dimensions are provided, the bot will build a default 5x6x5",
+    "examples": [],
+    "parameters": [
+      {
+        "name": "width",
+        "optional": true,
+        "text": "Width of the house"
+      },
+      {
+        "name": "length",
+        "optional": true,
+        "text": "Length of the house"
+      },
+      {
+        "name": "height",
+        "optional": true,
+        "text": "Height of the house"
+      }
+    ]
+  },
+  {
+    "name": "FindAndRememberNearChest",
+    "title": "Find and remember near chest",
+    "summary": "When the owner asks the bot to find and remember chests nearby (\"remember this chest\", \"remember those chests\"), the bot looks into the chests and barrels within the radius and remembers where they are and what's inside, for storing and taking items later. Default radius 10.",
+    "examples": [
+      "remember this chest",
+      "remember those chests"
+    ],
+    "parameters": [
+      {
+        "name": "radius",
+        "optional": true,
+        "text": "Radius to search for chests (default 10)."
+      }
+    ]
+  },
+  {
+    "name": "ReturnToBase",
+    "title": "Return to base",
+    "summary": "When user asks the bot to return to base, the bot will navigate back to the base location.",
+    "examples": [
+      "Return to base",
+      "Go back to the base",
+      "Head home"
+    ],
+    "parameters": []
+  },
+  {
+    "name": "ListInventory",
+    "title": "List inventory",
+    "summary": "When user asks the bot to list its inventory, the bot will list all the items in its inventory.",
+    "examples": [
+      "List inventory",
+      "What do you have?",
+      "Show me your inventory"
+    ],
+    "parameters": []
+  },
+  {
+    "name": "CheckForItem",
+    "title": "Check for item",
+    "summary": "When user asks the bot to check for an item in its inventory, the bot will check if it has the item.",
+    "examples": [
+      "Do you have a sword?",
+      "Check for a pickaxe",
+      "Do you have any food?"
+    ],
+    "parameters": [
+      {
+        "name": "item_name",
+        "optional": false,
+        "text": "The name of the item to check into bot inventory."
+      }
+    ]
+  },
+  {
+    "name": "DiscardItem",
+    "title": "Discard item",
+    "summary": "When user asks the bot to discard an item from its inventory, the bot will discard the item.",
+    "examples": [
+      "Discard the sword.",
+      "Drop the pickaxe",
+      "Get rid of the food."
+    ],
+    "parameters": [
+      {
+        "name": "item_name",
+        "optional": false,
+        "text": "The name of the item to discard"
+      },
+      {
+        "name": "num",
+        "optional": true,
+        "text": "The number of items to discard."
+      }
+    ]
+  },
+  {
+    "name": "GiveItemToAPlayer",
+    "title": "Give item to aplayer",
+    "summary": "When user asks the bot to give an item to a player, the bot will give the item to the player. When no amount is said (\"give me dark oak\", \"give me your wood\"), it gives all it has of that item.",
+    "examples": [
+      "give me dark oak",
+      "give me your wood",
+      "Give a sword to Steve.",
+      "Give 2 apples to Alex",
+      "Give a pickaxe to me",
+      "Give me 20 spruce_log"
+    ],
+    "parameters": [
+      {
+        "name": "player_name",
+        "optional": false,
+        "text": "The name of the player to give items."
+      },
+      {
+        "name": "item_name",
+        "optional": false,
+        "text": "The name of the item to give."
+      },
+      {
+        "name": "num",
+        "optional": true,
+        "text": "How many to give. Null when the owner names no amount: then all of it. 1 only for \"a\"/\"an\"/\"one\"."
+      },
+      {
+        "name": "fraction",
+        "optional": true,
+        "text": "A share of what the bot carries instead of a count: 0.5 for \"half\" or \"1/2\", 0.25 for \"a quarter\". Null otherwise."
+      }
+    ]
+  },
+  {
+    "name": "TellLocation",
+    "title": "Tell location",
+    "summary": "Reports the bot's current position (x, y, z coordinates).",
+    "examples": [
+      "Where are you?",
+      "How far are you?",
+      "Tell me your location",
+      "What's your current position?"
+    ],
+    "parameters": []
+  },
+  {
+    "name": "WhereIs",
+    "title": "Where is",
+    "summary": "Answers where something is, from what the bot remembers: where it died, the base, its bed, crafting tables, furnaces, mines, the chests it knows, or which chest holds an item. Answers immediately, even while busy.",
+    "examples": [
+      "Where did you die?",
+      "Where is the base?",
+      "Where's your bed?",
+      "Where are the chests?",
+      "Where is the iron?",
+      "Do we have diamonds in a chest?"
+    ],
+    "parameters": [
+      {
+        "name": "what",
+        "optional": false,
+        "text": "What to find."
+      },
+      {
+        "name": "item_name",
+        "optional": true,
+        "text": "The item, when what is \"item\"; null otherwise."
+      }
+    ]
+  },
+  {
+    "name": "KeepOut",
+    "title": "Keep out",
+    "summary": "Marks an area the bot must never dig or build in, around where the owner stands (e.g. the owner's house, a farm, a build). Default radius 16 blocks. Answers immediately.",
+    "examples": [
+      "Keep out of here",
+      "Don't dig around my house",
+      "Don't touch this area, 30 blocks"
+    ],
+    "parameters": [
+      {
+        "name": "radius",
+        "optional": true,
+        "text": "How far around, in blocks (default 16)."
+      }
+    ]
+  },
+  {
+    "name": "AllowHere",
+    "title": "Allow here",
+    "summary": "Lifts the keep-out areas covering where the owner stands, so the bot may dig and build there again (including areas the bot decided were protected by the server). Answers immediately.",
+    "examples": [
+      "You can work here again",
+      "It's okay to dig here",
+      "Forget the keep-out area"
+    ],
+    "parameters": []
+  },
+  {
+    "name": "Autonomy",
+    "title": "Autonomy",
+    "summary": "Turns the bot's own life on or off. On: when the owner gives no orders, it works toward its milestones by itself (tools, a shelter, food, a bed, chests) and sleeps in its shelter at night. Off: it only does what the owner asks.",
+    "examples": [
+      "Go live your life",
+      "You're free",
+      "Do your own thing",
+      "Play on your own",
+      "Stay with me",
+      "Take a break"
+    ],
+    "parameters": [
+      {
+        "name": "on",
+        "optional": false,
+        "text": "true to let it live its own life, false to wait for orders."
+      }
+    ]
+  },
+  {
+    "name": "Progress",
+    "title": "Progress",
+    "summary": "Says how far the bot is with its milestones (first day: tools, a shelter, food, a bed, chests). Answers immediately.",
+    "examples": [
+      "What's your progress?",
+      "How far are you?",
+      "What are your goals?"
+    ],
+    "parameters": []
+  },
+  {
+    "name": "DescribeSurroundings",
+    "title": "Describe surroundings",
+    "summary": "Describes where the bot is: biome, time of day, weather, and what's nearby (trees, ores, water, lava, useful blocks, animals, monsters, players). Answers immediately, even while busy.",
+    "examples": [
+      "What biome are you in?",
+      "What's around you?",
+      "Describe your surroundings",
+      "Anything interesting nearby?"
+    ],
+    "parameters": []
+  },
+  {
+    "name": "RecoverItems",
+    "title": "Recover items",
+    "summary": "Goes back to where the bot last died and picks up its dropped items (they disappear 5 minutes after death). The bot also does this on its own after respawning.",
+    "examples": [
+      "Go get your stuff back",
+      "Recover your items",
+      "Get your things from where you died"
+    ],
+    "parameters": []
+  },
+  {
+    "name": "StarterKit",
+    "title": "Starter kit",
+    "summary": "Gets basic gear when the bot has little or nothing: a wooden sword and pickaxe (gathering wood itself if needed) and some food (sweet berries or hunting nearby animals). It does this on its own after respawning empty-handed.",
+    "examples": [
+      "Get some basic gear",
+      "Make yourself some tools",
+      "You need food"
+    ],
+    "parameters": []
+  },
+  {
+    "name": "Sleep",
+    "title": "Sleep",
+    "summary": "Goes to bed and sleeps (sleeping skips the night and sets the bot's spawn point). The bot remembers its own bed and goes back to it; with no bed of its own it uses the nearest one, or places one from its inventory. Use this for anything about beds and sleeping.",
+    "examples": [
+      "Go to sleep",
+      "Go to your bed",
+      "Sleep in your bed",
+      "Place your bed and sleep",
+      "Set your spawn point",
+      "This is your bed now"
+    ],
+    "parameters": [
+      {
+        "name": "newBed",
+        "optional": true,
+        "text": "True when the owner points the bot to a new bed (\"use this bed\", \"this is your bed now\", \"set your bed here\"): the nearest bed becomes its own. Null otherwise."
+      }
+    ]
+  },
+  {
+    "name": "PlaceItem",
+    "title": "Place item",
+    "summary": "Places an item from the bot's inventory: a bed, crafting table, chest, furnace, torch, or any block. Generic names are fine (\"bed\" places whichever bed it carries). With near, it goes right next to that thing: \"owner\" (next to the owner, also for \"here\"), or a block like bed, chest, crafting_table, furnace, door.",
+    "examples": [
+      "Place your bed",
+      "Put the chest near the bed",
+      "Place a chest here",
+      "Put a crafting table next to the chest"
+    ],
+    "parameters": [
+      {
+        "name": "itemName",
+        "optional": false,
+        "text": "Minecraft ID of the item to place, or a generic name like bed or chest."
+      },
+      {
+        "name": "near",
+        "optional": true,
+        "text": "Place it next to this: \"owner\", or a block like bed, chest, crafting_table. Null: wherever the bot is."
+      }
+    ]
+  },
+  {
+    "name": "GoByBoat",
+    "title": "Go by boat",
+    "summary": "Travels to coordinates by boat across water: crafts a boat if it has none, puts it on the nearest water, rows toward the spot and lands on the shore closest to it, taking the boat back. Long trips with water on the way already use a boat on their own; use this when the owner asks for the boat.",
+    "examples": [
+      "Take the boat to 300 -150",
+      "Row to 120 400",
+      "Go by boat to 50 60"
+    ],
+    "parameters": [
+      {
+        "name": "x",
+        "optional": false,
+        "text": "Target x coordinate."
+      },
+      {
+        "name": "z",
+        "optional": false,
+        "text": "Target z coordinate."
+      }
+    ]
+  },
+  {
+    "name": "Harvest",
+    "title": "Harvest",
+    "summary": "Harvests ripe crops on farms nearby (wheat, carrots, potatoes, beetroots, melons, pumpkins, sweet berries), picks up the drops and plants the seeds back so the farm keeps growing.",
+    "examples": [
+      "Harvest the farm",
+      "Harvest the wheat",
+      "Collect the carrots",
+      "Pick the potatoes"
+    ],
+    "parameters": [
+      {
+        "name": "cropType",
+        "optional": true,
+        "text": "Block ID of the crop to harvest (wheat, carrots, potatoes, beetroots, melon, pumpkin, sweet_berry_bush); null for all."
+      }
+    ]
+  },
+  {
+    "name": "GatherFood",
+    "title": "Gather food",
+    "summary": "Gets food: harvests ripe crops and berries on farms nearby first (replanting them), bakes wheat into bread, and only hunts animals if that wasn't enough. Use this for any general request for food.",
+    "examples": [
+      "Collect some food",
+      "Get 10 pieces of food",
+      "We need food",
+      "Find something to eat"
+    ],
+    "parameters": [
+      {
+        "name": "count",
+        "optional": true,
+        "text": "How many pieces of food to have when done (default 10)."
+      }
+    ]
+  },
+  {
+    "name": "Cook",
+    "title": "Cook",
+    "summary": "Cooks raw food from the inventory (beef, porkchop, chicken, mutton, rabbit, cod, salmon, potatoes, kelp) on a lit campfire nearby, or in a smoker or furnace (burning coal, charcoal, planks or logs). Puts down a campfire or furnace it carries if there's none nearby.",
+    "examples": [
+      "Cook the meat",
+      "Cook your food",
+      "Bake the potatoes",
+      "Cook 5 chicken",
+      "Use the campfire to cook"
+    ],
+    "parameters": [
+      {
+        "name": "itemName",
+        "optional": true,
+        "text": "Minecraft ID of the raw food to cook (beef, chicken, potato...); null for all."
+      },
+      {
+        "name": "count",
+        "optional": true,
+        "text": "How many to cook (default all)."
+      }
+    ]
+  },
+  {
+    "name": "UseNearbyObject",
+    "title": "Use nearby object",
+    "summary": "Makes the bot interact with a nearby object such as vehicles, animals, or interactive blocks. The bot can use, enter, exit, toggle, switch on/off various objects, or mount/dismount rideable entities.",
+    "examples": [
+      "Use the nearby boat",
+      "Get in the minecart",
+      "Exit the boat",
+      "Get out of minecart",
+      "Press the button",
+      "Pull the lever"
+    ],
+    "parameters": [
+      {
+        "name": "objectType",
+        "optional": false,
+        "text": "The type of object to interact with (boat, minecart, horse, camel, button, lever, door, etc.)"
+      },
+      {
+        "name": "action",
+        "optional": true,
+        "text": "The action to perform (use, enter, exit, ride, mount, dismount, toggle, etc.)"
+      },
+      {
+        "name": "maxDistance",
+        "optional": true,
+        "text": "Maximum distance to search for the object (default: 16 blocks)"
+      }
+    ]
+  },
+  {
+    "name": "DeployVehicle",
+    "title": "Deploy vehicle",
+    "summary": "Makes the bot deploy a vehicle (minecart, boat) in the world or place a saddle on an animal. For minecarts, the bot will find nearby rails to place it on. For boats, the bot will find nearby water to place it in. For saddles, the bot will find nearby rideable animals to place it on.",
+    "examples": [
+      "Deploy a minecart",
+      "Place minecart on tracks",
+      "Deploy a boat",
+      "Place boat in water",
+      "Put a saddle on that horse",
+      "Saddle the pig"
+    ],
+    "parameters": [
+      {
+        "name": "vehicleType",
+        "optional": false,
+        "text": "The type of vehicle to deploy (minecart, boat) or 'saddle' to saddle an animal"
+      },
+      {
+        "name": "maxDistance",
+        "optional": true,
+        "text": "Maximum distance to search for a suitable placement location (default: 16 blocks)"
+      }
+    ]
+  },
+  {
+    "name": "Stop",
+    "title": "Stop",
+    "summary": "When user asks the bot to stop, it will stop moving. It will also remove all the commands from the queue.",
+    "examples": [
+      "Stop",
+      "Please stop it",
+      "Stop moving",
+      "Stop following me",
+      "What are you doing? Stop it!"
+    ],
+    "parameters": []
+  },
+  {
+    "name": "ShowMeBase",
+    "title": "Show me base",
+    "summary": "When user asks the bot to show the base, the bot will navigate to the base location.",
+    "examples": [
+      "Show me the base",
+      "Show the base to the player name",
+      "Show the base to the player_name"
+    ],
+    "parameters": [
+      {
+        "name": "player_name",
+        "optional": true,
+        "text": "The name of the player to go to."
+      }
+    ]
+  },
+  {
+    "name": "HomeChores",
+    "title": "Home chores",
+    "summary": "Goes home to its shelter and does the chores there: puts cheap things in its chests, cooks raw food in its furnace, smelts raw iron, and makes a pickaxe and a sword if it has none. It does this on its own after getting its things back from where it died, once it has a shelter and a bed.",
+    "examples": [
+      "Go home and tidy up",
+      "Go home and cook",
+      "Do your chores at home"
+    ],
+    "parameters": []
+  },
+  {
+    "name": "Diary",
+    "title": "Diary",
+    "summary": "Tells the owner what the bot did today (or yesterday), from its diary.",
+    "examples": [
+      "What did you do today?",
+      "How was your day?",
+      "What happened yesterday?",
+      "Read me your diary"
+    ],
+    "parameters": [
+      {
+        "name": "yesterday",
+        "optional": true,
+        "text": "True for yesterday (its summary of that day), null or false for today."
+      }
+    ]
+  },
+  {
+    "name": "Spending",
+    "title": "Spending",
+    "summary": "Says how much the bot's thinking (model calls for chat and day plans) has cost this month, against the monthly cap.",
+    "examples": [
+      "How much have you spent?",
+      "What's your budget?",
+      "How much did the AI cost this month?"
+    ],
+    "parameters": []
+  },
+  {
+    "name": "Plan",
+    "title": "Plan",
+    "summary": "The bot's plan for its day. With no request, it tells its plan (making one if it has none). With a request, it plans its day again around it.",
+    "examples": [
+      "What's your plan?",
+      "What are you doing today?",
+      "Skip mining today, get food instead",
+      "Let's build up iron today",
+      "Make a new plan",
+      "make a new plan"
+    ],
+    "parameters": [
+      {
+        "name": "request",
+        "optional": true,
+        "text": "The owner's change to the plan in their words, or null to just hear the plan."
+      }
+    ]
+  },
+  {
+    "name": "Role",
+    "title": "Role",
+    "summary": "Gives the bot a standing job as the owner's companion, changes it, ends it, or tells what it is.",
+    "examples": [
+      "Be my guard",
+      "Be my farmer here, put the wheat in the chest next to me",
+      "Mine iron for me",
+      "Sort my chests",
+      "Build a hut here",
+      "You're off duty"
+    ],
+    "parameters": [
+      {
+        "name": "job",
+        "optional": true,
+        "text": "The job; off to end it; null to say what it is now."
+      },
+      {
+        "name": "target",
+        "optional": true,
+        "text": "farmer: the crop (wheat, carrot, potato, beetroot); miner: the ore (iron, coal, diamond, gold); builder: hut, pen or wall. Null otherwise."
+      },
+      {
+        "name": "radius",
+        "optional": true,
+        "text": "How far from the spot it works, in blocks, if the owner said so."
+      },
+      {
+        "name": "stance",
+        "optional": true,
+        "text": "guard: follow (default) or stay at the spot. Null otherwise."
+      },
+      {
+        "name": "storageNearMe",
+        "optional": true,
+        "text": "True when the owner points at a chest near them for the results."
+      }
+    ]
+  }
+]

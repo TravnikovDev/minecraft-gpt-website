@@ -1,19 +1,19 @@
 # Minecraft-GPT Website
 
-Promotional landing page for [Minecraft-GPT](https://github.com/TravnikovDev/minecraft-gpt) — an open-source Minecraft bot powered by GPT that accepts natural-language commands through in-game chat (building, mining, combat, farming, and more).
+The landing page and docs for [Minecraft-GPT](https://github.com/TravnikovDev/Minecraft-GPT), an open-source AI companion for Minecraft.
 
-**Live site:** https://travnikovdev.github.io/minecraft-gpt-website/
+**Live site:** https://minecraft-gpt.com
 
-## Tech Stack
+## Tech stack
 
-- [Next.js 15](https://nextjs.org) (App Router) with static export (`output: 'export'`)
+- [Next.js 15](https://nextjs.org) (App Router) with static export (`output: "export"`)
 - [React 18](https://react.dev)
 - [Tailwind CSS 4](https://tailwindcss.com) (via `@tailwindcss/postcss`)
+- [MDX](https://mdxjs.com) (`@next/mdx`) for docs pages
 - TypeScript 5
-- [react-icons](https://react-icons.github.io/react-icons/) for social/feature icons
-- Deployed as a fully static site to **GitHub Pages** via GitHub Actions
+- Deployed as a static site to **GitHub Pages** by GitHub Actions
 
-## Getting Started
+## Getting started
 
 Requires Node.js 20+.
 
@@ -22,88 +22,78 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). The dev server runs with Turbopack (`next dev --turbopack`).
+Open [http://localhost:3000](http://localhost:3000).
 
-### Available Scripts
-
-| Script | Description |
+| Script | What it does |
 | --- | --- |
-| `npm run dev` | Start the development server (Turbopack, hot reload) |
-| `npm run build` | Build the static site into `out/` |
-| `npm start` | Serve the production build (rarely needed — the site is static) |
-| `npm run lint` | Run ESLint (`eslint-config-next`) |
+| `npm run dev` | Development server (Turbopack, hot reload) |
+| `npm run build` | Builds the static site into `out/` |
+| `npm run lint` | ESLint (`eslint-config-next`) |
+| `npm run docs:commands -- <path to the bot>` | Rebuilds the command reference from the bot's source |
 
-## Project Structure
+## Layout
 
 ```
-├── src/app/
-│   ├── layout.tsx      # Root layout: Geist fonts, SEO/OpenGraph/Twitter metadata
-│   ├── page.tsx        # The entire landing page (single client component)
-│   ├── globals.css     # Tailwind import, Minecraft color palette, custom utilities
-│   └── favicon.ico
-├── public/images/      # Backgrounds, avatars, video thumbnails
-├── .github/workflows/  # GitHub Pages deployment
-├── next.config.ts      # Static export config (output: 'export', trailingSlash)
-└── out/                # Build output (git-ignored)
+src/
+├── app/
+│   ├── layout.tsx            # Fonts and page metadata
+│   ├── page.tsx              # The landing page
+│   ├── globals.css           # Palette, pixel-style utilities, docs and mine explorer styles
+│   └── docs/
+│       ├── layout.tsx        # Top bar, the list of docs, the page
+│       ├── page.tsx          # Docs front page
+│       ├── getting-started/  # page.mdx
+│       ├── talking/          # page.mdx
+│       ├── mining/           # page.mdx, with the mine explorer
+│       └── commands/         # page.tsx, from src/content/commands.json
+├── components/
+│   ├── SiteHeader.tsx, SiteFooter.tsx, RailButtons.tsx, DocsNav.tsx
+│   └── mine/                 # The mine explorer (steps.ts, explorer.ts, MineExplorer.tsx)
+├── content/commands.json     # Generated, see below
+└── lib/                      # Site addresses and the list of docs
+scripts/sync-commands.mjs     # Writes src/content/commands.json
+public/images/                # Backgrounds, avatars, video thumbnails
 ```
 
-### The Landing Page (`src/app/page.tsx`)
+## Docs
 
-The whole site is one client component (`MinecraftBotLanding`) composed of these sections, in order:
+- The list of docs pages, written and planned, is in `src/lib/docs.ts`. A page marked `ready: true` lives in `src/app/docs/<slug>/`.
+- A written page is a `page.mdx` file: Markdown, with `export const metadata` at the top for its title.
+- Running text is styled by the `.doc` rules in `globals.css`. Headings use the pixel font (VT323); body text uses IBM Plex Sans.
 
-1. **Navigation** — anchor links to `#features`, `#videos`, `#about`, and GitHub
-2. **Hero** — headline, GitHub CTA, and social media links (YouTube, TikTok, Instagram, X/Twitter)
-3. **Features** (`#features`) — horizontally scrolling cards: building, mining, combat, natural-language commands, adaptive learning
-4. **Videos** (`#videos`) — horizontally scrolling vertical (9:16, Shorts-style) video cards with thumbnails from `public/images/`
-5. **About the Project** — feature list and technology stack of the bot itself (TypeScript, Bun.js, Mineflayer, OpenAI)
-6. **Social Media** — follow cards for each platform
-7. **About the Developer** (`#about`) — Roman Travnikov bio
-8. **Testimonials** — early tester feedback cards
-9. **Footer** — Mojang/Microsoft disclaimer
+### The command reference
 
-### Styling
+`src/content/commands.json` is made from the bot's own command definitions. After the bot's commands change, run:
 
-The Minecraft look comes from a few custom pieces in [globals.css](src/app/globals.css):
+```bash
+npm run docs:commands -- ../minecraft-gpt
+```
 
-- **Color palette** as CSS variables (`--minecraft-grass: #5d7c15`, `--minecraft-gold: #e7a83b`, `--minecraft-water: #3babe7`, etc.). Section markup currently uses the hex values directly in Tailwind arbitrary values (e.g. `bg-[#232B2B]`).
-- **`.minecraft-button`** — beveled, press-down button effect using inset box shadows
-- **`.pixel-border`** — hard black double-outline mimicking Minecraft UI panels
-- **`.pixelated`** — `image-rendering: pixelated` for blocky avatars
-- **`.hide-scrollbar` / `.scrollbar-hide`** — invisible scrollbars for the horizontal card rails
-- **`.video-card`** — responsive width for the vertical video cards
-- The `VT323` pixel font is referenced in `font-family` (with monospace fallback); Geist Sans/Mono are loaded via `next/font` in the layout
+The argument is a checkout of the bot's repository. Commit the changed JSON file.
 
-Some of these styles are duplicated in a `<style>` block inside `page.tsx` (via `react-helmet`) — if you change `.minecraft-button` or `.pixel-border`, check both places.
+### The mine explorer
+
+The step-by-step block map on the mining page is plain canvas code:
+
+- `src/components/mine/steps.ts`: the steps, their texts and their block maps. The numbers are the ones in the bot's `src/skills/mine.ts`; update both together.
+- `src/components/mine/explorer.ts`: drawing and controls, mounted into an element.
+- Its colours are the `--m-*` variables of the `.mine` rule in `globals.css`.
+
+## Styling
+
+- The Minecraft look comes from a few classes in `globals.css`: `.minecraft-button` (beveled button), `.pixel-border` (hard black outline), `.pixelated` (blocky images), `.hide-scrollbar` (the card rows).
+- The palette is in `:root` as `--minecraft-*` variables; section markup uses the hex values in Tailwind classes (for example `bg-[#232B2B]`).
+- The site is dark only.
 
 ## Deployment
 
-Every push to `main` deploys to GitHub Pages automatically. There are two workflows in `.github/workflows/`:
+Every push to `main` builds and deploys to GitHub Pages (`.github/workflows/deploy.yml`). The custom domain is set in the repository's Pages settings. A deploy can also be started by hand from the **Actions** tab.
 
-- **`deploy.yml`** ("Deploy to GitHub Pages") — installs deps, runs `npm run build`, adds `.nojekyll`, uploads `out/` and deploys
-- **`nextjs.yml`** ("Deploy Next.js site to Pages") — GitHub's standard Next.js Pages template doing essentially the same thing
+## Placeholders still on the landing page
 
-> **Note:** Both workflows trigger on the same push and share the `pages` concurrency group, so they queue behind each other and deploy twice. They produce equivalent output, but you may want to delete one of them.
+- The video cards are planned episodes with generated thumbnails; they link nowhere yet.
+- The YouTube, TikTok and Instagram tiles are greyed out until the channels exist.
 
-Deployment-relevant configuration in [next.config.ts](next.config.ts):
-
-- `output: 'export'` — pure static HTML export, no server required
-- `images.unoptimized: true` — required for `next/image`-free static export on Pages
-- `trailingSlash: true` — every route exports as `directory/index.html`, which plays nicely with Pages routing
-- `basePath` / `assetPrefix` are currently empty for both dev and production
-
-You can also trigger a deploy manually from the repository's **Actions** tab (`workflow_dispatch`).
-
-## Content To-Dos
-
-A few placeholders remain in `page.tsx`:
-
-- The nav's GitHub link points to `https://github.com/your-username/minecraft-bot` (the hero and about-section buttons point to the real repo)
-- The "View All Videos" button links to `#`
-- Video cards are static thumbnails with fake durations — they don't link to actual videos yet
-- The GitHub contribution graph in the developer section is decorative, not real data
-
-## License / Disclaimer
+## Disclaimer
 
 This project is not affiliated with Mojang or Microsoft. Minecraft is a trademark of Mojang Synergies AB.
-
-© Roman Travnikov

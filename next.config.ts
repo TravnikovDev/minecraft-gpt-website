@@ -1,16 +1,18 @@
 import type { NextConfig } from "next";
+import createMDX from "@next/mdx";
 
 const nextConfig: NextConfig = {
-  output: 'export',
-  // Using assetPrefix in addition to basePath for static assets
-  assetPrefix: process.env.NODE_ENV === "production" ? "" : "",
-  basePath: process.env.NODE_ENV === "production" ? "" : "",
+  // A fully static site for GitHub Pages
+  output: "export",
+  // Docs pages are written as .mdx files in src/app/docs
+  pageExtensions: ["ts", "tsx", "md", "mdx"],
   images: {
     unoptimized: true,
-    domains: ['i.imgur.com']
   },
-  // Add trailing slash to improve path handling
-  trailingSlash: true
+  // Every route exports as directory/index.html
+  trailingSlash: true,
 };
 
-export default nextConfig;
+const withMDX = createMDX({});
+
+export default withMDX(nextConfig);

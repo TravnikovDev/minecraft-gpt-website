@@ -13,20 +13,14 @@
   --minecraft-darker-gray: #0a0a0a;
   --minecraft-medium-gray: #2f2f2f;
 
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: var(--minecraft-dark-gray);
+  --foreground: #ededed;
+  color-scheme: dark;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: var(--minecraft-dark-gray);
-    --foreground: #ededed;
-  }
 }
 
 html {
@@ -169,5 +163,510 @@ button:focus-visible {
   left: 0;
   right: 0;
   bottom: 0;
+}
+
+/* The video cards' picture area (9:16) */
+.video-thumb {
+  aspect-ratio: 9 / 14;
+  background: var(--minecraft-dark-gray);
+}
+
+/* The phone menu in the top bar is a <details>: no marker, a pointer on the button */
+.site-menu > summary {
+  cursor: default;
+}
+.site-menu > summary::-webkit-details-marker {
+  display: none;
+}
+.site-menu-button {
+  cursor: pointer;
+}
+
+/* ---------- Docs ---------- */
+
+.doc-shell {
+  font-family: var(--font-body), system-ui, -apple-system, "Segoe UI", sans-serif;
+  letter-spacing: 0;
+}
+
+/* The list of docs: a column beside the page on wide screens, a fold-out on phones */
+.doc-nav a,
+.doc-nav span.soon {
+  display: block;
+  padding: 6px 10px;
+  font-family: var(--font-vt323), "VT323", monospace;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  letter-spacing: 0.5px;
+  color: #d6d9d3;
+  border-left: 4px solid transparent;
+}
+.doc-nav a:hover {
+  color: #7daf2b;
+}
+.doc-nav a[aria-current="page"] {
+  color: #e7a83b;
+  border-left-color: #e7a83b;
+  background: #232b2b;
+}
+.doc-nav span.soon {
+  color: #7d827c;
+}
+.doc-nav span.soon small {
+  font-size: 0.85rem;
+  margin-left: 6px;
+  padding: 0 5px;
+  color: #1d1f21;
+  background: #828282;
+}
+
+/* Running text of a docs page */
+.doc {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: #e4e6e1;
+  min-width: 0;
+}
+.doc > * + * {
+  margin-top: 1.1em;
+}
+.doc h1,
+.doc h2,
+.doc h3 {
+  font-family: var(--font-vt323), "VT323", monospace;
+  letter-spacing: 0.5px;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.doc h1 {
+  font-size: 2.75rem;
+  color: #e7a83b;
+}
+.doc h2 {
+  font-size: 2rem;
+  color: #7daf2b;
+  margin-top: 1.8em;
+  padding-top: 0.5em;
+  border-top: 2px solid #2f2f2f;
+}
+.doc h3 {
+  font-size: 1.5rem;
+  color: #e7a83b;
+  margin-top: 1.5em;
+}
+.doc p,
+.doc li {
+  max-width: 72ch;
+}
+.doc .lede {
+  font-size: 1.2rem;
+  color: #c9cdc6;
+}
+.doc a {
+  color: #8fc7f2;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.doc a:hover {
+  color: #7daf2b;
+}
+.doc ul,
+.doc ol {
+  padding-left: 1.4em;
+}
+.doc ul {
+  list-style: square;
+}
+.doc ol {
+  list-style: decimal;
+}
+.doc li + li {
+  margin-top: 0.35em;
+}
+.doc li::marker {
+  color: #7daf2b;
+}
+.doc strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+.doc code {
+  font-family: var(--font-code), ui-monospace, Menlo, monospace;
+  font-size: 0.9em;
+  background: #2f2f2f;
+  padding: 1px 5px;
+  color: #f0d59a;
+  overflow-wrap: anywhere;
+}
+.doc pre {
+  background: #121415;
+  box-shadow: 0 0 0 2px #000000;
+  padding: 14px 16px;
+  overflow-x: auto;
+  max-width: 100%;
+}
+.doc pre code {
+  background: transparent;
+  padding: 0;
+  color: #dfe3dc;
+  font-size: 0.9rem;
+  overflow-wrap: normal;
+}
+.doc .table-wrap {
+  overflow-x: auto;
+  max-width: 100%;
+}
+.doc table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.98rem;
+}
+.doc th,
+.doc td {
+  text-align: left;
+  vertical-align: top;
+  padding: 8px 12px 8px 0;
+  border-bottom: 1px solid #3a3d3f;
+}
+.doc th {
+  font-family: var(--font-vt323), "VT323", monospace;
+  font-size: 1.2rem;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  color: #b9bdb6;
+}
+.doc .note {
+  border-left: 4px solid #e7a83b;
+  background: #232b2b;
+  padding: 10px 14px;
+  max-width: 72ch;
+}
+.doc .chat-line {
+  font-family: var(--font-vt323), "VT323", monospace;
+  font-size: 1.3rem;
+  letter-spacing: 0.5px;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 2px 8px;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+/* One command in the command reference */
+.command {
+  background: #232b2b;
+  box-shadow: 0 0 0 2px #000000;
+  padding: 14px 16px;
+  margin-top: 16px;
+}
+.command h3 {
+  margin-top: 0;
+}
+.command .examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin-top: 10px;
+}
+.command .examples .chat-line {
+  white-space: normal;
+}
+.command dl {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: minmax(90px, max-content) minmax(0, 1fr);
+  gap: 4px 14px;
+  font-size: 0.95rem;
+}
+.command dt {
+  font-family: var(--font-code), ui-monospace, Menlo, monospace;
+  color: #f0d59a;
+}
+.command dd {
+  color: #c9cdc6;
+}
+
+/* ---------- The mine explorer ---------- */
+
+.mine {
+  /* Colours of the block map, read by the canvas code */
+  --m-panel: #232b2b;
+  --m-ink: #f2f2f2;
+  --m-muted: #b9bdb6;
+  --m-line: #4c4c4c;
+  --m-accent: #e7a83b;
+  --m-rock: #3a3d3f;
+  --m-rock-dot: #313436;
+  --m-air: #d9cfb4;
+  --m-stairs: #e7a83b;
+  --m-room: #7daf2b;
+  --m-poke: #b8ab8a;
+  --m-water: #3babe7;
+  --m-ore: #d9a27c;
+  --m-cobble: #8a8f93;
+  --m-gravel: #a3978a;
+  --m-cut: #d9463b;
+  --m-mend: #58c04a;
+  --m-sky: #a9d6f5;
+  --m-cave: #101213;
+  --m-bot: #2b4fd8;
+  --m-wood: #a9743f;
+  --m-label-bg: rgba(18, 20, 21, 0.9);
+  --m-font-label: var(--font-vt323), "VT323", monospace;
+
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  margin-top: 1.4em;
+}
+.mine-steps {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 4px 10px;
+  scrollbar-width: thin;
+}
+.mine-steps button {
+  flex: 0 0 auto;
+  display: inline-flex;
+  gap: 8px;
+  align-items: baseline;
+  font-family: var(--font-vt323), "VT323", monospace;
+  font-size: 1.2rem;
+  letter-spacing: 0.5px;
+  line-height: 1;
+  padding: 8px 12px;
+  color: #d6d9d3;
+  background: #2f2f2f;
+  box-shadow: 0 0 0 2px #000000;
+  cursor: pointer;
+}
+.mine-steps button .n {
+  color: #8a8f8a;
+}
+.mine-steps button:hover {
+  background: #4c4c4c;
+}
+.mine-steps button[aria-current="step"] {
+  background: #5d7c15;
+  color: #ffffff;
+}
+.mine-steps button[aria-current="step"] .n {
+  color: #e7a83b;
+}
+.mine-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+@media (min-width: 1180px) {
+  .mine-main {
+    grid-template-columns: minmax(0, 1fr) 340px;
+  }
+}
+.mine-stage {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.mine-canvas-box {
+  position: relative;
+  background: var(--m-rock);
+  box-shadow: 0 0 0 2px #000000;
+  overflow: hidden;
+}
+.mine canvas {
+  display: block;
+  width: 100%;
+  height: clamp(300px, 56vh, 560px);
+  /* A finger on the map still scrolls the page */
+  touch-action: pan-y;
+}
+.mine-tip {
+  position: absolute;
+  pointer-events: none;
+  background: #000000;
+  color: #ffffff;
+  font-family: var(--font-vt323), "VT323", monospace;
+  font-size: 1.1rem;
+  line-height: 1.15;
+  letter-spacing: 0.5px;
+  padding: 5px 8px;
+  max-width: min(260px, calc(100% - 16px));
+  transform: translate(12px, 12px);
+  box-shadow: 0 0 0 2px #2f2f2f;
+}
+.mine-ctrl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.mine-ctrl button {
+  font-family: var(--font-vt323), "VT323", monospace;
+  font-size: 1.25rem;
+  letter-spacing: 0.5px;
+  line-height: 1;
+  padding: 9px 14px 11px;
+  color: #ffffff;
+  background: #4c4c4c;
+  border: 0;
+  box-shadow: inset -2px -4px 0 0 rgba(0, 0, 0, 0.6), inset 2px 2px 0 0 #828282;
+  cursor: pointer;
+}
+.mine-ctrl button:hover {
+  background: #5d7c15;
+}
+.mine-ctrl button.primary {
+  background: #5d7c15;
+}
+.mine-ctrl button.primary:hover {
+  background: #7daf2b;
+}
+.mine-ctrl button:disabled {
+  opacity: 0.45;
+  cursor: default;
+  background: #4c4c4c;
+}
+.mine-ctrl label {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 0.95rem;
+  color: var(--m-muted);
+}
+.mine-ctrl input[type="range"] {
+  accent-color: #e7a83b;
+  max-width: 130px;
+}
+.mine-ctrl input[type="checkbox"] {
+  accent-color: #e7a83b;
+  width: 18px;
+  height: 18px;
+}
+.mine-ctrl input:focus-visible {
+  outline: 2px solid var(--minecraft-gold);
+  outline-offset: 2px;
+}
+.mine-spacer {
+  flex: 1;
+}
+.mine-count {
+  font-family: var(--font-vt323), "VT323", monospace;
+  font-size: 1.15rem;
+  color: var(--m-muted);
+}
+.mine-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 0.85rem;
+  color: var(--m-muted);
+}
+.mine-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.mine-legend i {
+  width: 14px;
+  height: 14px;
+  display: inline-block;
+  border: 1px solid #000000;
+}
+.mine-notes {
+  background: var(--m-panel);
+  box-shadow: 0 0 0 2px #000000;
+  padding: 16px 18px 18px;
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: #e4e6e1;
+}
+.mine-notes h3 {
+  font-family: var(--font-vt323), "VT323", monospace;
+  font-size: 1.75rem;
+  line-height: 1.05;
+  letter-spacing: 0.5px;
+  color: #e7a83b;
+  margin: 0;
+  text-wrap: balance;
+}
+.mine-notes p {
+  margin: 0;
+}
+.mine ul.mine-facts {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mine ul.mine-facts li {
+  display: grid;
+  grid-template-columns: 118px minmax(0, 1fr);
+  gap: 10px;
+  font-size: 0.95rem;
+  border-top: 1px solid #3a3d3f;
+  padding-top: 6px;
+  margin: 0;
+  max-width: none;
+}
+.mine ul.mine-facts li b {
+  font-family: var(--font-vt323), "VT323", monospace;
+  font-weight: 400;
+  font-size: 1.1rem;
+  line-height: 1.2;
+  letter-spacing: 0.5px;
+  color: #7daf2b;
+}
+.mine ul.mine-list {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  font-size: 0.95rem;
+  list-style: square;
+}
+.mine ul.mine-list li {
+  margin: 0;
+}
+.mine ul.mine-list li::marker {
+  color: #7daf2b;
+}
+.mine-example {
+  border-left: 4px solid #e7a83b;
+  padding: 2px 0 2px 12px;
+  display: grid;
+  gap: 2px;
+}
+.mine-example .t {
+  font-family: var(--font-vt323), "VT323", monospace;
+  font-size: 1.05rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #e7a83b;
+}
+.mine-example p {
+  font-size: 0.95rem;
+}
+.mine-code {
+  font-family: var(--font-code), ui-monospace, Menlo, monospace;
+  font-size: 0.8rem;
+  color: var(--m-muted);
+  overflow-wrap: anywhere;
+}
+.mine-code a {
+  color: #8fc7f2;
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 

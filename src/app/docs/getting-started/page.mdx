@@ -1,0 +1,93 @@
+export const metadata = {
+  title: "Getting started",
+  description: "What you need to run Minecraft-GPT, how to install it, and every setting.",
+};
+
+# Getting started
+
+<p className="lede">Today the bot runs from its source code, in a terminal. A one-click app is planned. Until then, this page is the whole setup.</p>
+
+## What you need
+
+- **[Bun](https://bun.sh/) 1.3 or later.** Bun runs the bot and reads its settings file. Node.js is not needed.
+- **A Minecraft Java Edition server**, version 1.8 to 26.1. A world opened to LAN from your own game works too.
+- **An OpenAI API key.** The bot asks OpenAI's model what to do with your chat messages and to plan its days. This costs money; you set the monthly cap.
+- **Your Minecraft username.** The bot obeys one player only.
+
+## Install
+
+1. Get the code:
+
+```sh
+git clone https://github.com/TravnikovDev/Minecraft-GPT.git
+cd Minecraft-GPT
+```
+
+2. Install what it depends on:
+
+```sh
+bun install
+```
+
+3. Make your settings file from the example:
+
+```sh
+cp .env.example .env
+```
+
+4. Open `.env` and fill in at least your OpenAI key and your Minecraft username:
+
+```sh
+OPENAI_API_KEY=your_openai_api_key
+OWNER_USERNAME=YourMinecraftName
+BOT_USERNAME=MinecraftGPT
+SERVER_HOST=localhost
+SERVER_PORT=25565
+AUTH=offline
+```
+
+## Start it
+
+With your server running:
+
+```sh
+bun run src/index.ts
+```
+
+The bot joins the game, greets you, and waits 30 seconds for an order. With none, it starts living its own life. Say "stay with me" in chat if you'd rather it only did what you ask. [Talking to the bot](/docs/talking/) has the rest.
+
+If a setting is missing or wrong, the bot stops at once with a message that names it.
+
+## Settings
+
+All settings live in the `.env` file.
+
+<div className="table-wrap">
+<table>
+  <thead>
+    <tr><th>Setting</th><th>What it is</th><th>If you leave it out</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>OPENAI_API_KEY</code></td><td>Your OpenAI API key.</td><td>Required</td></tr>
+    <tr><td><code>OWNER_USERNAME</code></td><td>Your Minecraft username. The only player whose chat the bot obeys.</td><td>Required</td></tr>
+    <tr><td><code>BOT_USERNAME</code></td><td>The bot's name in the game.</td><td><code>MinecraftGPT</code></td></tr>
+    <tr><td><code>SERVER_HOST</code></td><td>The server's address.</td><td><code>localhost</code></td></tr>
+    <tr><td><code>SERVER_PORT</code></td><td>The server's port. Minecraft's usual port is 25565; a LAN world shows its own when you open it.</td><td>Set it</td></tr>
+    <tr><td><code>AUTH</code></td><td><code>offline</code> for servers with <code>online-mode=false</code>, <code>microsoft</code> to log in with a real Minecraft account.</td><td><code>offline</code></td></tr>
+    <tr><td><code>LLM_MONTHLY_CAP_USD</code></td><td>The most the bot may spend on the AI model in a month, in US dollars. Past it, it makes no more model calls until next month.</td><td><code>10</code></td></tr>
+    <tr><td><code>SERVER_AUTOMATION</code></td><td><code>forbidden</code> on servers that don't allow bots to act on their own: no own life and no jobs, only your commands.</td><td><code>allowed</code></td></tr>
+    <tr><td><code>SERVER_CHAT_SPACING_MS</code></td><td>Milliseconds between the bot's chat lines, for servers that kick fast talkers.</td><td><code>1200</code></td></tr>
+  </tbody>
+</table>
+</div>
+
+## Which login mode
+
+- **`AUTH=offline`**: the bot joins under `BOT_USERNAME` with no account. The server must run with `online-mode=false`. This is the simple choice for a private server or a LAN world.
+- **`AUTH=microsoft`**: the bot logs in with a real Minecraft account, which it needs its own copy of the game for. The first start gives you a code to enter on Microsoft's sign-in page.
+
+<p className="note">Read your server's rules before bringing a bot. Many public servers don't allow them.</p>
+
+## Why OpenAI only
+
+Every command is given to the model as a tool with a strict description of its arguments, so what the model sends back always fits. OpenAI's models enforce that. Other providers don't do so reliably yet, so the bot doesn't support them.

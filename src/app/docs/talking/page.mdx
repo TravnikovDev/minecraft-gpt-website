@@ -1,0 +1,67 @@
+export const metadata = {
+  title: "Talking to the bot",
+  description: "Who Minecraft-GPT listens to, the words it answers at once, and how to turn its own life on and off.",
+};
+
+# Talking to the bot
+
+<p className="lede">You talk to the bot in the game's chat, in your own words. It listens to one player only: its owner.</p>
+
+## Who it listens to
+
+The owner is the player named in the `OWNER_USERNAME` setting. Chat from anyone else is ignored.
+
+You can write in public chat or whisper to it. It answers on the channel you used. You can start a message with its name, like <span className="chat-line">MinecraftGPT, stop</span>, but you don't have to.
+
+## Words it answers at once
+
+These are handled in code, without the AI model. They work instantly, and they keep working when the model can't be reached or the month's spending cap is used up.
+
+<div className="table-wrap">
+<table>
+  <thead>
+    <tr><th>You say</th><th>It does</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><span className="chat-line">stop</span></td><td>Stops what it's doing and drops everything waiting. "halt" and "freeze" work too.</td></tr>
+    <tr><td><span className="chat-line">come</span></td><td>Walks to you. Also "come here", "come back".</td></tr>
+    <tr><td><span className="chat-line">follow me</span></td><td>Follows you until you say stop.</td></tr>
+    <tr><td><span className="chat-line">status</span></td><td>Says what it's doing right now. Also "what are you doing?".</td></tr>
+    <tr><td><span className="chat-line">where are you?</span></td><td>Says where it is and how far from you.</td></tr>
+    <tr><td><span className="chat-line">come to 505 67 -1085</span></td><td>Walks to those coordinates.</td></tr>
+    <tr><td><span className="chat-line">what did you do today?</span></td><td>Reads you its diary for the day.</td></tr>
+    <tr><td><span className="chat-line">what's your plan?</span></td><td>Tells you its plan for the day.</td></tr>
+    <tr><td><span className="chat-line">what's your job?</span></td><td>Says which job it has.</td></tr>
+    <tr><td><span className="chat-line">you're off duty</span></td><td>Ends its job.</td></tr>
+    <tr><td><span className="chat-line">how much have you spent?</span></td><td>Says what the AI model has cost this month, against your cap.</td></tr>
+  </tbody>
+</table>
+</div>
+
+When it asks you a question, a plain "yes" or "no" answers it.
+
+## Everything else
+
+Any other message goes to the AI model, which picks one of the bot's commands and fills in the details. So you can say what you want the way you would to another player:
+
+- <span className="chat-line">gather 20 logs</span>
+- <span className="chat-line">put the cobblestone in the chest</span>
+- <span className="chat-line">be my guard</span>
+- <span className="chat-line">where are my diamonds?</span>
+
+The [command reference](/docs/commands/) lists everything it can do.
+
+## Your orders and its own work
+
+- Calling it to you ("come", "follow me") cuts in on whatever it's doing. The work it left resumes afterwards with what was still to do.
+- Things that keep it alive don't wait for anyone: backing away from a creeper, swimming up for air, fighting back, eating. It goes back to its task when the danger has passed.
+- "stop" ends the task for good.
+
+## Its own life
+
+When it joins the game it greets you and waits 30 seconds for an order. With none, it starts living its own life: it works toward its next milestone, and at night it goes to its shelter.
+
+- <span className="chat-line">stay with me</span> turns its own life off. It then does only what you ask.
+- <span className="chat-line">go live your life</span> turns it back on.
+
+On a server that doesn't allow bots to act on their own, set `SERVER_AUTOMATION=forbidden`. It then never starts its own life or a job, and does only what you ask. See [Getting started](/docs/getting-started/).
