@@ -29,10 +29,11 @@ Each milestone is done in the world it belongs to. In the Nether or the End the 
     <tr><td>A Nether fortress</td><td>Found by its nether bricks.</td></tr>
     <tr><td>Blaze rods</td><td>8 of them, for 16 eyes.</td></tr>
     <tr><td>Ender pearls</td><td>16, from endermen.</td></tr>
+    <tr><td>A bow and arrows</td><td>A bow and 32 arrows, made at home before the long walk.</td></tr>
     <tr><td>Eyes of ender</td><td>Crafted back in the overworld.</td></tr>
     <tr><td>The stronghold</td><td>Found by throwing eyes.</td></tr>
     <tr><td>The End portal</td><td>An eye in every empty frame.</td></tr>
-    <tr><td>A trip to the End</td><td>Full diamond armor and 64 blocks to build with.</td></tr>
+    <tr><td>A trip to the End</td><td>Full diamond armor, the bow, and 64 blocks to build with.</td></tr>
     <tr><td>The dragon</td><td>The fight.</td></tr>
     <tr><td>Home from the End</td><td>Out through the exit portal.</td></tr>
   </tbody>
@@ -63,6 +64,16 @@ Ender pearls come from endermen in the overworld, by night as well as by day. Wi
 
 An eye of ender is one pearl and one blaze powder. It makes 16: twelve for the frame, and spares for the throws that break.
 
+## The bow and the arrows
+
+The end crystals on the pillars heal the dragon, so the bot takes a bow and 32 arrows.
+
+- **String** for the bow comes from its chests, or from spiders. They stay around by day and come out at night.
+- **Feathers** come from chickens, **flint** from gravel, and the sticks from wood.
+- The arrows are made a few at a time, so a try that's cut short keeps what it made.
+
+The trip to the End waits until the bow and the arrows are ready.
+
 ## Finding the stronghold
 
 An eye of ender, thrown, flies toward the stronghold. The bot uses that the way a player does:
@@ -74,14 +85,14 @@ An eye of ender, thrown, flies toward the stronghold. The bot uses that the way 
 
 There it digs down in stages, looking for the portal's frame at each depth, then follows the stone bricks to the portal room. If it finds nothing, it forgets the guess and starts again.
 
-In the portal room it puts an eye in every empty frame block. It doesn't start with fewer eyes than there are empty frames.
+In the portal room it puts an eye in every empty frame block. It doesn't start with fewer eyes than there are empty frames. When the portal opens it tells you, and remembers it: from then on it walks back to the portal room from wherever it is.
 
 ## The dragon
 
-It goes in with full diamond armor, its best sword and 64 blocks.
+It goes in with full diamond armor, its best sword, the bow and 64 blocks.
 
 - **Getting to the island.** It bridges to the middle with the blocks it carries.
-- **The crystals.** It shoots them only if it already carries a bow and arrows. It doesn't make those itself yet, and it doesn't climb the pillars.
+- **The crystals.** It shoots the ones it can see from the ground. It doesn't climb the pillars.
 - **The fight.** It waits near the middle of the island and hits the dragon's head when the dragon comes down. It moves out of the dragon's breath and eats when its health gets low.
 - **The void.** It only steps onto end stone, obsidian or bedrock.
 
@@ -91,8 +102,7 @@ If it dies in the End, the things it dropped there are given up; it walks back t
 
 ## What it can't do yet
 
-- Make a bow and arrows for the crystals.
-- Deal with caged crystals or climb the pillars.
+- Deal with the caged crystals or climb the pillars.
 - Use beds, potions or a water bucket in the fight.
 - Go to the Nether or the End on your order: there's no command for it, only the ladder.
 
