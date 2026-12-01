@@ -3,10 +3,10 @@ import { FaBars } from "react-icons/fa";
 import { REPO_URL } from "@/lib/site";
 
 const NAV_LINKS = [
-  { href: "/#features", label: "Features" },
+  { href: "/#look", label: "What it does" },
   { href: "/#videos", label: "Videos" },
   { href: "/docs/", label: "Docs" },
-  { href: "/#about", label: "About" },
+  { href: "/#about", label: "For parents" },
   { href: REPO_URL, label: "GitHub" },
 ];
 

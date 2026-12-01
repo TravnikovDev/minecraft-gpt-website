@@ -1,72 +1,148 @@
 import Link from "next/link";
 import type { IconType } from "react-icons";
 import { FaBook, FaBriefcase, FaCalendarAlt, FaComments, FaGithub, FaInstagram, FaTiktok, FaYoutube } from "react-icons/fa";
-import { GiWarPick, GiWoodCabin } from "react-icons/gi";
-import { RiRobot2Fill, RiShieldFill } from "react-icons/ri";
+import { RiRobot2Fill } from "react-icons/ri";
 import RailButtons from "@/components/RailButtons";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { REPO_URL } from "@/lib/site";
+
+// What the bot does, shown: every picture is drawn block for block from a
+// world the bot really played in (see the README)
+interface Showcase {
+  title: string;
+  text: string;
+  image: string;
+  width: number;
+  height: number;
+  alt: string;
+  caption: string;
+  href: string;
+  more: string;
+  /** A picture with a lot in it gets the wider side. */
+  wide?: boolean;
+  /** A second picture, set in the first one's empty corner. */
+  second?: { image: string; width: number; height: number; alt: string };
+}
+
+const SHOWCASE: Showcase[] = [
+  {
+    title: "It builds castles",
+    text: "It thinks up its own castle, gathers the stone and the wood, and builds it block by block. No two are the same. When it's finished, it moves in.",
+    image: "/images/world/castle.webp",
+    width: 1200,
+    height: 895,
+    alt: "A grey stone castle with a tall tower, an arched gate, wooden window bars and a flower bed, standing on a block of grassy ground.",
+    caption: "Two castles it designed and built by itself.",
+    href: "/docs/home/",
+    more: "How it makes a home",
+    second: {
+      image: "/images/world/castle-2.webp",
+      width: 1200,
+      height: 858,
+      alt: "A second, different stone castle with four corner towers, next to a pond.",
+    },
+  },
+  {
+    title: "It names every one",
+    text: "Every castle gets a name of its own. In another world it built these two out of dark stone: The Sunstitch Keep and Red Notch Citadel.",
+    image: "/images/world/castle-3.webp",
+    width: 1200,
+    height: 868,
+    alt: "A dark stone keep around a small courtyard, with white-topped battlements and a wheat field beside it.",
+    caption: "The Sunstitch Keep and Red Notch Citadel, from another world.",
+    href: "/docs/home/",
+    more: "More about its castles",
+    second: {
+      image: "/images/world/castle-4.webp",
+      width: 1200,
+      height: 950,
+      alt: "A tall dark tower with red stone trim and torches along its roof, on a grassy slope.",
+    },
+  },
+  {
+    title: "It lights up the night",
+    text: "When it gets dark, monsters come out. So it puts torches all around its home to keep them away. If one comes close anyway, it fights back or runs.",
+    image: "/images/world/castle-night.webp",
+    width: 1200,
+    height: 895,
+    alt: "The same castle at night, glowing warm from the torches on its walls and on the grass around it.",
+    caption: "The same castle after dark.",
+    href: "/docs/survival/",
+    more: "How it stays alive",
+  },
+  {
+    title: "It grows its own food",
+    text: "It makes a field, puts a fence around it and plants wheat. When the wheat is ripe it harvests, plants again and bakes bread.",
+    image: "/images/world/field.webp",
+    width: 1178,
+    height: 946,
+    alt: "A square field of ripe golden wheat with a wooden fence and torches on the fence posts.",
+    caption: "One of its wheat fields, ready to harvest.",
+    href: "/docs/home/",
+    more: "More about its fields",
+  },
+  {
+    title: "It digs a real mine",
+    text: "Under its home it digs stairs deep into the ground, floor after floor, looking for coal, iron and diamonds. Here the ground is cut open so you can look inside.",
+    image: "/images/world/mine.webp",
+    width: 1800,
+    height: 1419,
+    alt: "The ground cut open like a slice of cake: a long staircase runs down from the surface past nine floors of tunnels, with torches along the way.",
+    caption: "Its mine: the stairs run from the top right down past every floor.",
+    href: "/docs/mining/",
+    more: "Walk through the mine",
+    wide: true,
+  },
+];
 
 interface Feature {
   icon: IconType;
   iconColor: string;
   title: string;
   text: string;
-  href?: string;
+  href: string;
 }
 
-// What the bot does today
+// The rest of what it does, in a few words each
 const FEATURES: Feature[] = [
-  {
-    icon: RiRobot2Fill,
-    iconColor: "text-[#3BABE7]",
-    title: "Lives its own life",
-    text: "Left alone, it works up a ladder of milestones: wooden tools, a shelter, a bed, a farm, a mine, iron, diamonds.",
-    href: "/docs/own-life/",
-  },
   {
     icon: FaComments,
     iconColor: "text-[#E7A83B]",
-    title: "Talks like a player",
-    text: "Type to it in chat, in plain words. It obeys only its owner. \"Stop\", \"come\" and \"follow me\" work at once.",
+    title: "It talks with you",
+    text: "Type to it in the game's chat, in your own words. Say \"come here\" or \"follow me\" and it does.",
     href: "/docs/talking/",
   },
   {
-    icon: GiWarPick,
+    icon: RiRobot2Fill,
     iconColor: "text-[#3BABE7]",
-    title: "Digs a real mine",
-    text: "Stairs down from its shelter, a floor every 10 blocks, four 50-block tunnels a floor, and ore mined as it's uncovered.",
-    href: "/docs/mining/",
-  },
-  {
-    icon: GiWoodCabin,
-    iconColor: "text-[#E7A83B]",
-    title: "Builds and keeps a home",
-    text: "A shelter before the first night, then a stone house, chests, torches, a wheat field and a bridge.",
-    href: "/docs/home/",
-  },
-  {
-    icon: RiShieldFill,
-    iconColor: "text-[#F2F2F2]",
-    title: "Stays alive",
-    text: "Backs away from creepers, swims up for air, digs out of gravel, eats, wears armor, and goes back for its things after a death.",
-    href: "/docs/survival/",
+    title: "It has its own life",
+    text: "Left alone, it doesn't just stand there. It makes tools, finds food and keeps getting better gear.",
+    href: "/docs/own-life/",
   },
   {
     icon: FaBriefcase,
     iconColor: "text-[#E7A83B]",
-    title: "Takes a job",
-    text: "Make it your guard, farmer, miner, hauler or builder. It keeps the job until you say it's off duty.",
+    title: "It takes a job",
+    text: "Ask it to be your guard, your farmer, your miner or your builder, and it gets to work.",
     href: "/docs/roles/",
   },
   {
     icon: FaCalendarAlt,
     iconColor: "text-[#3BABE7]",
-    title: "Plans its day",
-    text: "It keeps a diary, and an AI model plans each day from it. You set a monthly spending cap it can't pass.",
+    title: "It keeps a diary",
+    text: "It writes down its day and plans the next one. Ask it \"what did you do today?\"",
     href: "/docs/day-planner/",
   },
+];
+
+// What a parent will want to know first
+const FOR_PARENTS = [
+  { title: "It listens to one player", text: "The bot obeys the chat of its owner only, and ignores everyone else." },
+  { title: "You set the spending limit", text: "It uses an AI model from OpenAI, which costs money. You choose the most it may spend in a month; it never goes past that." },
+  { title: "It runs on your computer", text: "It joins your own world or your server as one more player. On a public server, check that bots are allowed." },
+  { title: "It's open source", text: "All of its code is public and free to read, change and share." },
+  { title: "Setting it up needs a grown-up, for now", text: "Today it's started from a terminal. An app you just install and open is on the way." },
 ];
 
 // Episodes planned for the channel; nothing is published yet
@@ -83,13 +159,6 @@ const NEXT_UP = [
   { title: "A one-click app", text: "An installer with a window and buttons, so playing with it needs no terminal." },
   { title: "Bots working together", text: "Several bots in one world that share the work." },
   { title: "The Nether and the End", text: "The road to the dragon is written and still being tested in real games." },
-];
-
-const TECH = [
-  { name: "TypeScript", role: "Language" },
-  { name: "Bun", role: "Runtime" },
-  { name: "Mineflayer", role: "Bot framework" },
-  { name: "OpenAI", role: "AI model" },
 ];
 
 // Accounts that don't exist yet: shown greyed out, with no link
@@ -115,22 +184,47 @@ const BUTTON =
 const FeatureCard = ({ feature }: { feature: Feature }): React.JSX.Element => {
   const Icon = feature.icon;
   return (
-    <div className="flex-shrink-0 w-[270px] sm:w-[300px] lg:w-[270px]">
-      <div className="bg-[#232B2B] p-6 pixel-border h-full flex flex-col">
-        <div className="bg-[#5D7C15] w-16 h-16 flex items-center justify-center mb-4 mx-auto pixel-border">
-          <Icon size={36} className={feature.iconColor} />
-        </div>
-        <h3 className="text-xl font-bold mb-3 text-center text-[#7DAF2B]">{feature.title}</h3>
-        <p className="text-gray-300 text-center">{feature.text}</p>
-        {feature.href && (
-          <Link href={feature.href} className="mt-auto pt-4 text-center text-[#E7A83B] hover:text-[#F6C56B] underline">
-            Read how
-          </Link>
-        )}
+    <Link href={feature.href} className="block bg-[#232B2B] p-6 pixel-border hover:bg-[#2A3434] transition h-full">
+      <div className="bg-[#5D7C15] w-14 h-14 flex items-center justify-center mb-4 pixel-border">
+        <Icon size={30} className={feature.iconColor} />
       </div>
-    </div>
+      <h3 className="text-2xl font-bold mb-2 text-[#7DAF2B]">{feature.title}</h3>
+      <p className="text-gray-300 text-lg leading-snug">{feature.text}</p>
+    </Link>
   );
 };
+
+// One thing the bot does: a real picture beside a few words; the sides swap from row to row
+const ShowcaseRow = ({ item, flip }: { item: Showcase; flip: boolean }): React.JSX.Element => (
+  <div className={`grid gap-8 md:gap-12 items-center ${item.wide ? "md:grid-cols-5" : "md:grid-cols-2"}`}>
+    <figure className={`${flip ? "md:order-2" : ""} ${item.wide ? "md:col-span-3" : ""}`}>
+      {item.second ? (
+        // Two pictures: the second sits in the first one's empty corner
+        <div className="relative pb-[20%]">
+          <img src={item.image} width={item.width} height={item.height} alt={item.alt} loading="lazy" className="w-[76%] h-auto" />
+          <img
+            src={item.second.image}
+            width={item.second.width}
+            height={item.second.height}
+            alt={item.second.alt}
+            loading="lazy"
+            className="absolute right-0 bottom-0 w-[56%] h-auto"
+          />
+        </div>
+      ) : (
+        <img src={item.image} width={item.width} height={item.height} alt={item.alt} loading="lazy" className="w-full h-auto" />
+      )}
+      <figcaption className="mt-3 text-center text-lg text-gray-400">{item.caption}</figcaption>
+    </figure>
+    <div className={`${flip ? "md:order-1" : ""} ${item.wide ? "md:col-span-2" : ""}`}>
+      <h3 className="text-4xl md:text-5xl font-bold mb-4 text-[#7DAF2B]">{item.title}</h3>
+      <p className="text-xl md:text-2xl text-gray-100 leading-snug mb-5">{item.text}</p>
+      <Link href={item.href} className="text-xl text-[#E7A83B] hover:text-[#F6C56B] underline">
+        {item.more}
+      </Link>
+    </div>
+  </div>
+);
 
 // The landing page
 const MinecraftBotLanding = (): React.JSX.Element => (
@@ -138,64 +232,82 @@ const MinecraftBotLanding = (): React.JSX.Element => (
     <SiteHeader />
 
     {/* Hero */}
-    <section className="relative overflow-hidden py-20 md:py-28 px-6">
+    <section className="relative overflow-hidden pt-16 md:pt-20 pb-10 px-6">
       {/* Minecraft-style dirt background overlay */}
       <div className="absolute inset-0 z-0 opacity-20 bg-[url('/images/dirt-bg.png')] bg-repeat"></div>
 
       <div className="relative z-10 max-w-5xl mx-auto text-center">
         <h1 className="text-4xl md:text-6xl font-bold mb-6 text-[#7DAF2B]">
-          <span className="block">An AI companion that</span>
+          <span className="block">An AI friend that</span>
           <span className="text-[#E7A83B]">lives in your Minecraft world</span>
         </h1>
 
         <p className="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">
-          Minecraft-GPT joins your server as a player. Talk to it in chat, give it a job, or leave it alone: it builds
-          a shelter, digs its own mine, farms, and works its way from wooden tools to diamonds.
+          Minecraft-GPT joins your game like another player. Talk to it, play together, or leave it alone and come
+          back to see what it built.
         </p>
 
-        <div className="flex flex-wrap justify-center gap-4 mb-10">
+        <div className="flex flex-wrap justify-center gap-4 mb-8">
+          <a href="#look" className={BUTTON}>
+            Look what it can do
+          </a>
           <Link href="/docs/" className={BUTTON}>
             <FaBook size={22} /> Read the docs
           </Link>
-          <a href={REPO_URL} target="_blank" rel="noopener noreferrer" className={BUTTON}>
-            <FaGithub size={24} /> GitHub repository
-          </a>
         </div>
 
-        <div className="bg-[#232B2B] p-6 pixel-border max-w-xl mx-auto">
+        <figure>
+          <img
+            src="/images/world/home.webp"
+            width={1800}
+            height={1194}
+            alt="A piece of a Minecraft world seen from above: two stone castles, three fenced wheat fields, trees, a pond and grassy hills."
+            className="w-full h-auto"
+          />
+          <figcaption className="mt-2 text-lg text-gray-200">
+            A real home the bot made by itself: two castles, three wheat fields, and a mine under the ground.
+          </figcaption>
+        </figure>
+
+        <div className="bg-[#232B2B] p-6 pixel-border max-w-xl mx-auto mt-10">
           <span className="inline-block mb-4 px-4 py-1 text-lg font-semibold text-[#1D1F21] bg-[#E7A83B] pixel-border">
             Coming soon: a one-click app
           </span>
           <p className="text-lg text-gray-200">
-            Today it runs from source: a terminal, Bun and an OpenAI key. An app that anyone can install and start
-            is on the way.
+            Today a grown-up has to set it up from a terminal. An app that anyone can install and start is on the
+            way.
           </p>
         </div>
       </div>
     </section>
 
-    {/* What it does */}
-    <section id="features" className="py-16 px-6 bg-[#2F2F2F] overflow-hidden">
+    {/* What it does, in pictures */}
+    <section id="look" className="py-16 px-6 bg-[#2F2F2F]">
       <div className="max-w-6xl mx-auto">
-        <h2 className="text-3xl font-bold mb-12 text-center text-[#E7A83B]">What it does today</h2>
+        <h2 className="text-3xl md:text-4xl font-bold mb-4 text-center text-[#E7A83B]">Look what it can do</h2>
+        <p className="mb-14 text-center text-lg text-gray-300 max-w-2xl mx-auto">
+          Every picture here is real. Each one shows what the bot built in a real game, block for block.
+        </p>
 
-        <div className="relative">
-          <div className="lg:hidden absolute left-0 top-0 bottom-0 w-12 bg-gradient-to-r from-[#2F2F2F] to-transparent z-10 pointer-events-none"></div>
-          <div className="lg:hidden absolute right-0 top-0 bottom-0 w-12 bg-gradient-to-l from-[#2F2F2F] to-transparent z-10 pointer-events-none"></div>
-          <RailButtons railId="features-rail" what="capabilities" />
+        <div className="space-y-20">
+          {SHOWCASE.map((item, index) => (
+            <ShowcaseRow key={item.title} item={item} flip={index % 2 === 1} />
+          ))}
+        </div>
+      </div>
+    </section>
 
-          {/* A row to swipe on small screens; on wide ones every card is in view, four to a row */}
-          <div
-            id="features-rail"
-            className="flex overflow-x-auto pb-8 hide-scrollbar gap-6 lg:flex-wrap lg:justify-center lg:overflow-visible"
-          >
-            {FEATURES.map((feature) => (
-              <FeatureCard key={feature.title} feature={feature} />
-            ))}
-          </div>
+    {/* The rest of what it does */}
+    <section id="features" className="py-16 px-6">
+      <div className="max-w-6xl mx-auto">
+        <h2 className="text-3xl font-bold mb-10 text-center text-[#E7A83B]">And that&apos;s not all</h2>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {FEATURES.map((feature) => (
+            <FeatureCard key={feature.title} feature={feature} />
+          ))}
         </div>
 
-        <h3 className="text-2xl font-bold mt-8 mb-6 text-center text-[#E7A83B]">Next up</h3>
+        <h3 className="text-2xl font-bold mt-14 mb-6 text-center text-[#E7A83B]">Next up</h3>
         <div className="grid md:grid-cols-3 gap-6">
           {NEXT_UP.map((item) => (
             <div key={item.title} className="bg-[#232B2B] p-5 pixel-border opacity-80">
@@ -209,7 +321,7 @@ const MinecraftBotLanding = (): React.JSX.Element => (
     </section>
 
     {/* Videos: planned episodes */}
-    <section id="videos" className="py-16 px-6">
+    <section id="videos" className="py-16 px-6 bg-[#2F2F2F]">
       <div className="max-w-6xl mx-auto">
         <h2 className="text-3xl font-bold mb-6 text-center text-[#E7A83B]">Videos</h2>
         <p className="mb-12 text-center max-w-3xl mx-auto text-lg">
@@ -217,8 +329,8 @@ const MinecraftBotLanding = (): React.JSX.Element => (
         </p>
 
         <div className="relative">
-          <div className="lg:hidden absolute left-0 top-0 bottom-0 w-12 bg-gradient-to-r from-[#1D1F21] to-transparent z-10 pointer-events-none"></div>
-          <div className="lg:hidden absolute right-0 top-0 bottom-0 w-12 bg-gradient-to-l from-[#1D1F21] to-transparent z-10 pointer-events-none"></div>
+          <div className="lg:hidden absolute left-0 top-0 bottom-0 w-12 bg-gradient-to-r from-[#2F2F2F] to-transparent z-10 pointer-events-none"></div>
+          <div className="lg:hidden absolute right-0 top-0 bottom-0 w-12 bg-gradient-to-l from-[#2F2F2F] to-transparent z-10 pointer-events-none"></div>
           <RailButtons railId="videos-rail" what="videos" />
 
           <div
@@ -248,62 +360,39 @@ const MinecraftBotLanding = (): React.JSX.Element => (
       </div>
     </section>
 
-    {/* About the project */}
-    <section id="about" className="py-16 px-6 bg-[#2F2F2F]">
+    {/* For parents */}
+    <section id="about" className="py-16 px-6">
       <div className="max-w-5xl mx-auto">
-        <h2 className="text-3xl font-bold mb-12 text-center text-[#E7A83B]">About the project</h2>
+        <h2 className="text-3xl font-bold mb-4 text-center text-[#E7A83B]">For parents</h2>
+        <p className="mb-10 text-center text-lg text-gray-300 max-w-3xl mx-auto">
+          Minecraft-GPT is a free, open-source helper for Minecraft Java Edition. It plays by the game&apos;s own
+          rules, like any other player.
+        </p>
 
-        <div className="bg-[#232B2B] p-6 pixel-border overflow-hidden">
-          <p className="text-lg mb-6">
-            Minecraft-GPT is an open-source bot that plays Minecraft Java Edition like a new player would: it learns
-            its surroundings, makes its own tools, and builds itself a home. Every action it takes is written in
-            code and checked in the world afterwards. The AI model chooses what to do; it never writes code or
-            invents actions.
-          </p>
+        <div className="grid md:grid-cols-2 gap-6">
+          {FOR_PARENTS.map((item, index) => (
+            <div key={item.title} className={`bg-[#232B2B] p-6 pixel-border ${index === FOR_PARENTS.length - 1 ? "md:col-span-2" : ""}`}>
+              <h3 className="text-2xl font-bold mb-2 text-[#7DAF2B]">{item.title}</h3>
+              <p className="text-lg text-gray-300 leading-snug">{item.text}</p>
+            </div>
+          ))}
+        </div>
 
-          <ul className="space-y-2 text-gray-300 list-disc pl-6 mb-6 text-lg">
-            <li>
-              <strong className="text-[#E7A83B]">One owner:</strong> it obeys the chat of one player, set when you
-              start it, and ignores everyone else.
-            </li>
-            <li>
-              <strong className="text-[#E7A83B]">Works without the model too:</strong> stop, come, follow and status
-              are handled in code, at once.
-            </li>
-            <li>
-              <strong className="text-[#E7A83B]">A spending cap:</strong> you set the most it may spend on the AI
-              model in a month.
-            </li>
-            <li>
-              <strong className="text-[#E7A83B]">Your server&apos;s rules:</strong> one setting keeps it to your
-              commands only, for servers that don&apos;t allow bots to act on their own.
-            </li>
-          </ul>
+        <p className="mt-8 text-center text-gray-400">Built with TypeScript, Bun, Mineflayer and OpenAI.</p>
 
-          <h3 className="text-xl font-bold text-[#7DAF2B] mt-8 mb-4">Built with</h3>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-            {TECH.map((tech) => (
-              <div key={tech.name} className="bg-[#1D1F21] p-4 pixel-border text-center">
-                <div className="text-[#7DAF2B] font-bold mb-1 text-lg">{tech.name}</div>
-                <div className="text-sm text-gray-400">{tech.role}</div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <Link href="/docs/getting-started/" className={BUTTON}>
-              <FaBook size={20} /> Getting started
-            </Link>
-            <a href={REPO_URL} target="_blank" rel="noopener noreferrer" className={BUTTON}>
-              <FaGithub size={22} /> View on GitHub
-            </a>
-          </div>
+        <div className="mt-6 flex flex-wrap justify-center gap-4">
+          <Link href="/docs/getting-started/" className={BUTTON}>
+            <FaBook size={20} /> Getting started
+          </Link>
+          <a href={REPO_URL} target="_blank" rel="noopener noreferrer" className={BUTTON}>
+            <FaGithub size={22} /> View on GitHub
+          </a>
         </div>
       </div>
     </section>
 
     {/* An example chat */}
-    <section className="py-16 px-6">
+    <section className="py-16 px-6 bg-[#2F2F2F]">
       <div className="max-w-3xl mx-auto">
         <h2 className="text-3xl font-bold mb-4 text-center text-[#E7A83B]">Talking to it</h2>
         <p className="mb-8 text-center text-lg text-gray-300">An example. The bot answers in its own words.</p>

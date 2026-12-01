@@ -54,6 +54,7 @@ src/
 └── lib/                      # Site addresses and the list of docs
 scripts/sync-commands.mjs     # Writes src/content/commands.json
 scripts/share-image.html      # The page the share picture is a screenshot of
+scripts/world-pictures/       # Makes the pictures of what the bot built (public/images/world/)
 public/images/                # Backgrounds, avatars, video thumbnails, the share picture
 ```
 
@@ -93,6 +94,15 @@ Every page uses the same picture with its own title and description (`src/app/la
 
 The icon is `src/app/icon.svg`, an 8 x 8 drawing. `apple-icon.png` (180 x 180) and `favicon.ico` (48 x 48) are the same drawing; remake them when it changes.
 
+## The pictures of what the bot built
+
+The pictures in `public/images/world/` show a world the bot really played in. They are drawn block for block from the saved game, in plain colours, with no game textures:
+
+1. `scripts/world-pictures/dump.ts` reads a box of blocks out of a copy of one of the save's region files. Run it from a checkout of the bot (it uses its `prismarine-nbt`).
+2. `scripts/world-pictures/render.py` builds a small 3D model from that and renders it with Blender, with a see-through background. It can cut blocks away to look inside (the mine), and render by night with the torches lit.
+
+Both files say at the top how to run them. The pictures are saved as WebP, at most 1800 pixels wide.
+
 ## Styling
 
 - The Minecraft look comes from a few classes in `globals.css`: `.minecraft-button` (beveled button), `.pixel-border` (hard black outline), `.pixelated` (blocky images), `.hide-scrollbar` (the card rows).
@@ -102,6 +112,10 @@ The icon is `src/app/icon.svg`, an 8 x 8 drawing. `apple-icon.png` (180 x 180) a
 ## Deployment
 
 Every push to `main` builds and deploys to GitHub Pages (`.github/workflows/deploy.yml`). The custom domain is set in the repository's Pages settings. A deploy can also be started by hand from the **Actions** tab.
+
+## Who the landing page is for
+
+Kids who play Minecraft and their parents. It shows what the bot does with real pictures and a line or two each, and has a section for parents (who it listens to, what it costs, how it's set up). The details and the numbers belong in the docs, not here.
 
 ## Placeholders still on the landing page
 

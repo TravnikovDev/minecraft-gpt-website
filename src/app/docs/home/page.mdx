@@ -5,7 +5,12 @@ export const metadata = {
 
 # Home and buildings
 
-<p className="lede">The bot's home is a small room dug into the ground, with its mine behind the back door. Around it grow the things that make the place livable: light, fields, and a bridge where it needs one.</p>
+<p className="lede">The bot's first home is a small room dug into the ground, with its mine behind the back door. Later it builds itself a castle and moves in. Around its home grow the things that make the place livable: light, fields, and a bridge where it needs one.</p>
+
+<figure>
+  <img src="/images/world/home.webp" width="1800" height="1194" alt="A piece of a Minecraft world seen from above: two stone castles, three fenced wheat fields, trees, a pond and grassy hills." />
+  <figcaption>A real home the bot made: two castles and three wheat fields. The pictures on this page are drawn block for block from a saved game.</figcaption>
+</figure>
 
 ## Picking the place
 
@@ -45,6 +50,21 @@ The furniture has fixed places, with the middle of the room kept free from door 
 The shelter always gets its own crafting table, even when one stands right outside.
 
 The mine has furniture too: a crafting table on every floor, and a furnace and a chest on every second one.
+
+## Castles and houses
+
+Once its chests are filling up, the bot builds a real house above ground.
+
+- **It designs the house itself.** A stronger AI model draws the building, and then what goes inside it. Each one is different: a castle where there's more stone than wood, a house with an attic where there's more wood.
+- **It gathers what the house takes**, then builds it layer by layer, and furnishes it: a bed, chests and barrels, lights, even paintings.
+- **It moves in.** Its biggest house is its home, where it sleeps. The others are guest houses. The shelter stays as the way down to its mine.
+- **It looks after them.** Torches go all around a finished house, and what goes missing from it is put back.
+- It waits longer before each new house, so the world doesn't fill up with them.
+
+<figure>
+  <img src="/images/world/castle.webp" width="1200" height="895" alt="A grey stone castle with a tall tower, wooden window bars and a flower bed." loading="lazy" />
+  <figcaption>A castle the bot designed and built.</figcaption>
+</figure>
 
 ### Smooth stone
 
@@ -95,10 +115,10 @@ It keeps a stock of torches, made from spare coal. When coal is short it burns l
 The first field comes after the mine is started.
 
 - **Crops:** carrots, potatoes, beetroot or wheat, whichever it has. With nothing to sow it breaks grass for wheat seeds.
-- **Size:** 9 by 9, or 7 by 7 or 5 by 5 where the ground is rough, within about 20 blocks of home. It levels the plot first.
+- **Size:** a square near home, smaller where the ground is rough. It levels the plot first.
 - **Water:** the middle block is dug out and filled from its water bucket, once it has one. Before that it prefers a spot beside natural water.
 - **Fence:** wooden, all the way round, with an opening on the side facing home and torches on the posts.
-- **Up to four fields.** A new one is started when the others are fully sown and it has plenty of seeds.
+- **A few fields.** A new one is started when the others are fully sown and it has plenty of seeds. Once it has enough bread and wheat put by, it stops farming.
 
 It looks at the fields every few minutes while above ground. When enough crops are ripe it harvests them, sows again, mends the fence and the craters, and bakes the wheat into bread.
 
