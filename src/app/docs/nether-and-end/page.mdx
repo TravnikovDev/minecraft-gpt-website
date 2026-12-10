@@ -1,19 +1,19 @@
 export const metadata = {
   title: "The Nether and the End",
-  description: "Minecraft-GPT's road from diamonds to the dragon: the portal, the fortress, the eyes of ender, the stronghold and the fight. Written, and still being tested.",
+  description: "Minecraft-GPT's road after the diamonds: obsidian, the portal, a base in the Nether, the tunnel to a fortress, blaze rods, eyes of ender and the stronghold.",
 };
 
 # The Nether and the End
 
-<p className="lede">After the diamonds, the bot's ladder goes on: a portal, the Nether, a stronghold, the dragon. This part is written and still being tested.</p>
+<p className="lede">After the diamond armour, the bot's ladder goes on: obsidian, a portal, a base in the Nether, a fortress, blaze rods. Eyes of ender come after that, then the stronghold.</p>
 
-<p className="note"><strong>Where this stands.</strong> The plan below is in the code, and its arithmetic is covered by tests: the shape of the portal frame, finding the stronghold from two throws, the order of the milestones. No part of this road has been played through in a real game yet. Expect it to get stuck. The parts that work in real games are everything up to the diamonds.</p>
+<p className="note">Where this stands. The road up to the blaze rods has been played in real games. Eyes of ender were added later, with the way to the stronghold, so that part is less tried. The End is switched off for now.</p>
 
 ## How it gets this far
 
-You don't switch it on. It's the next part of [its own life](/docs/own-life/): once all of the ladder before it is done, including the full diamond armor, the bot starts on these milestones by itself.
+You don't switch it on. It's the next part of [its own life](/docs/own-life/). Once the bot wears full diamond armour, it starts on these milestones by itself. They are its main line: no side job goes ahead of the next one.
 
-Each milestone is done in the world it belongs to. In the Nether or the End the bot works only on what can be done there; the rest of its list waits.
+Each milestone is done in the world it belongs to. In the Nether the bot works on what can be done there. The rest of its list waits.
 
 ## The road
 
@@ -23,87 +23,110 @@ Each milestone is done in the world it belongs to. In the Nether or the End the 
     <tr><th>Milestone</th><th>What it takes</th></tr>
   </thead>
   <tbody>
-    <tr><td>Flint and steel</td><td>Iron, and flint from digging gravel.</td></tr>
-    <tr><td>A Nether portal</td><td>A diamond pickaxe, a water bucket and 10 obsidian.</td></tr>
-    <tr><td>A trip to the Nether</td><td>A shield, a diamond sword and a diamond chestplate first.</td></tr>
-    <tr><td>A Nether fortress</td><td>Found by its nether bricks.</td></tr>
-    <tr><td>Blaze rods</td><td>8 of them, for 16 eyes.</td></tr>
-    <tr><td>Ender pearls</td><td>16, from endermen.</td></tr>
-    <tr><td>A bow and arrows</td><td>A bow and 32 arrows, made at home before the long walk.</td></tr>
-    <tr><td>Eyes of ender</td><td>Crafted back in the overworld.</td></tr>
+    <tr><td>10 obsidian</td><td>Lava from under its mine, water, a diamond pickaxe.</td></tr>
+    <tr><td>A Nether portal</td><td>The obsidian, with flint and steel to light it.</td></tr>
+    <tr><td>A base in the Nether</td><td>A room round the far side of the portal, with doors.</td></tr>
+    <tr><td>A Nether fortress</td><td>Found by its nether bricks, then reached by a tunnel.</td></tr>
+    <tr><td>Blaze rods</td><td>8 of them, from the fortress's blaze spawner.</td></tr>
+    <tr><td>Ender pearls</td><td>From endermen, hunted at night.</td></tr>
+    <tr><td>Eyes of ender</td><td>Made at home from the pearls and the rods.</td></tr>
     <tr><td>The stronghold</td><td>Found by throwing eyes.</td></tr>
-    <tr><td>The End portal</td><td>An eye in every empty frame.</td></tr>
-    <tr><td>A trip to the End</td><td>Full diamond armor, the bow, and 64 blocks to build with.</td></tr>
-    <tr><td>The dragon</td><td>The fight.</td></tr>
-    <tr><td>Home from the End</td><td>Out through the exit portal.</td></tr>
   </tbody>
 </table>
 </div>
 
+## Obsidian
+
+The bot makes its own obsidian. It packs at home in iron gear, since anything that falls in lava is gone. Its diamond gear waits in its chests.
+
+- It goes down to the deepest floor of its mine. From there it works out a way to lava off one of its tunnels before digging anything, with rock all round every block of that way.
+- It fills its buckets through one hole at a time, closing each hole again. Where lava lies open in a cave, it takes it through a small peek hole from its tunnel.
+- Back up with its diamond pickaxe, it digs a niche off a tunnel near home. Water stays in one hole. Lava poured into the hole beside it turns to obsidian at once. The niche is closed again afterwards.
+
+If the bot has seen a ruined portal in daylight above the sea, it takes the obsidian there. It never goes looking for one.
+
 ## The portal
 
-The bot needs 10 obsidian for the smallest frame: 2 wide and 3 tall inside, with no corner blocks.
+The portal goes 10 to 30 blocks from the shelter, on open level ground away from its fields and houses. The bot lays a cobblestone floor, builds the frame on cobblestone supports, lights it, then takes the supports down. It tells you where the portal is.
 
-- It mines obsidian it can see, if that obsidian stands on solid ground and not over a lava pool.
-- With none in sight it makes some: it pours its water bucket beside a lava source, waits for the lava to turn, and takes the water back.
-- With no lava in sight either, it makes a mining trip to look for some.
+It goes through in three cases:
 
-It builds the frame on a flat open spot a few blocks from its shelter, lights it with flint and steel, and tells you where it is. It remembers both ends of the portal, and relights one that has gone out.
+- You tell it to. <span className="chat-line">go to the Nether</span> takes it in. In the Nether, <span className="chat-line">go home</span> brings it back.
+- It follows you, when you step into a portal right by it.
+- It makes a trip of its own for the next milestone.
 
-## In the Nether
+Its first visit is a short one by itself, with a stone pickaxe, a stone sword and one piece of gold armour on.
 
-Before it goes it packs flint and steel, blocks to bridge with, and a gold helmet if it has the gold. The helmet stays on in the Nether, so piglins leave it alone. It never hits piglins, zombified piglins or endermen first.
+## The base
 
-- **The fortress.** It looks for nether bricks around it. With none in sight it explores in long legs.
-- **Blaze rods.** It stands near a blaze spawner and fights the blazes that come close. Hurt, it backs off and eats before going back.
-- **The way home** is the portal it came through.
+On the far side the bot builds a base round its portal before anything else. Where there is rock, it digs the room into it. Where the portal hangs in the open, it builds a platform out.
+
+- The room is 8 by 7 blocks and 4 high, of strong blocks. Its floor is never netherrack, which burns for good once lit.
+- It has walls, a roof against fireballs and a wooden double door in the middle of each wall. The doors go in first, since a ghast fires through an open doorway.
+- Inside are double chests in the corners, a crafting table and torches.
+
+## Trips into the Nether
+
+- The bot packs at home: iron armour with two pieces of gold, so piglins leave it alone. Its diamond gear stays in its chests.
+- It walks only through the ways it built: its base, its tunnels, its walkway, its ladder. It never crosses the open Nether.
+- It keeps off lava, crossing a lava lake only on a floor of its own strong blocks.
+- It turns back when hurt, when out of food, or after 15 minutes.
+- Nothing of its own cuts in on a Nether trip, apart from starving and the reflexes.
+
+## The tunnel to the fortress
+
+The bot looks for nether bricks from its base. With no fortress in sight it tunnels out of the base's front door, looking round every 16 blocks. If that tunnel finds none, the next ones leave by the other doors.
+
+Once it knows a fortress, it digs a tunnel to it at the height of its base, 2 wide and 3 high.
+
+- Lava or water beside a column is sealed before the next block is dug.
+- Where the tunnel runs through open air, the bot builds its floor, walls and roof, like a closed bridge.
+- Out in the open the walls get windows of iron bars, as a fortress has.
+- Torches hang on the walls every 16 blocks.
+
+From the tunnel's end a walled walkway leads to a spot beside one of the fortress's bridges. A shaft with a ladder goes down to the bridge deck. At the foot of the ladder stands a small walled hall, so nothing shot along the bridge reaches the ladder. A sign marks where the way down starts.
+
+## Blaze rods
+
+Blaze rods take a trip of their own, with a diamond sword, a bow and golden apples. The bot sets off only in good health.
+
+- It builds a covered way from its hall to the blaze spawner, along the fortress's own floor.
+- It puts torches on the spawner and round it. Blazes need the dark, so no swarm comes from a lit spawner. The few that still come are from the fortress's dark parts.
+- It waits a few steps back in its covered way, round the last turn, out of sight of the spawner. Blazes come in to it one at a time, dropping their rods at its feet.
+- It hits a blaze within reach with its sword. One further off gets an arrow. Its shield is up in between, turned toward the blaze about to fire.
+- Badly hurt, it eats a golden apple. It leaves when its health is low with its apples nearly gone.
+- It never breaks the spawner.
+
+<span className="chat-line">go for blaze rods</span> sends it on this trip.
+
+If the bot dies in the Nether, it doesn't walk back at once. Its next trip picks its things up, unless they fell in lava.
 
 ## Pearls and eyes
 
-Ender pearls come from endermen in the overworld, by night as well as by day. With a lot of gold to spare it also barters with piglins for a few more.
+Ender pearls come from endermen. Once the bot has diamond armour with a diamond sword, it hunts them at night, every night while it is short of pearls. It looks an enderman in the head until it gets angry, then fights it. It never trades with piglins.
 
-An eye of ender is one pearl and one blaze powder. It makes 16: twelve for the frame, and spares for the throws that break.
+An eye of ender is one pearl and one blaze powder. The bot makes the eyes at home.
 
 ## The bow and the arrows
 
-The end crystals on the pillars heal the dragon, so the bot takes a bow and 32 arrows.
+The bot shoots blazes that stay out of reach, so it needs a bow with arrows.
 
-- **String** for the bow comes from its chests, or from spiders. They stay around by day and come out at night.
-- **Feathers** come from chickens, **flint** from gravel, and the sticks from wood.
-- The arrows are made a few at a time, so a try that's cut short keeps what it made.
-
-The trip to the End waits until the bow and the arrows are ready.
+- String for the bow comes from its chests, or from spiders it hunts at night.
+- Feathers come from chickens, flint from gravel, sticks from wood.
+- Skeletons on its night hunts bring arrows too, with the odd bow.
 
 ## Finding the stronghold
 
 An eye of ender, thrown, flies toward the stronghold. The bot uses that the way a player does:
 
-1. It throws an eye and notes the direction it flew.
-2. It walks about 120 blocks to the side and throws another.
-3. Each throw is a line on the map. Where the two lines cross is its guess.
-4. It walks to the crossing and throws again. An eye that goes down into the ground means the stronghold is below.
+1. It throws an eye, noting the direction it flew.
+2. It walks 250 blocks that way, then throws another.
+3. It goes on like this until an eye goes down into the ground.
 
-There it digs down in stages, looking for the portal's frame at each depth, then follows the stone bricks to the portal room. If it finds nothing, it forgets the guess and starts again.
+There it digs down by stairs, never a shaft, to the portal room. It breaks the silverfish spawner in that room.
 
-In the portal room it puts an eye in every empty frame block. It doesn't start with fewer eyes than there are empty frames. When the portal opens it tells you, and remembers it: from then on it walks back to the portal room from wherever it is.
+## What is switched off
 
-## The dragon
-
-It goes in with full diamond armor, its best sword, the bow and 64 blocks.
-
-- **Getting to the island.** It bridges to the middle with the blocks it carries.
-- **The crystals.** It shoots the ones it can see from the ground. It doesn't climb the pillars.
-- **The fight.** It waits near the middle of the island and hits the dragon's head when the dragon comes down. It moves out of the dragon's breath and eats when its health gets low.
-- **The void.** It only steps onto end stone, obsidian or bedrock.
-
-When the dragon is dead it tells you, leaves through the exit portal and comes out at home, by its bed.
-
-If it dies in the End, the things it dropped there are given up; it walks back to the stronghold and goes in again. If it dies in the Nether, it goes back through its portal for its things.
-
-## What it can't do yet
-
-- Deal with the caged crystals or climb the pillars.
-- Use beds, potions or a water bucket in the fight.
-- Go to the Nether or the End on your order: there's no command for it, only the ladder.
+The last part of the road is written in the code, switched off for now: opening the End portal, the trip to the End, the dragon. The bot stops at the stronghold.
 
 <p className="note">This road is in the bot's code in <a href="https://github.com/TravnikovDev/Minecraft-GPT/tree/master/src/skills/endgame">src/skills/endgame</a>.</p>

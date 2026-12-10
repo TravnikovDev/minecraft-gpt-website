@@ -75,7 +75,7 @@ export interface Kind {
 export const KIND: Record<string, Kind> = {
   stairs: { fill: "stairs", text: "Stairs (5 high)" },
   stairsDown: { fill: "stairs", dash: true, text: "Stairs on down (under the floor)" },
-  stairBlock: { fill: "cobble", text: "Cobblestone stair block" },
+  stairBlock: { fill: "cobble", text: "The floor of a step" },
   room: { fill: "room", text: "Room (3 × 3, 3 high)" },
   end: { fill: "room", mark: "s", text: "Stairs' end" },
   table: { fill: "wood", mark: "T", text: "Crafting table" },
@@ -137,7 +137,7 @@ function floorPlan(lenOf: (arm: string) => number, opts: PlanOptions = {}): Cell
   };
   const stairsBack = opts.stairsBack ?? 20;
   for (let a = -stairsBack; a <= -1; a++) add(a, 0, "stairs", `Stairs, step ${20 + a + 1} of 20 from the shelter (the floor is step 20)`, 3);
-  if (opts.stairsOn !== false) for (let a = 3; a <= 12; a++) add(a, 0, "stairsDown", `Stairs on down to the next floor: ${a - 2} of 10 blocks deeper`, 0);
+  if (opts.stairsOn !== false) for (let a = 3; a <= 17; a++) add(a, 0, "stairsDown", `Stairs on down to the next floor: ${a - 2} of 15 blocks deeper`, 0);
   for (let a = 0; a <= 2; a++) {
     for (let c = -1; c <= 1; c++) {
       if (a === 0 && c === 0) add(a, c, "end", "The stairs end here, in the middle of the room's back side", 2);
@@ -186,12 +186,12 @@ function armLabels(total: number, lenOf?: (arm: string) => number): MapLabel[] {
 }
 
 // Side view of the stairs: x along, y = height. The shelter stands at y 68 in the example,
-// so the 1st floor is 20 down and each floor after it 10 deeper.
-const floorY = (n: number): number => 48 - 10 * n;
+// so the 1st floor is 20 down and each floor after it 15 deeper.
+const floorY = (n: number): number => 48 - 15 * n;
 
 function sideStairs(t: number, floors: number): Scene {
   const cells: Cell[] = [];
-  const hubs = [20, 32, 44, 56].slice(0, floors);
+  const hubs = [20, 37, 54, 71].slice(0, floors);
   const last = hubs[hubs.length - 1] + 3;
   const shown = Math.max(1, Math.round(t * last));
   let y = 68;
@@ -202,7 +202,7 @@ function sideStairs(t: number, floors: number): Scene {
     if (i > 0 && !flat) y -= 1;
     const floorIdx = hubs.indexOf(i);
     for (let h = 0; h < 5; h++) cells.push({ x: i, y: y + h, kind: "stairs", label: `Step ${i}: feet at y ${y}${floorIdx >= 0 ? ` (${ORDINAL[floorIdx]} floor)` : ""}`, z: 2 });
-    cells.push({ x: i, y: y - 1, kind: "stairBlock", label: `Step ${i}'s floor (a cobblestone stair block once paved)`, z: 2 });
+    cells.push({ x: i, y: y - 1, kind: "stairBlock", label: `Step ${i}'s floor`, z: 2 });
     if (hub !== undefined) {
       const fy = floorY(hubs.indexOf(hub));
       for (let h = 0; h < 3; h++) cells.push({ x: i, y: fy + h, kind: "room", label: `${ORDINAL[hubs.indexOf(hub)]} floor's room (y ${fy})`, z: 3 });
@@ -226,7 +226,7 @@ function sections(): Scene {
   ];
   for (const p of parts) {
     for (let x = 0; x < p.w; x++) for (let y = 0; y < p.h; y++) cells.push({ x: p.x0 + x, y, kind: p.kind, label: p.label, z: 2 });
-    if (p.name === "stairs") cells.push({ x: p.x0, y: -1, kind: "stairBlock", label: "The step's stair block", z: 2 });
+    if (p.name === "stairs") cells.push({ x: p.x0, y: -1, kind: "stairBlock", label: "The step's floor", z: 2 });
   }
   const labels = parts.map((p) => ({ x: p.x0 + p.w / 2 - 0.5, y: p.h + 0.9, text: `${p.name} · ${p.w}×${p.h}` }));
   return { cells, labels, flipY: true, bot: { x: 4, y: 0, tall: true, label: "The bot: 2 blocks tall" }, bounds: [-2, -2, 16, 7] };
@@ -290,9 +290,9 @@ export const STEPS: Step[] = [
       ["Pokeholes", "every 3rd block, both sides, 5 long, 1 wide, 3 high"],
       ["Room", "3 × 3, 3 high, with a crafting table and a furnace"],
       ["Stairs", "1 wide, 5 high, 1 forward and 1 down per step"],
-      ["Floors", "the 1st 20 steps down, then every 10 blocks deeper"],
+      ["Floors", "the 1st 20 steps down, then every 15 blocks deeper"],
     ],
-    example: "With the shelter's back door at y 68, the 1st floor is at y 48 and the 2nd at y 38.",
+    example: "With the shelter's back door at y 68, the 1st floor is at y 48 and the 2nd at y 33.",
     code: "floorCells, sleeveBase, POKE_EVERY, POKE_LENGTH, ARM_LENGTH",
     build: (_t, ctx) => ({ cells: floorPlan(() => ctx.len), labels: armLabels(ctx.len) }),
   },
@@ -301,17 +301,16 @@ export const STEPS: Step[] = [
     nav: "The stairs",
     anim: 2600,
     title: "The stairs: a diagonal, 5 high",
-    body: "From the shelter's back wall the stairs go down one block forward and one block down per step. They are 5 high, so a cobblestone stair block fits on each step with room to walk. Every step is a closed tube: floor, side walls and roof are kept solid, and where the stairs cross a cave the gaps are filled on the way down. Every trip starts by checking the whole staircase and filling what's open; with stairs still open, there's no mining below them that trip.",
+    body: "From the shelter's back wall the stairs go down one block forward and one block down per step. They are 5 high. Every step is a closed tube: floor, side walls and roof are kept solid, and where the stairs cross a cave the gaps are filled on the way down. Every trip starts by checking the whole staircase and filling what's open; with stairs still open, there's no mining below them that trip.",
     facts: [
       ["Per step", "1 forward, 1 down"],
       ["Height", "5 blocks; lower near the surface, so 2 blocks of ground stay over them"],
       ["To the 1st floor", "20 steps"],
-      ["Paving", "once it owns 200 cobblestone: one stair block per bare step"],
-      ["Blocked going down", "the stairs turn: right, then left"],
+      ["Blocked going down", "another way is tried: forward, right, left, back"],
       ["Lowest floor", "never below y -54 (just over bedrock)"],
     ],
     example: "The way in is always by the shelter and down its own stairs, never a shaft dug down from the grass.",
-    code: "stepAt, stepShell, paveMineStairs",
+    code: "stepAt, stepShell",
     build: (t) => sideStairs(t, 1),
   },
   {
@@ -325,7 +324,7 @@ export const STEPS: Step[] = [
       ["Stairs' end", "middle of the back side (marked s)"],
       ["Crafting table", "front-left corner (marked T)"],
       ["Furnace", "back-right corner, under the sign (marked F)"],
-      ["Sign", "\"1st floor\", \"2nd floor\"…"],
+      ["Sign", "the floor's name: \"floor 1.1\", \"floor 2.1\"…"],
     ],
     code: "digFloorRoom, ROOM_CELLS",
     build: () => ({
@@ -391,9 +390,9 @@ export const STEPS: Step[] = [
     id: "heights",
     nav: "Heights",
     title: "How high each part is",
-    body: "Seen end-on, each part has its own size. The stairs are 5 high for the stair blocks. Sleeves, pokeholes and the room are 3 high. Everything is 1 wide except the room. The bot is 2 blocks tall, so a 3-high tunnel leaves a block over its head for gravel to fall into before it hits the bot.",
+    body: "Seen end-on, each part has its own size. The stairs are 5 high. Sleeves, pokeholes and the room are 3 high. Everything is 1 wide except the room. The bot is 2 blocks tall, so a 3-high tunnel leaves a block over its head for gravel to fall into before it hits the bot.",
     facts: [
-      ["Stairs", "1 wide, 5 high (+ the stair block)"],
+      ["Stairs", "1 wide, 5 high"],
       ["Sleeve", "1 wide, 3 high"],
       ["Pokehole", "1 wide, 3 high"],
       ["Room", "3 wide, 3 high"],
@@ -558,17 +557,17 @@ export const STEPS: Step[] = [
     id: "deeper",
     nav: "Deeper floors",
     anim: 3000,
-    title: "A floor every 10 blocks deeper",
-    body: "From each floor the stairs go on 10 blocks deeper to the next one, with the same room, sleeves and pokeholes. If water, lava or something built blocks the way down, the stairs turn: right, then left, from the floor they came down from, then one floor higher. With every way down blocked, or at the bottom, it digs side routes off its lowest floor's sleeves instead: every 3 blocks, 10 long.",
+    title: "A floor every 15 blocks deeper",
+    body: "From each floor the stairs go on 15 blocks deeper to the next one, with the same room, sleeves and pokeholes. Each way down is looked along before it is dug. If water, lava, a cave or another part of the mine blocks it, the bot tries the next way: forward, right, left, then back. With every way from a floor blocked, it tries the floor above. With nothing left there, it digs side routes off its lowest floor's sleeves, every 3 blocks, 10 long. A mine that is dug out is followed by a new one, under an entrance house of its own.",
     facts: [
       ["1st floor", "20 steps down"],
-      ["Then", "every 10 blocks deeper"],
-      ["Blocked", "the stairs turn right, then left"],
+      ["Then", "every 15 blocks deeper"],
+      ["Blocked", "the next way: forward, right, left, back"],
       ["Bottom", "never below y -54"],
       ["No way deeper", "side routes off the lowest floor, 10 long"],
     ],
-    example: "With the shelter at y 68: floors at y 48, 38, 28 and 18.",
-    code: "hubStep, LEVEL_STEP, turnStairs",
+    example: "With the shelter at y 68: floors at y 48, 33, 18 and 3.",
+    code: "hubStep, LEVEL_STEP, nextJob",
     build: (t) => sideStairs(t, 4),
   },
   {

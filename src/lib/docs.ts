@@ -24,13 +24,13 @@ export const DOCS: DocEntry[] = [
   {
     slug: "own-life",
     title: "Its own life",
-    blurb: "What it does left alone: the ladder of milestones from wooden tools to diamonds.",
+    blurb: "What it does left alone: the ladder of milestones from wooden tools to the Nether, the night, its chores.",
     ready: true,
   },
   {
     slug: "home",
     title: "Home and buildings",
-    blurb: "The shelter, the stone house, chests, lighting, the farm and the bridge.",
+    blurb: "The shelter, chests, the fields, the buildings it designs, its roads, bridges and village square.",
     ready: true,
   },
   {
@@ -60,7 +60,7 @@ export const DOCS: DocEntry[] = [
   {
     slug: "nether-and-end",
     title: "The Nether and the End",
-    blurb: "The road from diamonds to the dragon. Written, and still being tested.",
+    blurb: "Obsidian, the portal, a base, the tunnel to a fortress, blaze rods, then the stronghold.",
     ready: true,
   },
   {

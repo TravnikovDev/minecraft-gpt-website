@@ -76,7 +76,7 @@ Reflexes don't cancel tasks. The body has three resources in `core/leases.ts`: `
 
 Every change to the game goes through `core/primitives.ts` (`goTo`, `breakBlock`, `placeBlockAt`, `equipItem`, `craftWith`, `useBlock`, `hitEntity`, `sleepIn` and the rest) or `core/containers.ts` (chests and furnaces).
 
-A primitive checks before it acts, acts under a time limit and the task's stop signal, then **looks at the world again**. A block that came back after digging is a failure, not a success.
+A primitive checks before it acts, acts under a time limit and the task's stop signal, then looks at the world again. A block that came back after digging counts as a failure.
 
 It returns an `ActionResult`:
 
@@ -88,7 +88,7 @@ type ActionResult<T = void> =
 
 `FailReason` is a fixed list: `aborted`, `interrupted`, `timeout`, `disconnected`, `unreachable`, `out_of_reach`, `unknown_block`, `not_found`, `no_tool`, `refused`, `reverted`, `forbidden`, `occupied`, `no_support`, `full`, `missing_items`, `error`. Use `describeFailure(result)` to turn one into a chat line.
 
-**The boundary check.** `scripts/checkBoundaries.ts` counts direct game-changing calls outside `src/core/`: `bot.dig`, `bot.placeBlock`, `bot.equip`, `bot.chat` and the like, and any use of the pathfinder or combat plugins. Each file has an allowed count, and the count may only go down. `bun run check` fails if you add one.
+The boundary check. `scripts/checkBoundaries.ts` counts direct game-changing calls outside `src/core/`: `bot.dig`, `bot.placeBlock`, `bot.equip`, `bot.chat` and the like, and any use of the pathfinder or combat plugins. Each file has an allowed count, and the count may only go down. `bun run check` fails if you add one.
 
 ## The narrator
 
@@ -115,7 +115,7 @@ Memory is one JSON file per world, in `worlds/`, picked from the world the serve
 
 It holds places, chests and what's in them, the bed, the last death, milestones reached, the diary, the plan, lessons, the job and the keep-out areas.
 
-What the bot **has right now** is never stored: tool tiers, food, shelter and bed are computed on each call in `skills/capabilities.ts`.
+What the bot has right now is never stored: tool tiers, food, shelter and bed are computed on each call in `skills/capabilities.ts`.
 
 ## Getting an item
 
@@ -146,19 +146,19 @@ export async function execute(args: { yesterday?: boolean | null } = {}): Promis
 }
 ```
 
-1. **Write the module.** The description is what the model reads, so say when to use the command and give example phrases.
-2. **Parameters are strict.** Every field is present; one that may be left out is `.nullable()`, never `.optional()`.
-3. **Add its line** to `src/commands/all.ts`: `export * as Diary from "./Diary";`. That's the registration. The name becomes `diary`, and the model's tool list is built from this file.
-4. **Load heavy modules lazily.** Inside a command, import the curriculum, the planner, roles and other commands with `await import(...)`. A static import closes a cycle through the registry.
-5. **Act through actions and primitives**, and speak with `reply`, `report` or `chatter`.
-6. **Update the count** in `tests/commandList.test.ts`, then regenerate the site's [command reference](/docs/commands/).
+1. Write the module. The description is what the model reads, so say when to use the command and give example phrases.
+2. Parameters are strict. Every field is present; one that may be left out is `.nullable()`, never `.optional()`.
+3. Add its line to `src/commands/all.ts`: `export * as Diary from "./Diary";`. That's the registration. The name becomes `diary`, and the model's tool list is built from this file.
+4. Load heavy modules lazily. Inside a command, import the curriculum, the planner, roles and other commands with `await import(...)`. A static import closes a cycle through the registry.
+5. Act through actions and primitives, and speak with `reply`, `report` or `chatter`.
+6. Update the count in `tests/commandList.test.ts`, then regenerate the site's [command reference](/docs/commands/).
 
 Optional: a command that should answer at once or cut in on running work is added to the lists at the top of `managers/aiManager.ts`; one that should resume after being cut off, to the lists in `managers/actionManager.ts`.
 
 ## Adding a goal or a job
 
-- **A planner goal** is one entry in `GOALS` in `planner/goals.ts`, over a skill that already exists: `feasible` says whether it's possible now, `ready` whether it can start from where the bot stands. A new argument is a nullable field in `StepSchema` in `planner/plan.ts`.
-- **A job** is a file in `src/roles/` that exports a shift, an entry in `JOBS` in `roles/role.ts`, and a line in `roles/runner.ts`.
+- A planner goal is one entry in `GOALS` in `planner/goals.ts`, over a skill that already exists: `feasible` says whether it's possible now, `ready` whether it can start from where the bot stands. A new argument is a nullable field in `StepSchema` in `planner/plan.ts`.
+- A job is a file in `src/roles/` that exports a shift, an entry in `JOBS` in `roles/role.ts`, and a line in `roles/runner.ts`.
 
 ## Tests and checks
 

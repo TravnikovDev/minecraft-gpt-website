@@ -158,7 +158,7 @@
       {
         "name": "range",
         "optional": true,
-        "text": "Maximum range to search for mobs. Default is 16 blocks."
+        "text": "Maximum range to search for mobs. Default is 32 blocks."
       }
     ]
   },
@@ -516,7 +516,7 @@
   {
     "name": "CheckChest",
     "title": "Check chest",
-    "summary": "Tells what is in the nearest chest, or where an item is stored (\"Where are my diamonds?\").",
+    "summary": "Tells what is in the chest nearest to the bot, or where an item is stored (\"Where are my diamonds?\").",
     "examples": [
       "Where are my diamonds?",
       "What's in the chest?",
@@ -533,9 +533,27 @@
     ]
   },
   {
+    "name": "CheckChestNearMe",
+    "title": "Check chest near me",
+    "summary": "Comes to the owner, looks in the chest (or barrel) the OWNER looks at, else the one nearest to them, says what's inside and remembers it. Use this, not checkChest, when the chest is by the owner or the owner points at it.",
+    "examples": [
+      "Check the chest near me",
+      "Look in this chest",
+      "What's in the chest next to me?",
+      "Check all the chests near me"
+    ],
+    "parameters": [
+      {
+        "name": "all",
+        "optional": true,
+        "text": "true for all the chests near the owner ('these chests', 'the chests near me'); false or null for only one."
+      }
+    ]
+  },
+  {
     "name": "PlantSaplings",
     "title": "Plant saplings",
-    "summary": "Plants saplings the bot carries: on the stumps of trees it cut (replanting them), or with near \"owner\" on free ground next to the owner (\"plant it here\"). Not for picking saplings up (that's pickupNearbyItems).",
+    "summary": "Plants saplings: in a good place 30 to 80 blocks from the bot's home (from its chests too), or with near \"owner\" those it carries on free ground next to the owner (\"plant it here\"). Not for picking saplings up (that's pickupNearbyItems).",
     "examples": [
       "plant it here",
       "Replant the trees",
@@ -547,12 +565,12 @@
       {
         "name": "near",
         "optional": true,
-        "text": "\"owner\" to plant next to the owner; null for the stumps of trees it cut."
+        "text": "\"owner\" to plant next to the owner; null for a good place near its home."
       },
       {
         "name": "sapling",
         "optional": true,
-        "text": "Which sapling, e.g. oak_sapling; null for any it carries."
+        "text": "Which sapling, e.g. oak_sapling; null for any it has."
       },
       {
         "name": "count",
@@ -709,11 +727,11 @@
   {
     "name": "TellLocation",
     "title": "Tell location",
-    "summary": "Reports the bot's current position (x, y, z coordinates).",
+    "summary": "Says where the bot is now: in its house, its shelter or a field, on which floor and in which tunnel of its mine, near one of its places, or how far from home and what for, with its coordinates and how far that is from the owner.",
     "examples": [
       "Where are you?",
+      "Which floor are you on?",
       "How far are you?",
-      "Tell me your location",
       "What's your current position?"
     ],
     "parameters": []
@@ -721,25 +739,25 @@
   {
     "name": "WhereIs",
     "title": "Where is",
-    "summary": "Answers where something is, from what the bot remembers: where it died, the base, its bed, crafting tables, furnaces, mines, the chests it knows, or which chest holds an item. Answers immediately, even while busy.",
+    "summary": "Answers where something is, from what the bot remembers: where it died, the base, its bed, crafting tables, furnaces, mines and each floor of its mine, its shelter, fields, bridges, portals and what else it built, the chests it knows, or which chest holds an item. At any distance, in every dimension. Answers immediately, even while busy.",
     "examples": [
-      "Where did you die?",
-      "Where is the base?",
-      "Where's your bed?",
-      "Where are the chests?",
-      "Where is the iron?",
-      "Do we have diamonds in a chest?"
+      "Where's the 4th floor?",
+      "), ",
+      " (what ",
+      "), ",
+      ", ",
+      ", "
     ],
     "parameters": [
       {
         "name": "what",
         "optional": false,
-        "text": "What to find."
+        "text": "What to find (home: its shelter; built: its fields, bridges, portals and other things it made or found)."
       },
       {
         "name": "item_name",
         "optional": true,
-        "text": "The item, when what is \"item\"; null otherwise."
+        "text": "The item, when what is \"item\"; the floor's number, when what is \"floor\"; null otherwise."
       }
     ]
   },
@@ -774,7 +792,7 @@
   {
     "name": "Autonomy",
     "title": "Autonomy",
-    "summary": "Turns the bot's own life on or off. On: when the owner gives no orders, it works toward its milestones by itself (tools, a shelter, food, a bed, chests) and sleeps in its shelter at night. Off: it only does what the owner asks.",
+    "summary": "Turns the bot's own life on or off. On: any job it has for the owner ends, and when the owner gives no orders, it works toward its milestones by itself (tools, a shelter, food, a bed, chests) and sleeps in its shelter at night. Off: it only does what the owner asks.",
     "examples": [
       "Go live your life",
       "You're free",
@@ -826,6 +844,31 @@
     "parameters": []
   },
   {
+    "name": "ForgetLostThings",
+    "title": "Forget lost things",
+    "summary": "The owner already has the things the bot dropped when it died, or says not to go for them: the bot stops going back for them, and forgets them.",
+    "examples": [
+      "I collected your things",
+      "I have your stuff",
+      "Stop trying to get your things back",
+      "Forget your items",
+      "Don't go back for your things"
+    ],
+    "parameters": []
+  },
+  {
+    "name": "GetBlazeRods",
+    "title": "Get blaze rods",
+    "summary": "Go for blaze rods: the bot packs at home for the Nether (gold armour, golden apples, bow and arrows, food), goes through its portal, along its tunnel and down to the fortress's blaze spawner, and fights blazes for their rods.",
+    "examples": [
+      "go for blaze rods",
+      "get blaze rods",
+      "go farm blazes",
+      "kill some blazes"
+    ],
+    "parameters": []
+  },
+  {
     "name": "StarterKit",
     "title": "Starter kit",
     "summary": "Gets basic gear when the bot has little or nothing: a wooden sword and pickaxe (gathering wood itself if needed) and some food (sweet berries or hunting nearby animals). It does this on its own after respawning empty-handed.",
@@ -839,7 +882,7 @@
   {
     "name": "Sleep",
     "title": "Sleep",
-    "summary": "Goes to bed and sleeps (sleeping skips the night and sets the bot's spawn point). The bot remembers its own bed and goes back to it; with no bed of its own it uses the nearest one, or places one from its inventory. Use this for anything about beds and sleeping.",
+    "summary": "Goes to bed and sleeps (sleeping skips the night and sets the bot's spawn point). It stays in bed until morning, or until it's told to do something else. The bot remembers its own bed and goes back to it; with no bed of its own it uses the nearest one, or places one from its inventory. Use this for anything about beds and sleeping.",
     "examples": [
       "Go to sleep",
       "Go to your bed",
@@ -898,6 +941,25 @@
         "name": "z",
         "optional": false,
         "text": "Target z coordinate."
+      }
+    ]
+  },
+  {
+    "name": "UseNetherPortal",
+    "title": "Use nether portal",
+    "summary": "Takes the bot through its Nether portal: into the Nether, or back to the overworld. With no portal yet, it builds one near its home first (it needs 10 obsidian and flint and steel).",
+    "examples": [
+      "Go to the Nether",
+      "Let's go to the Nether",
+      "Go back to the overworld",
+      "Go home",
+      "Leave the Nether"
+    ],
+    "parameters": [
+      {
+        "name": "to",
+        "optional": false,
+        "text": "Where to go: \"the_nether\", or \"overworld\" to come back."
       }
     ]
   },

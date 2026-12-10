@@ -19,9 +19,9 @@ Ask in chat, in your own words, standing where the work is:
 
 The bot answers with what it took on, for example that it's your farmer for wheat at a place, and which chest the results go in.
 
-- **The place of the job is where you stand** when you ask. The farmer, the hauler and the builder need to see you, or they ask you to stand at the spot and say it again.
-- **"The chest next to me"** is the nearest chest or barrel within 6 blocks of you. Without one it uses the nearest chest it knows.
-- **One job at a time.** A new job replaces the old one.
+- The place of the job is where you stand when you ask. The farmer, the hauler and the builder need to see you, or they ask you to stand at the spot and say it again.
+- "The chest next to me" is the nearest chest or barrel within 6 blocks of you. Without one it uses the nearest chest it knows.
+- One job at a time. A new job replaces the old one.
 - The job is remembered across restarts.
 
 <div className="table-wrap">
@@ -42,11 +42,11 @@ Both are answered in code, without the AI model.
 
 A job is done in shifts: one bounded round of work, then a rest the job sets itself. A shift starts only when there is work, so a farmer with nothing ripe just waits.
 
-- **Your orders come first.** An order cuts in on a shift; the job goes on afterwards.
-- **A job comes before its own life.** Between shifts the bot goes on with its [own life](/docs/own-life/).
-- **Reflexes** pause a shift like any other work. See [Survival and reflexes](/docs/survival/).
-- **"stop"** ends the shift. The job is kept, and it starts again by itself a minute later. To end the job, say it's off duty.
-- **Day and night.** The farmer, the hauler and the builder rest from sunset to dawn. The guard and the miner work at night too.
+- Your orders come first. An order cuts in on a shift; the job goes on afterwards.
+- A job comes before its own life. Between shifts the bot goes on with its [own life](/docs/own-life/).
+- Reflexes pause a shift like any other work. See [Survival and reflexes](/docs/survival/).
+- "stop" ends the shift. The job is kept, and it starts again by itself a minute later. To end the job, say it's off duty.
+- Day and night. The farmer, the hauler and the builder rest from sunset to dawn. The guard and the miner work at night too.
 
 When a shift fails, the bot tells you the reason once and rests before trying again: 30 seconds, then 1, 2, 4, 8 and at most 10 minutes. After three shifts in a row with nothing done it pauses for ten minutes and says so.
 
@@ -55,7 +55,7 @@ When a shift fails, the bot tells you the reason once and rests before trying ag
 It follows you 3 blocks behind and fights the hostile mobs that come for you: any within 10 blocks of you that it can see.
 
 - A fight ends when the mob is dead or has run 14 blocks from you. A mob it can't get to is left alone for a minute.
-- Ask it to **stay** and it guards the spot where you stood. Ask it to **patrol** and it walks around that spot.
+- Ask it to stay and it guards the spot where you stood. Ask it to patrol and it walks around that spot.
 - It never attacks players, pets, horses, villagers, golems or neutral mobs such as endermen and piglins. Creepers are left to its own creeper reflex.
 - It works while it can see you. With you away, a following guard has nothing to do.
 
@@ -103,7 +103,7 @@ It builds one of three things at the spot, block by block:
 
 - It gets the materials itself: from its chests, its mine and the trees. If it can't, it tells you what's missing and how many.
 - It clears ground and plants out of the way, and fills in water and lava.
-- **It won't break your blocks.** A chest or a built block in the way is named, with its place, and left alone. Natural blocks like dirt, stone, sand and leaves count as ground and are cleared, even if you placed them.
+- It won't break your blocks. A chest or a built block in the way is named, with its place, and left alone. Natural blocks like dirt, stone, sand and leaves count as ground and are cleared, even if you placed them.
 - When the build is finished it says so, and the job ends by itself.
 
 ## On servers with rules about bots

@@ -26,8 +26,8 @@ These are handled in code, without the AI model. They work instantly, and they k
     <tr><td><span className="chat-line">stop</span></td><td>Stops what it's doing and drops everything waiting. "halt" and "freeze" work too.</td></tr>
     <tr><td><span className="chat-line">come</span></td><td>Walks to you. Also "come here", "come back".</td></tr>
     <tr><td><span className="chat-line">follow me</span></td><td>Follows you until you say stop.</td></tr>
-    <tr><td><span className="chat-line">status</span></td><td>Says what it's doing right now. Also "what are you doing?".</td></tr>
-    <tr><td><span className="chat-line">where are you?</span></td><td>Says where it is and how far from you.</td></tr>
+    <tr><td><span className="chat-line">status</span></td><td>Says what it's doing right now, with the version it runs. Also "what are you doing?".</td></tr>
+    <tr><td><span className="chat-line">where are you?</span></td><td>Names the place: its house, its shelter, a field, a bridge, which floor of its mine.</td></tr>
     <tr><td><span className="chat-line">come to 505 67 -1085</span></td><td>Walks to those coordinates.</td></tr>
     <tr><td><span className="chat-line">what did you do today?</span></td><td>Reads you its diary for the day.</td></tr>
     <tr><td><span className="chat-line">what's your plan?</span></td><td>Tells you its plan for the day.</td></tr>
@@ -48,6 +48,7 @@ Any other message goes to the AI model, which picks one of the bot's commands an
 - <span className="chat-line">put the cobblestone in the chest</span>
 - <span className="chat-line">be my guard</span>
 - <span className="chat-line">where are my diamonds?</span>
+- <span className="chat-line">go to the Nether</span>
 
 The [command reference](/docs/commands/) lists everything it can do.
 
@@ -59,7 +60,7 @@ The [command reference](/docs/commands/) lists everything it can do.
 
 ## Its own life
 
-When it joins the game it greets you and waits 30 seconds for an order. With none, it starts living its own life: it works toward its next milestone, and at night it goes to its shelter.
+When it joins the game it says hello, tells you where it is on its way, then comes over. It waits 30 seconds for an order. With none, it starts living its own life, working toward its next milestone. When you go to bed, it goes to bed too.
 
 - <span className="chat-line">stay with me</span> turns its own life off. It then does only what you ask.
 - <span className="chat-line">go live your life</span> turns it back on.

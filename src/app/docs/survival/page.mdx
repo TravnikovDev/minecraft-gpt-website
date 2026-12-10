@@ -11,7 +11,7 @@ export const metadata = {
 
 A reflex takes the legs and the hands. The job the bot was doing isn't thrown away: it waits at its next move and carries on when the reflex lets go. A walk that was cut off is walked again.
 
-So a zombie in the tunnel costs a few seconds, not the mining trip. <span className="chat-line">status</span> shows the job as paused while a reflex has the body.
+So a zombie in the tunnel costs a few seconds. The mining trip goes on. <span className="chat-line">status</span> shows the job as paused while a reflex has the body.
 
 Saying <span className="chat-line">stop</span> also ends a fight and keeps the fighting reflexes quiet for a minute. Air, lava and being buried are never switched off.
 
@@ -34,12 +34,14 @@ Saying <span className="chat-line">stop</span> also ends a fight and keeps the f
 
 ## Fighting
 
-- It fights the game's hostile mobs, hand to hand. It has no bow.
-- It leaves neutral mobs alone unless they hurt it: endermen, piglins, zombified piglins, wolves, bees, iron golems and the like. Spiders in daylight are left alone too.
+- It fights the game's hostile mobs with its best sword. Its shield is up in a fight, also against archers between their shots. In the Nether it shoots blazes with a bow.
+- It leaves neutral mobs alone unless they hurt it: piglins, zombified piglins, wolves, bees and the like. Spiders in daylight are left alone too. Iron golems are never fought.
+- Whatever attacks you, it fights, whatever it was doing.
+- With diamond armour it hunts endermen at night for their pearls.
 - It only goes for mobs that can reach it. Shut in its shelter, it ignores what's outside.
 - It doesn't chase flying mobs. One that comes within reach gets a swing.
 - A fight ends when the mob is dead, has run 14 blocks off or is out of sight. A mob it can't get to in 30 seconds is left alone for a minute.
-- **Losing, it backs off.** At 4 hearts or less it runs 16 blocks from the mobs and tells you so. It comes back to fight at 7 hearts, or when it's cornered.
+- Losing, it backs off. At 4 hearts or less it runs 16 blocks from the mobs and tells you so. It comes back to fight at 7 hearts, or when it's cornered. With several mobs on it at once, it backs off from half its health, eating as it goes.
 
 ## Food
 
@@ -58,7 +60,7 @@ When its food runs low it restocks by day. Where it looks, in order:
 5. Hunting: cows, pigs, sheep, chickens and rabbits. Never babies or named animals.
 6. Fishing from a shore, once it has a rod or string for one.
 
-**Starving comes before everything but the reflexes**, your orders included. It tells you it's getting food first.
+Starving comes before everything but the reflexes, your orders included. It tells you it's getting food first.
 
 It won't go down its mine with too little food on it.
 
@@ -72,16 +74,16 @@ It won't go down its mine with too little food on it.
 
 ## Health
 
-Eating is the only way it heals. Low health holds it back:
+Eating is how it heals. Badly hurt in a fight, it eats a golden apple if it has one. Low health holds it back:
 
 - Under 6 hearts it won't go down the mine. Under 5 hearts down there, it climbs out and tells you.
-- At 4 hearts or less it backs off from a fight. Under 5 it runs from creepers instead of hitting them.
+- At 4 hearts or less it backs off from a fight. Under 5 it runs from creepers.
 
 Waiting to heal or to eat is written in its diary as a wait, never as a failure. See [The day planner](/docs/day-planner/).
 
 ## The night
 
-The bot works on after sunset. The night routine starts when a mob hurts it after dark.
+The bot works on after sunset. It sleeps at least every second night, every night when it is alone on the server. When you go to bed, it does too. The night routine starts when a mob hurts it after dark.
 
 1. It mends its shelter, or digs one if it has none, and runs home.
 2. It shuts itself in.
@@ -94,11 +96,19 @@ This is part of its own life, so it doesn't happen while its own life is off. Se
 
 It remembers where it died and how much it was carrying, even across a restart. When it comes back to life it goes for its things without being asked:
 
-1. It takes a sword, a pickaxe, a shield and food from its chests, or makes the tools it's missing.
-2. It walks back to the place. If it died in its mine it goes down through the mine; if it has to, it digs down.
-3. It picks up what's lying there and tells you what it got back.
+1. It sets off at once. On the way it takes what its chests near by give it: a sword, a pickaxe, armour, food. It never waits for gear.
+2. It walks back to the place. If it died in its mine it goes down through the mine.
+3. It picks up what's lying there, the things worth the most first, then tells you what it got back.
 
-It tries a few times. If it can't reach the place it says so and keeps the place in mind for later. If nothing is left, it tells you the things may have burned or despawned.
+Dropped things vanish after five minutes in loaded land, so the trip is given up once that time has passed. After a death in lava it doesn't go back: everything burned. Things lost in the Nether are picked up on its next trip there.
+
+## What it keeps away from
+
+- Ocean monuments: it stays 90 blocks off, leaving at once when it sees a guardian.
+- Pillager patrols: it keeps 20 blocks off without hitting first. A patrol that blocks its way for over a minute is fought, unless villagers are near.
+- Sculk sensors and shriekers: nothing is dug within 16 blocks of one.
+- Deep water: with no boat it swims 10 blocks at most, going round on land for anything longer.
+- Dark caves, deep pits, steps beside lava, powder snow, jumps over deep gaps.
 
 ## Getting unstuck
 
