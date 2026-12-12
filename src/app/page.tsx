@@ -1,11 +1,12 @@
 import Link from "next/link";
 import type { IconType } from "react-icons";
-import { FaBook, FaBriefcase, FaCalendarAlt, FaComments, FaGithub, FaInstagram, FaTiktok, FaYoutube } from "react-icons/fa";
+import { FaBook, FaBriefcase, FaCalendarAlt, FaComments, FaGithub, FaInstagram, FaPlay, FaTiktok, FaYoutube } from "react-icons/fa";
 import { RiRobot2Fill } from "react-icons/ri";
 import RailButtons from "@/components/RailButtons";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
-import { REPO_URL } from "@/lib/site";
+import videos from "@/content/videos.json";
+import { REPO_URL, YOUTUBE_URL } from "@/lib/site";
 
 // What the bot does, shown: every picture is drawn block for block from a
 // world the bot really played in (see the README)
@@ -145,14 +146,10 @@ const FOR_PARENTS = [
   { title: "Setting it up needs a grown-up, for now", text: "Today it's started from a terminal. An app you just install and open is on the way." },
 ];
 
-// Episodes planned for the channel; nothing is published yet
-const VIDEOS = [
-  { image: "/images/video1.jpg", tag: "Building", tagClass: "bg-[#5D7C15] text-white", title: "A shelter before the first night", text: "From the first tree to a roof and a door, before the mobs come out" },
-  { image: "/images/video2.jpg", tag: "Mining", tagClass: "bg-[#3BABE7] text-[#1D1F21]", title: "Down the mine", text: "Stairs, floors, tunnels and the first iron" },
-  { image: "/images/video3.jpg", tag: "Survival", tagClass: "bg-[#993333] text-white", title: "Creepers and other trouble", text: "What it does when the night goes wrong" },
-  { image: "/images/video4.jpg", tag: "Farming", tagClass: "bg-[#E7A83B] text-[#1D1F21]", title: "A field that feeds it", text: "Planting, harvesting and replanting wheat" },
-  { image: "/images/video5.jpg", tag: "Crafting", tagClass: "bg-[#5D7C15] text-white", title: "From stone to iron", text: "Furnaces, tools and the gear it makes for itself" },
-];
+// The newest Shorts of the channel (src/content/videos.json, written by scripts/sync-videos.mjs).
+// Their pictures come straight from YouTube: the upright frame of each video.
+const VIDEOS = videos.filter((video) => video.url.includes("/shorts/")).slice(0, 5);
+const thumbnail = (id: string): string => `https://i.ytimg.com/vi/${id}/oar2.jpg`;
 
 // What isn't there yet
 const NEXT_UP = [
@@ -163,7 +160,6 @@ const NEXT_UP = [
 
 // Accounts that don't exist yet: shown greyed out, with no link
 const CHANNELS: { name: string; icon: IconType; what: string }[] = [
-  { name: "YouTube", icon: FaYoutube, what: "Videos" },
   { name: "TikTok", icon: FaTiktok, what: "Short clips" },
   { name: "Instagram", icon: FaInstagram, what: "Builds" },
 ];
@@ -251,6 +247,9 @@ const MinecraftBotLanding = (): React.JSX.Element => (
           <a href="#look" className={BUTTON}>
             Look what it can do
           </a>
+          <a href={YOUTUBE_URL} target="_blank" rel="noopener noreferrer" className={BUTTON}>
+            <FaYoutube size={24} /> Watch it build
+          </a>
           <Link href="/docs/" className={BUTTON}>
             <FaBook size={22} /> Read the docs
           </Link>
@@ -320,12 +319,12 @@ const MinecraftBotLanding = (): React.JSX.Element => (
       </div>
     </section>
 
-    {/* Videos: planned episodes */}
+    {/* Videos: the channel's newest Shorts */}
     <section id="videos" className="py-16 px-6 bg-[#2F2F2F]">
       <div className="max-w-6xl mx-auto">
-        <h2 className="text-3xl font-bold mb-6 text-center text-[#E7A83B]">Videos</h2>
+        <h2 className="text-3xl font-bold mb-6 text-center text-[#E7A83B]">Watch it build</h2>
         <p className="mb-12 text-center max-w-3xl mx-auto text-lg">
-          Short videos of the bot at work are being filmed. These are the first episodes planned.
+          Short videos of its buildings going up, block by block. New ones come out on YouTube.
         </p>
 
         <div className="relative">
@@ -338,24 +337,38 @@ const MinecraftBotLanding = (): React.JSX.Element => (
             className="flex overflow-x-auto pb-8 hide-scrollbar gap-6 lg:grid lg:grid-cols-5 lg:gap-5 lg:overflow-visible"
           >
             {VIDEOS.map((video) => (
-              <div key={video.title} className="flex-shrink-0 video-card">
-                <div className="bg-[#232B2B] overflow-hidden pixel-border flex flex-col h-full">
+              <a
+                key={video.id}
+                href={video.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex-shrink-0 video-card"
+              >
+                <div className="bg-[#232B2B] overflow-hidden pixel-border flex flex-col h-full group-hover:bg-[#2A3434] transition">
                   <div className="relative video-thumb">
-                    <img src={video.image} alt="" className="absolute inset-0 w-full h-full object-cover" />
-                    <div className="absolute inset-0 bg-black/45"></div>
-                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 px-3 py-1 bg-black/70 text-white text-lg pixel-border whitespace-nowrap">
-                      Coming soon
+                    <img
+                      src={thumbnail(video.id)}
+                      alt=""
+                      loading="lazy"
+                      className="absolute inset-0 w-full h-full object-cover"
+                    />
+                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 flex items-center justify-center bg-black/70 text-white pixel-border group-hover:bg-[#5D7C15] transition">
+                      <FaPlay size={20} aria-hidden="true" />
                     </div>
-                    <div className={`absolute top-2 left-2 text-xs px-2 py-1 pixel-border ${video.tagClass}`}>{video.tag}</div>
                   </div>
                   <div className="p-4">
-                    <h3 className="text-lg font-bold text-[#7DAF2B]">{video.title}</h3>
-                    <p className="text-sm text-gray-300 mt-1">{video.text}</p>
+                    <h3 className="text-lg font-bold text-[#7DAF2B] leading-snug">{video.title}</h3>
                   </div>
                 </div>
-              </div>
+              </a>
             ))}
           </div>
+        </div>
+
+        <div className="mt-4 flex justify-center">
+          <a href={`${YOUTUBE_URL}/shorts`} target="_blank" rel="noopener noreferrer" className={BUTTON}>
+            <FaYoutube size={24} /> See them all on YouTube
+          </a>
         </div>
       </div>
     </section>
@@ -411,12 +424,12 @@ const MinecraftBotLanding = (): React.JSX.Element => (
       </div>
     </section>
 
-    {/* Channels: not opened yet */}
+    {/* Channels: GitHub and YouTube are open, the others not yet */}
     <section className="py-16 px-6 bg-[#232B2B]">
       <div className="max-w-5xl mx-auto">
         <h2 className="text-3xl font-bold mb-4 text-center text-[#E7A83B]">Follow the progress</h2>
         <p className="mb-10 text-center text-lg text-gray-300">
-          The channels aren&apos;t open yet. Until then, everything happens on GitHub.
+          New videos come out on YouTube, and the code is on GitHub.
         </p>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
@@ -429,6 +442,16 @@ const MinecraftBotLanding = (): React.JSX.Element => (
             <FaGithub size={40} className="mx-auto mb-4 text-white" />
             <p className="font-medium text-lg">GitHub</p>
             <p className="text-sm text-gray-400 mt-1">Code and updates</p>
+          </a>
+          <a
+            href={YOUTUBE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-[#1D1F21] p-6 text-center pixel-border hover:bg-[#2F2F2F] transition"
+          >
+            <FaYoutube size={40} className="mx-auto mb-4 text-[#FF4E45]" />
+            <p className="font-medium text-lg">YouTube</p>
+            <p className="text-sm text-gray-400 mt-1">Building videos</p>
           </a>
           {CHANNELS.map((channel) => {
             const Icon = channel.icon;

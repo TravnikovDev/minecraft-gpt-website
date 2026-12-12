@@ -30,6 +30,7 @@ Open [http://localhost:3000](http://localhost:3000).
 | `npm run build` | Builds the static site into `out/` |
 | `npm run lint` | ESLint (`eslint-config-next`) |
 | `npm run docs:commands -- <path to the bot>` | Rebuilds the command reference from the bot's source |
+| `npm run videos` | Rebuilds the list of the channel's videos |
 
 ## Layout
 
@@ -53,9 +54,10 @@ src/
 ├── content/commands.json     # Generated, see below
 └── lib/                      # Site addresses and the list of docs
 scripts/sync-commands.mjs     # Writes src/content/commands.json
+scripts/sync-videos.mjs       # Writes src/content/videos.json from the channel's feed
 scripts/share-image.html      # The page the share picture is a screenshot of
 scripts/world-pictures/       # Makes the pictures of what the bot built (public/images/world/)
-public/images/                # Backgrounds, avatars, video thumbnails, the share picture
+public/images/                # Backgrounds, avatars, the share picture
 ```
 
 ## Docs
@@ -117,10 +119,19 @@ Every push to `main` builds and deploys to GitHub Pages (`.github/workflows/depl
 
 Kids who play Minecraft and their parents. It shows what the bot does with real pictures and a line or two each, and has a section for parents (who it listens to, what it costs, how it's set up). The details and the numbers belong in the docs, not here.
 
+## The videos
+
+The landing shows the channel's newest Shorts ([youtube.com/@minecraft-gpt](https://www.youtube.com/@minecraft-gpt)). The list is `src/content/videos.json`, written from the channel's public feed; the pictures come straight from YouTube. After new videos are out, run:
+
+```bash
+npm run videos
+```
+
+and commit the changed JSON file.
+
 ## Placeholders still on the landing page
 
-- The video cards are planned episodes with generated thumbnails; they link nowhere yet.
-- The YouTube, TikTok and Instagram tiles are greyed out until the channels exist.
+- The TikTok and Instagram tiles are greyed out until those channels exist.
 
 ## Disclaimer
 
