@@ -9,6 +9,13 @@ const CHANNEL_ID = "UCo8h4Kx8DqvgJk29O_REmTA"; // youtube.com/@minecraft-gpt
 const FEED = `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`;
 const outFile = resolve(dirname(fileURLToPath(import.meta.url)), "../src/content/videos.json");
 
+// Titles as they should read, for videos whose title on YouTube has a slip in it (a file's
+// name stuck on the end). Taken over the channel's title until that is corrected there too.
+const TITLE_FIXES = {
+  NEKiEWVEwsk: "Let's Build a Deepslate Keep in Minecraft 🏰 Block by Block",
+  dBtHol2s8t0: "Cozy Minecraft Fishing Cabin in the Snow 🎣",
+};
+
 const decode = (s) => s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 /** A title as shown on the site: no hashtags, no "| Minecraft GPT" at its end. */
 export const cleanTitle = (title) =>
@@ -25,7 +32,7 @@ const videos = [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map(([, entry]) 
   const pick = (pattern) => entry.match(pattern)?.[1] ?? "";
   return {
     id: pick(/<yt:videoId>([^<]+)<\/yt:videoId>/),
-    title: cleanTitle(pick(/<title>([^<]*)<\/title>/)),
+    title: TITLE_FIXES[pick(/<yt:videoId>([^<]+)<\/yt:videoId>/)] ?? cleanTitle(pick(/<title>([^<]*)<\/title>/)),
     url: decode(pick(/<link rel="alternate" href="([^"]+)"/)),
     published: pick(/<published>([^<]+)<\/published>/).slice(0, 10),
   };

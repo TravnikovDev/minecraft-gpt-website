@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { IconType } from "react-icons";
 import { FaBook, FaBriefcase, FaCalendarAlt, FaComments, FaGithub, FaInstagram, FaPlay, FaTiktok, FaYoutube } from "react-icons/fa";
+import { GiFishingPole, GiSheep, GiSpellBook } from "react-icons/gi";
 import { RiRobot2Fill } from "react-icons/ri";
 import RailButtons from "@/components/RailButtons";
 import SiteFooter from "@/components/SiteFooter";
@@ -13,10 +14,11 @@ import { REPO_URL, YOUTUBE_URL } from "@/lib/site";
 interface Showcase {
   title: string;
   text: string;
-  image: string;
-  width: number;
-  height: number;
-  alt: string;
+  /** The picture; a row with `frames` has none. */
+  image?: string;
+  width?: number;
+  height?: number;
+  alt?: string;
   caption: string;
   href: string;
   more: string;
@@ -24,6 +26,8 @@ interface Showcase {
   wide?: boolean;
   /** A second picture, set in the first one's empty corner. */
   second?: { image: string; width: number; height: number; alt: string };
+  /** Frames of its videos, side by side, each opening its video (no picture of our own). */
+  frames?: { id: string; alt: string }[];
 }
 
 const SHOWCASE: Showcase[] = [
@@ -60,6 +64,18 @@ const SHOWCASE: Showcase[] = [
       height: 950,
       alt: "A tall dark tower with red stone trim and torches along its roof, on a grassy slope.",
     },
+  },
+  {
+    title: "It builds a whole village",
+    text: "A castle is only the start. It adds homes, a smelting house and sheds for its fields, joins them with dirt roads and lamp posts, builds bridges over the water and makes a square with a campfire in the middle.",
+    caption: "A smelting house, a field shed and a guest house it designed, as they go up in its videos.",
+    href: "/docs/home/",
+    more: "How it builds its village",
+    frames: [
+      { id: "J---9CKgAPA", alt: "A stone smelting house going up, its upper floor being laid over a room of chests." },
+      { id: "NDsLt_ddAyQ", alt: "A small wooden field shed with stone corners, its roof going on." },
+      { id: "YHVerMzb9IM", alt: "A white guest house framed in dark logs, its upper walls going up." },
+    ],
   },
   {
     title: "It lights up the night",
@@ -135,6 +151,27 @@ const FEATURES: Feature[] = [
     text: "It writes down its day and plans the next one. Ask it \"what did you do today?\"",
     href: "/docs/day-planner/",
   },
+  {
+    icon: GiSheep,
+    iconColor: "text-[#F2F2F2]",
+    title: "It keeps animals",
+    text: "It builds fenced pens, leads chickens, sheep, cows and pigs home to them, and raises more.",
+    href: "/docs/home/",
+  },
+  {
+    icon: GiSpellBook,
+    iconColor: "text-[#3BABE7]",
+    title: "It enchants its gear",
+    text: "It makes books, fills shelves with them round an enchanting table, and enchants its sword, armor and tools.",
+    href: "/docs/home/",
+  },
+  {
+    icon: GiFishingPole,
+    iconColor: "text-[#E7A83B]",
+    title: "It fishes and cooks",
+    text: "It fishes from the shore near home, cooks what it catches, and bakes bread from its wheat.",
+    href: "/docs/own-life/",
+  },
 ];
 
 // What a parent will want to know first
@@ -194,7 +231,22 @@ const FeatureCard = ({ feature }: { feature: Feature }): React.JSX.Element => {
 const ShowcaseRow = ({ item, flip }: { item: Showcase; flip: boolean }): React.JSX.Element => (
   <div className={`grid gap-8 md:gap-12 items-center ${item.wide ? "md:grid-cols-5" : "md:grid-cols-2"}`}>
     <figure className={`${flip ? "md:order-2" : ""} ${item.wide ? "md:col-span-3" : ""}`}>
-      {item.second ? (
+      {item.frames ? (
+        // Upright frames of its videos, each opening the video on YouTube
+        <div className="grid grid-cols-3 gap-3">
+          {item.frames.map((frame) => (
+            <a
+              key={frame.id}
+              href={`https://www.youtube.com/shorts/${frame.id}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block pixel-border overflow-hidden"
+            >
+              <img src={thumbnail(frame.id)} alt={frame.alt} loading="lazy" className="w-full aspect-[9/16] object-cover" />
+            </a>
+          ))}
+        </div>
+      ) : item.second ? (
         // Two pictures: the second sits in the first one's empty corner
         <div className="relative pb-[20%]">
           <img src={item.image} width={item.width} height={item.height} alt={item.alt} loading="lazy" className="w-[76%] h-auto" />
@@ -300,9 +352,12 @@ const MinecraftBotLanding = (): React.JSX.Element => (
     <section id="features" className="py-16 px-6">
       <div className="max-w-6xl mx-auto">
         <h2 className="text-3xl font-bold mb-10 text-center text-[#E7A83B]">And that&apos;s not all</h2>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {/* Four to a row on wide screens; a shorter last row is centred */}
+        <div className="flex flex-wrap justify-center gap-6">
           {FEATURES.map((feature) => (
-            <FeatureCard key={feature.title} feature={feature} />
+            <div key={feature.title} className="w-full sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)]">
+              <FeatureCard feature={feature} />
+            </div>
           ))}
         </div>
 

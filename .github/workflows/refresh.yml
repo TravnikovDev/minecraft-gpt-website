@@ -1,0 +1,63 @@
+name: Refresh videos and commands
+
+# Every 6 hours: the newest videos from the channel's public feed (src/content/videos.json)
+# and the command reference from the bot's own source (src/content/commands.json).
+# When either changed, it's committed and the site is deployed again.
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout the site
+        uses: actions/checkout@v4
+
+      - name: Checkout the bot's commands
+        uses: actions/checkout@v4
+        with:
+          repository: TravnikovDev/Minecraft-GPT
+          ref: master
+          path: bot
+          sparse-checkout: src/commands
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      # Each on its own: a feed that doesn't answer doesn't hold up the commands
+      - name: The channel's newest videos
+        continue-on-error: true
+        run: node scripts/sync-videos.mjs
+
+      - name: The bot's commands
+        continue-on-error: true
+        run: node scripts/sync-commands.mjs bot
+
+      - name: Commit and deploy what changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- src/content; then
+            echo "Nothing new."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/content/videos.json src/content/commands.json
+          git commit -m "The channel's newest videos and the bot's commands, refreshed"
+          git push
+          # A push made with this token starts no workflow, so the deploy is started here
+          gh workflow run deploy.yml --ref main

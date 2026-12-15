@@ -127,7 +127,9 @@ The landing shows the channel's newest Shorts ([youtube.com/@minecraft-gpt](http
 npm run videos
 ```
 
-and commit the changed JSON file.
+and commit the changed JSON file. This also happens by itself every 6 hours (`.github/workflows/refresh.yml`), together with the command reference: when either changed, the workflow commits it and deploys the site.
+
+A title with a slip in it on YouTube (a file's name stuck on its end) is shown as it should read: see `TITLE_FIXES` in `scripts/sync-videos.mjs`.
 
 ## Placeholders still on the landing page
 
