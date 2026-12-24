@@ -111,11 +111,11 @@ Before a plan is kept, code goes through every step:
 
 Steps that don't pass are left out and noted in the diary. If fewer than 3 are left, the next open milestones fill the plan up.
 
-The steps then run one at a time, in order, each for 15 minutes at most. Your orders, the reflexes and the night cut in as they always do; the step picks up again afterwards.
+The bot runs one step at a time, usually for up to 15 minutes. Some trips to the Nether, the stronghold and the End get up to 30 minutes to allow for the journey back.
 
 - A step is checked once more as it starts. If it can't be done from where the bot stands, like fishing with no water near, it's skipped. That isn't a failure.
 - When a new plan arrives, the step that's running finishes first. Only a plan you asked for stops it.
-- At night, after it has been attacked, only work in the mine goes on. The rest waits for morning.
+- At night the bot can keep working in the mine or hunt for pearls. Trips in the Nether and the End can continue through the night.
 
 ## When a step fails
 
@@ -135,17 +135,17 @@ Every plan reads all of them, and so does the model when you chat with it.
 
 The AI model costs money for every call. The bot counts each call at the model's list price and adds it to the month's total.
 
-`LLM_MONTHLY_CAP_USD` is the most it may spend in a calendar month. The default is 10. At 0 it makes no model calls at all.
+`LLM_MONTHLY_CAP_USD` sets the monthly limit in US dollars. The default is 10. At 0 the bot makes no model calls. It checks the total before each call and adds the cost afterwards, so the last call can take it over the limit.
 
-Its own planning is paced. Day plans and lessons may use up to 80% of the cap, spread over the month day by day; days it spent little carry over. The rest is always there for your chat. There's a second limit of 20 plans an hour. Plans you ask for and your chat are never paced.
+The bot sets aside up to 80% for day plans and lessons, spread over the month. Unused amounts carry over to the next day. The bot can ask for up to 20 plans an hour on its own. Building designs have a separate allowance of 15% of the same monthly limit. Chat and plans you request can use the remaining budget at any time.
 
 At the cap, until the next month:
 
 - The words answered in code keep working: stop, come, follow me, status, where it is, its diary, its plan, its job and its spending. They're listed in [Talking to the bot](/docs/talking/).
 - Any other message gets a short reply saying this month's budget is used up.
-- It makes no new plans and lives by its milestones.
+- It can keep working on milestones with the skills it already has. New plans and building designs have to wait.
 
-<span className="chat-line">how much have you spent?</span> gives you the month's total, the cap, the number of calls, and the split between chat, day plans and lessons.
+<span className="chat-line">how much have you spent?</span> gives you the month's total, the limit and the number of calls.
 
 ## Without the model
 

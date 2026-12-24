@@ -36,12 +36,26 @@ Saying <span className="chat-line">stop</span> also ends a fight and keeps the f
 
 - It fights the game's hostile mobs with its best sword. Its shield is up in a fight, also against archers between their shots. In the Nether it shoots blazes with a bow.
 - It leaves neutral mobs alone unless they hurt it: piglins, zombified piglins, wolves, bees and the like. Spiders in daylight are left alone too. Iron golems are never fought.
-- Whatever attacks you, it fights, whatever it was doing.
-- With diamond armour it hunts endermen at night for their pearls.
+- It defends you when a hostile mob attacks.
+- For pearls it hunts Endermen in the Overworld and in warped forests in the Nether.
 - It only goes for mobs that can reach it. Shut in its shelter, it ignores what's outside.
 - It doesn't chase flying mobs. One that comes within reach gets a swing.
 - A fight ends when the mob is dead, has run 14 blocks off or is out of sight. A mob it can't get to in 30 seconds is left alone for a minute.
 - Losing, it backs off. At 4 hearts or less it runs 16 blocks from the mobs and tells you so. It comes back to fight at 7 hearts, or when it's cornered. With several mobs on it at once, it backs off from half its health, eating as it goes.
+
+<h2 id="hunting">Hunting monsters at night</h2>
+
+When the bot runs short of arrows, it hunts skeletons. It raises its shield as it closes in, then strikes with its sword and picks up the arrows they drop. It hunts spiders for the string it needs to make a bow or a [fishing rod](/docs/home/#fishing).
+
+If a zombie gets close, the bot fights it too. A zombie can drop a carrot, though it rarely does. The bot can plant that carrot in [one of its fields](/docs/home/#fields).
+
+Once it has diamond gear, it can hunt Endermen for the pearls it needs to [make Eyes of Ender](/docs/nether-and-end/#ender-pearls).
+
+## In the End
+
+Here the bot avoids looking Endermen in the eye. If one attacks, the bot tries to stand in water from its bucket with its shield up. It leaves the Enderman behind as soon as it can. When the dragon breathes out a purple cloud, the bot runs clear of it.
+
+The [dragon fight](/docs/nether-and-end/) takes the bot to the towers first, then to the fountain in the middle of the island.
 
 ## Food
 
@@ -58,17 +72,24 @@ When its food runs low it restocks by day. Where it looks, in order:
 3. Its fields: ripe crops, and bread from the wheat.
 4. Berries, melons and mushrooms nearby.
 5. Hunting: cows, pigs, sheep, chickens and rabbits. Never babies or named animals.
-6. Fishing from a shore, once it has a rod or string for one.
+6. [Fishing from the shore](/docs/home/#fishing), once it has a rod or string for one.
 
 Starving comes before everything but the reflexes, your orders included. It tells you it's getting food first.
 
 It won't go down its mine with too little food on it.
 
-## Armor and tools
+### Hunting for food
+
+The bot looks for wild animals and listens for ones close by. It leaves young animals, named animals and animals in pens alone. Once it has a breeding pair of its own, it stops hunting that kind in the wild unless you ask it to.
+
+It cooks the meat. It uses leather to make [books](/docs/home/#library) and feathers to make arrows.
+
+<h2 id="armour">Armor and tools</h2>
 
 - Every few seconds it puts on any armor it carries that's better than what it wears.
 - It makes leather armor for empty slots from the leather its hunts bring in.
-- After its first iron pickaxe it makes an iron sword, a shield, a water bucket and iron armor, piece by piece. Diamond gear comes later.
+- After its first iron pickaxe it makes an iron sword, a shield, a water bucket and iron armor, piece by piece. Later it makes a diamond helmet, chestplate, leggings and boots.
+- When it goes tunnelling in the [Nether](/docs/nether-and-end/#nether-portal), it wears gold with its iron armor. It can make a golden helmet and boots for the trip.
 - It keeps spare pickaxes for a mine trip and replaces a broken pickaxe or sword at home.
 - Standing idle, it holds its best weapon.
 
@@ -83,7 +104,7 @@ Waiting to heal or to eat is written in its diary as a wait, never as a failure.
 
 ## The night
 
-The bot works on after sunset. It sleeps at least every second night, every night when it is alone on the server. When you go to bed, it does too. The night routine starts when a mob hurts it after dark.
+The bot works on after sunset. It usually sleeps every night when alone. A pearl hunt can keep it up at night. When you go to bed, it does too. The night routine starts when a mob hurts it after dark.
 
 1. It mends its shelter, or digs one if it has none, and runs home.
 2. It shuts itself in.
@@ -92,7 +113,7 @@ The bot works on after sunset. It sleeps at least every second night, every nigh
 
 This is part of its own life, so it doesn't happen while its own life is off. See [Home and buildings](/docs/home/) for the shelter itself.
 
-## After a death
+<h2 id="recovery">After a death</h2>
 
 It remembers where it died and how much it was carrying, even across a restart. When it comes back to life it goes for its things without being asked:
 
@@ -101,6 +122,10 @@ It remembers where it died and how much it was carrying, even across a restart. 
 3. It picks up what's lying there, the things worth the most first, then tells you what it got back.
 
 Dropped things vanish after five minutes in loaded land, so the trip is given up once that time has passed. After a death in lava it doesn't go back: everything burned. Things lost in the Nether are picked up on its next trip there.
+
+### Getting its gear back in the End
+
+The bot sets its spawn at the stronghold bed before crossing. Once it knows the way to the surface of the island, it can head straight back through the portal for dropped armour. It puts the armour on as it picks it up, then looks for other gear. If it can't recover its armour it can go home for more.
 
 ## What it keeps away from
 

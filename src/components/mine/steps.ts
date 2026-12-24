@@ -78,8 +78,8 @@ export const KIND: Record<string, Kind> = {
   stairBlock: { fill: "cobble", text: "The floor of a step" },
   room: { fill: "room", text: "Room (3 × 3, 3 high)" },
   end: { fill: "room", mark: "s", text: "Stairs' end" },
-  table: { fill: "wood", mark: "T", text: "Crafting table" },
-  furnace: { fill: "cobble", mark: "F", text: "Furnace, under the floor's sign" },
+  table: { fill: "wood", mark: "T", text: "Crafting table with a chest above" },
+  furnace: { fill: "cobble", mark: "F", text: "Furnace with a chest above" },
   sleeve: { fill: "air", text: "Sleeve (1 wide, 3 high)" },
   poke: { fill: "poke", text: "Pokehole (5 long, 1 wide, 3 high)" },
   ghost: { fill: null, outline: "muted", dash: true, text: "Planned, not dug yet" },
@@ -141,11 +141,11 @@ function floorPlan(lenOf: (arm: string) => number, opts: PlanOptions = {}): Cell
   for (let a = 0; a <= 2; a++) {
     for (let c = -1; c <= 1; c++) {
       if (a === 0 && c === 0) add(a, c, "end", "The stairs end here, in the middle of the room's back side", 2);
-      else if (a === 2 && c === -1) add(a, c, "table", "Crafting table, in the room's front-left corner: on no sleeve's way", 2);
-      else if (a === 0 && c === 1) add(a, c, "furnace", "Furnace, in the back-right corner, under the sign that names the floor", 2);
       else add(a, c, "room", "Room: 3 × 3, 3 high, ahead of the stairs' end", 2);
     }
   }
+  add(2, -2, "table", "Left wall niche with a crafting table and a chest above it", 2);
+  add(2, 2, "furnace", "Right wall niche with a furnace and a chest above it", 2);
   for (const arm of ARMS) {
     const length = lenOf(arm.name);
     if (length <= 0) continue;
@@ -284,16 +284,16 @@ export const STEPS: Step[] = [
     nav: "The whole floor",
     len: true,
     title: "One floor, all of it",
-    body: "Every floor of the mine has the same shape. The stairs from the shelter end in a 3 × 3 room. Four sleeves leave the room, each 50 blocks long. Every 3rd block of a sleeve has a pokehole on both sides, 5 blocks long. Use the slider to shrink the sleeves and see the shape up close; point at any block to name it.",
+    body: "This is a full floor of the mine. Four sleeves lead out of a 3 × 3 room. Each can reach 50 blocks. Every 3rd block of a sleeve has a pokehole on both sides, 5 blocks long. Use the slider to shrink the sleeves and see the shape up close; point at any block to name it.",
     facts: [
       ["Sleeves", "4, each 50 long, 1 wide, 3 high"],
       ["Pokeholes", "every 3rd block, both sides, 5 long, 1 wide, 3 high"],
-      ["Room", "3 × 3, 3 high, with a crafting table and a furnace"],
+      ["Room", "3 × 3, 3 high, with two niches in the walls"],
       ["Stairs", "1 wide, 5 high, 1 forward and 1 down per step"],
-      ["Floors", "the 1st 20 steps down, then every 15 blocks deeper"],
+      ["Floors", "20 steps below the shelter, then every 15 blocks"],
     ],
     example: "With the shelter's back door at y 68, the 1st floor is at y 48 and the 2nd at y 33.",
-    code: "floorCells, sleeveBase, POKE_EVERY, POKE_LENGTH, ARM_LENGTH",
+    code: "ROOM_CELLS, sleeveStart, POKE_EVERY, POKE_LENGTH, ARM_LENGTH",
     build: (_t, ctx) => ({ cells: floorPlan(() => ctx.len), labels: armLabels(ctx.len) }),
   },
   {
@@ -309,7 +309,7 @@ export const STEPS: Step[] = [
       ["Blocked going down", "another way is tried: forward, right, left, back"],
       ["Lowest floor", "never below y -54 (just over bedrock)"],
     ],
-    example: "The way in is always by the shelter and down its own stairs, never a shaft dug down from the grass.",
+    example: "A later mine starts under its own entrance house. There the first floor is 40 steps down.",
     code: "stepAt, stepShell",
     build: (t) => sideStairs(t, 1),
   },
@@ -318,21 +318,21 @@ export const STEPS: Step[] = [
     nav: "The room",
     zoom: [-7, -6, 12, 6],
     title: "The room at the bottom of the stairs",
-    body: "The stairs end in the middle of the room's back side, so the room's middle stays free to cross from sleeve to sleeve. The room is 3 × 3 and 3 high. A sign on its right wall names the floor. A crafting table stands in the front-left corner and a furnace in the back-right one, under the sign, so the bot crafts and smelts down there instead of walking home. The stairs to the next floor carry on across the room flat and go down from its front side.",
+    body: "The stairs end in the middle of the back wall. At the far end the bot cuts a niche into each side wall. It puts a crafting table on the left and a furnace on the right, with a chest above each. That leaves the room clear for walking between the tunnels.",
     facts: [
       ["Size", "3 × 3, 3 high"],
       ["Stairs' end", "middle of the back side (marked s)"],
-      ["Crafting table", "front-left corner (marked T)"],
-      ["Furnace", "back-right corner, under the sign (marked F)"],
+      ["Crafting table", "left wall niche (T)"],
+      ["Furnace", "right wall niche (F)"],
       ["Sign", "the floor's name: \"floor 1.1\", \"floor 2.1\"…"],
     ],
-    code: "digFloorRoom, ROOM_CELLS",
+    code: "ROOM_CELLS, TABLE_CELL, FURNACE_CELL, floorChestSpots",
     build: () => ({
       cells: floorPlan(() => 3, { stairsBack: 7 }).filter((c) => c.kind !== "poke" && c.kind !== "stop"),
       labels: [
-        { x: 1, y: -2.3, text: "room 3 × 3" },
-        { x: -4, y: 0.9, text: "stairs from the shelter" },
-        { x: 8, y: -0.9, text: "stairs on down" },
+        { x: 4.5, y: -3.5, text: "room 3 × 3" },
+        { x: -4, y: 2.5, text: "from shelter" },
+        { x: 8, y: -2, text: "stairs down" },
       ],
     }),
   },
@@ -342,15 +342,16 @@ export const STEPS: Step[] = [
     anim: 4200,
     len: true,
     title: "Four sleeves, 50 blocks each",
-    body: "Four sleeves leave the room, dug in this order: forward, right, left, back. Left and right leave from the room's middle line. The back sleeve runs along the room's left row, back beside the stairs; the forward sleeve along its right row. Iron comes first: once one sleeve of a floor is done, if the bot is still short of iron for an iron pickaxe and an iron sword, or has under 32 coal, it goes on down to the next floor instead of that floor's other sleeves.",
+    body: "At the bottom the bot digs all four sleeves. The left and right sleeves start halfway along the room. The back one passes beside the stairs and the forward one leaves from the right side. Higher up, the bot can leave some or all of the sleeves for later.",
     facts: [
       ["Order", "forward → right → left → back"],
       ["Length", "50 blocks"],
       ["Size", "1 wide, 3 high"],
       ["Stopped", "by water, lava or a big cave: that sleeve is done, the next one starts"],
-      ["Iron first", "one sleeve, then deeper, until it has its iron and 32 coal"],
+      ["Before iron armour", "usually 1 sleeve at y 0 or above, 3 below y 0"],
+      ["With iron armour", "can go straight down to the bottom"],
     ],
-    code: "nextArm, armDirection, digStraightTunnel",
+    code: "sleevesFor, nextArm, sleeveStart",
     build: (t, ctx) => {
       const total = ctx.len;
       const seg = Math.min(3.999, t * 4);
@@ -558,7 +559,7 @@ export const STEPS: Step[] = [
     nav: "Deeper floors",
     anim: 3000,
     title: "A floor every 15 blocks deeper",
-    body: "From each floor the stairs go on 15 blocks deeper to the next one, with the same room, sleeves and pokeholes. Each way down is looked along before it is dug. If water, lava, a cave or another part of the mine blocks it, the bot tries the next way: forward, right, left, then back. With every way from a floor blocked, it tries the floor above. With nothing left there, it digs side routes off its lowest floor's sleeves, every 3 blocks, 10 long. A mine that is dug out is followed by a new one, under an entrance house of its own.",
+    body: "From each floor the stairs go on 15 blocks deeper to the next one, with the same room, sleeves and pokeholes. Each way down is looked along before it is dug. If water, lava, a cave or another part of the mine blocks it, the bot tries the next way: forward, right, left, then back. With every way from a floor blocked, it tries the floor above. With nothing left there, it digs side routes off its lowest floor's sleeves, every 3 blocks, 10 long. The bot can start another mine when it runs out of routes or has dug more than ten rooms near the bottom.",
     facts: [
       ["1st floor", "20 steps down"],
       ["Then", "every 15 blocks deeper"],

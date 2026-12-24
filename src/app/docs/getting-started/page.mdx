@@ -1,6 +1,6 @@
 export const metadata = {
   title: "Getting started",
-  description: "What you need to run Minecraft-GPT, how to install it, and every setting.",
+  description: "What you need to run Minecraft-GPT, how to install it and how to set it up.",
 };
 
 # Getting started
@@ -11,7 +11,7 @@ export const metadata = {
 
 - [Bun](https://bun.sh/) 1.3 or later. Bun runs the bot and reads its settings file. Node.js is not needed.
 - A Minecraft Java Edition server, version 1.8 to 26.1. The bot is developed on 1.20.4, so other versions are less tried. A world opened to LAN from your own game works too.
-- An OpenAI API key. The bot asks OpenAI's model what to do with your chat messages and to plan its days. This costs money; you set the monthly cap.
+- An OpenAI API key. The bot uses OpenAI to understand chat, plan its days, learn from its diary and design buildings. You set a monthly spending limit.
 - Your Minecraft username. The bot obeys one player only.
 
 ## Install
@@ -54,7 +54,7 @@ With your server running:
 bun run src/index.ts
 ```
 
-The bot joins the game, greets you, and waits 30 seconds for an order. With none, it starts living its own life. Say "stay with me" in chat if you'd rather it only did what you ask. [Talking to the bot](/docs/talking/) has the rest.
+The bot joins the game, greets you, and waits 30 seconds for an order. With none, it starts [its own life](/docs/own-life/). It can work its way from wooden tools to [the Ender Dragon](/docs/nether-and-end/). Say "stay with me" in chat if you'd rather it only did what you ask. [Talking to the bot](/docs/talking/) has the rest.
 
 If a setting is missing or wrong, the bot stops at once with a message that names it.
 
@@ -72,9 +72,10 @@ All settings live in the `.env` file.
     <tr><td><code>OWNER_USERNAME</code></td><td>Your Minecraft username. The only player whose chat the bot obeys.</td><td>Required</td></tr>
     <tr><td><code>BOT_USERNAME</code></td><td>The bot's name in the game.</td><td><code>MinecraftGPT</code></td></tr>
     <tr><td><code>SERVER_HOST</code></td><td>The server's address.</td><td><code>localhost</code></td></tr>
-    <tr><td><code>SERVER_PORT</code></td><td>The server's port. Minecraft's usual port is 25565; a LAN world shows its own when you open it.</td><td>Set it</td></tr>
+    <tr><td><code>SERVER_PORT</code></td><td>Use the port your server shows. The example uses Minecraft's usual port, 25565. A LAN world shows its port when you open it.</td><td><code>1024</code></td></tr>
     <tr><td><code>AUTH</code></td><td><code>offline</code> for servers with <code>online-mode=false</code>, <code>microsoft</code> to log in with a real Minecraft account.</td><td><code>offline</code></td></tr>
-    <tr><td><code>LLM_MONTHLY_CAP_USD</code></td><td>The most the bot may spend on the AI model in a month, in US dollars. Past it, it makes no more model calls until next month.</td><td><code>10</code></td></tr>
+    <tr><td><code>LLM_MONTHLY_CAP_USD</code></td><td>Monthly limit in US dollars. The bot checks the recorded total before each request. The last request can take it over the limit.</td><td><code>10</code></td></tr>
+    <tr><td><code>AUTONOMY</code></td><td>Set to <code>off</code> to have the bot wait for orders in a new world. It remembers later changes you make in chat.</td><td><code>on</code></td></tr>
     <tr><td><code>SERVER_AUTOMATION</code></td><td><code>forbidden</code> on servers that don't allow bots to act on their own: no own life and no jobs, only your commands.</td><td><code>allowed</code></td></tr>
     <tr><td><code>SERVER_CHAT_SPACING_MS</code></td><td>Milliseconds between the bot's chat lines, for servers that kick fast talkers.</td><td><code>1200</code></td></tr>
   </tbody>

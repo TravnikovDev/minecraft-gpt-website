@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { IconType } from "react-icons";
 import { FaBook, FaBriefcase, FaCalendarAlt, FaComments, FaGithub, FaInstagram, FaPlay, FaTiktok, FaYoutube } from "react-icons/fa";
-import { GiFishingPole, GiSheep, GiSpellBook } from "react-icons/gi";
+import { GiChest, GiReturnArrow, GiShield, GiWoodCanoe } from "react-icons/gi";
 import { RiRobot2Fill } from "react-icons/ri";
 import RailButtons from "@/components/RailButtons";
 import SiteFooter from "@/components/SiteFooter";
@@ -9,9 +9,9 @@ import SiteHeader from "@/components/SiteHeader";
 import videos from "@/content/videos.json";
 import { REPO_URL, YOUTUBE_URL } from "@/lib/site";
 
-// What the bot does, shown: every picture is drawn block for block from a
-// world the bot really played in (see the README)
+// Saved worlds, gear and recipes, building videos and the fight in the End.
 interface Showcase {
+  id?: string;
   title: string;
   text: string;
   /** The picture; a row with `frames` has none. */
@@ -32,32 +32,32 @@ interface Showcase {
 
 const SHOWCASE: Showcase[] = [
   {
-    title: "It builds castles",
-    text: "It thinks up its own castle, gathers the stone and the wood, and builds it block by block. No two are the same. When it's finished, it moves in.",
+    title: "It designs its own buildings",
+    text: "It decides what the village needs next, from a workshop to a watchtower. Then it draws up a plan to fit the land and the materials it has.",
     image: "/images/world/castle.webp",
     width: 1200,
     height: 895,
-    alt: "A grey stone castle with a tall tower, an arched gate, wooden window bars and a flower bed, standing on a block of grassy ground.",
-    caption: "Two castles it designed and built by itself.",
-    href: "/docs/home/",
-    more: "How it makes a home",
+    alt: "A grey stone building with a tall tower, an arched gate and a flower bed.",
+    caption: "Two of its designs in grey stone.",
+    href: "/docs/home/#buildings",
+    more: "How it plans a building",
     second: {
       image: "/images/world/castle-2.webp",
       width: 1200,
       height: 858,
-      alt: "A second, different stone castle with four corner towers, next to a pond.",
+      alt: "A stone building with a tower at each corner, next to a pond.",
     },
   },
   {
-    title: "It names every one",
-    text: "Every castle gets a name of its own. In another world it built these two out of dark stone: The Sunstitch Keep and Red Notch Citadel.",
+    title: "It builds block by block",
+    text: "It clears the ground and builds the walls and roof one layer at a time. Then it furnishes the rooms and puts up lights.",
     image: "/images/world/castle-3.webp",
     width: 1200,
     height: 868,
     alt: "A dark stone keep around a small courtyard, with white-topped battlements and a wheat field beside it.",
-    caption: "The Sunstitch Keep and Red Notch Citadel, from another world.",
-    href: "/docs/home/",
-    more: "More about its castles",
+    caption: "It named these buildings The Sunstitch Keep and Red Notch Citadel.",
+    href: "/docs/home/#buildings",
+    more: "How it puts a building together",
     second: {
       image: "/images/world/castle-4.webp",
       width: 1200,
@@ -67,7 +67,7 @@ const SHOWCASE: Showcase[] = [
   },
   {
     title: "It builds a whole village",
-    text: "A castle is only the start. It adds homes, a smelting house and sheds for its fields, joins them with dirt roads and lamp posts, builds bridges over the water and makes a square with a campfire in the middle.",
+    text: "It starts with a little house by its shelter. Later it adds a smelting house and sheds for its fields. Dirt roads and bridges lead to a village square with a campfire in the middle.",
     caption: "A smelting house, a field shed and a guest house it designed, as they go up in its videos.",
     href: "/docs/home/",
     more: "How it builds its village",
@@ -83,8 +83,8 @@ const SHOWCASE: Showcase[] = [
     image: "/images/world/castle-night.webp",
     width: 1200,
     height: 895,
-    alt: "The same castle at night, glowing warm from the torches on its walls and on the grass around it.",
-    caption: "The same castle after dark.",
+    alt: "Torches light up the stone walls and the grass around the building at night.",
+    caption: "The stone tower after dark.",
     href: "/docs/survival/",
     more: "How it stays alive",
   },
@@ -96,8 +96,56 @@ const SHOWCASE: Showcase[] = [
     height: 946,
     alt: "A square field of ripe golden wheat with a wooden fence and torches on the fence posts.",
     caption: "One of its wheat fields, ready to harvest.",
-    href: "/docs/home/",
+    href: "/docs/home/#fields",
     more: "More about its fields",
+  },
+  {
+    id: "animals",
+    title: "It breeds animals",
+    text: "It builds a pen and holds out wheat to lead cows through the gate. It feeds a pair so they have a calf. For chickens it uses seeds.",
+    image: "/images/world/cow-pen.webp",
+    width: 1160,
+    height: 796,
+    alt: "Cows in a grassy pen with a wooden gate and torches on the corner posts.",
+    caption: "Its cow pen and the animals on a hill beyond the village.",
+    href: "/docs/home/#animals",
+    more: "How it raises animals",
+    second: {
+      image: "/images/world/wild-animals.webp",
+      width: 1160,
+      height: 656,
+      alt: "Wild cows, a pig and a chicken on a grassy hillside.",
+    },
+  },
+  {
+    id: "fishing",
+    title: "It goes fishing",
+    text: "It makes a fishing rod from sticks and string, then casts from the edge of a pond. It remembers the spot and comes back to catch more fish.",
+    image: "/images/world/pond.webp",
+    width: 1160,
+    height: 902,
+    alt: "A path along the water's edge, with sugar cane growing beside a lantern.",
+    caption: "It cooks the cod and salmon it catches.",
+    href: "/docs/home/#fishing",
+    more: "How it picks a fishing spot",
+    second: {
+      image: "/images/world/fishing.webp",
+      width: 1160,
+      height: 529,
+      alt: "A fishing rod with a red and white float and a freshly caught salmon.",
+    },
+  },
+  {
+    id: "hunting",
+    title: "It hunts monsters at night",
+    text: "It hunts skeletons for arrows and spiders for string. It fights zombies too. Sometimes one drops a carrot the bot can plant back at the farm.",
+    image: "/images/world/night-hunt.webp",
+    width: 1160,
+    height: 798,
+    alt: "A skeleton with a bow beside an arrow, and a zombie beside a carrot.",
+    caption: "An arrow from a skeleton and a rare carrot from a zombie.",
+    href: "/docs/survival/#hunting",
+    more: "How it hunts at night",
   },
   {
     title: "It digs a real mine",
@@ -109,6 +157,79 @@ const SHOWCASE: Showcase[] = [
     caption: "Its mine: the stairs run from the top right down past every floor.",
     href: "/docs/mining/",
     more: "Walk through the mine",
+    wide: true,
+  },
+  {
+    id: "armour",
+    title: "It crafts its own armour",
+    text: "It makes a helmet, a chestplate, leggings and boots from iron. Later it crafts a full diamond suit. In the Nether it wears gold so piglins leave it alone.",
+    image: "/images/world/armour.webp",
+    width: 1160,
+    height: 652,
+    alt: "An iron suit, iron armour with a golden helmet and boots, and a diamond suit.",
+    caption: "A golden helmet and boots go with its iron armour in the Nether.",
+    href: "/docs/survival/#armour",
+    more: "How it chooses its gear",
+  },
+  {
+    id: "nether-portal",
+    title: "It opens a Nether portal",
+    text: "It mines obsidian with a diamond pickaxe, builds a frame near home and lights it with flint and steel. On the other side, it builds a base around the portal.",
+    image: "/images/world/nether-portal.webp",
+    width: 1160,
+    height: 1013,
+    alt: "A purple Nether portal in an obsidian frame with cobblestone corners, beside a village path.",
+    caption: "The Nether portal it built near home.",
+    href: "/docs/nether-and-end/#nether-portal",
+    more: "Its first trip into the Nether",
+  },
+  {
+    id: "eyes-of-ender",
+    title: "It hunts blazes and Endermen",
+    text: "In a Nether fortress, it blocks fireballs with its shield and strikes when a blaze flies close. At night, it looks an Enderman in the eye to lure it within reach of its sword.",
+    image: "/images/world/blazes-and-endermen.webp",
+    width: 1160,
+    height: 1017,
+    alt: "The bot raises its shield against a blaze's fireball. Below, it faces an Enderman with its diamond sword drawn.",
+    caption: "It hunts blazes for rods and Endermen for pearls. It needs both to make Eyes of Ender.",
+    href: "/docs/nether-and-end/#blaze-rods",
+    more: "How it fights each monster",
+  },
+  {
+    id: "end-portal",
+    title: "It finds and activates the End portal",
+    text: "It throws Eyes of Ender and follows them to a stronghold. Inside, it finds the portal room and puts an eye in every empty frame.",
+    image: "/images/world/end-portal.webp",
+    width: 1160,
+    height: 1152,
+    alt: "A cutaway of the stronghold. Green Eyes of Ender surround the open, starry portal at the top of the stairs.",
+    caption: "The last eye opens the portal to the End.",
+    href: "/docs/nether-and-end/#stronghold",
+    more: "How it finds and opens the portal",
+  },
+  {
+    id: "library",
+    title: "It enchants its gear",
+    text: "It uses lapis lazuli and experience to enchant its sword, armour and tools. For stronger enchantments, it fills the shelves around its table with books from the stronghold.",
+    image: "/images/world/library.webp",
+    width: 1160,
+    height: 829,
+    alt: "An open book floats above the enchanting table between rows of bookshelves, with a lantern on each side.",
+    caption: "The enchanting table inside the library it built.",
+    href: "/docs/home/#library",
+    more: "How it gets stronger enchantments",
+  },
+  {
+    id: "ender-dragon",
+    title: "It beat the Ender Dragon",
+    text: "It broke the crystals that healed the dragon. When the dragon landed, the bot struck the last blow with its sword. Then it took a shortcut home through the Nether.",
+    image: "/images/ender-dragon.png",
+    width: 3600,
+    height: 2338,
+    alt: "The Ender Dragon bursts into purple light above the fountain. The bot stands beside it in diamond armour.",
+    caption: "On 24 December 2026, Minecraft-GPT beat the Ender Dragon autonomously for the first time.",
+    href: "/docs/nether-and-end/",
+    more: "How it got to the End and back",
     wide: true,
   },
 ];
@@ -134,7 +255,7 @@ const FEATURES: Feature[] = [
     icon: RiRobot2Fill,
     iconColor: "text-[#3BABE7]",
     title: "It has its own life",
-    text: "Left alone, it doesn't just stand there. It makes tools, finds food and keeps getting better gear.",
+    text: "Left alone, it makes its first wooden tools and works its way up to the Ender Dragon.",
     href: "/docs/own-life/",
   },
   {
@@ -152,32 +273,39 @@ const FEATURES: Feature[] = [
     href: "/docs/day-planner/",
   },
   {
-    icon: GiSheep,
-    iconColor: "text-[#F2F2F2]",
-    title: "It keeps animals",
-    text: "It builds fenced pens, leads chickens, sheep, cows and pigs home to them, and raises more.",
-    href: "/docs/home/",
-  },
-  {
-    icon: GiSpellBook,
-    iconColor: "text-[#3BABE7]",
-    title: "It enchants its gear",
-    text: "It makes books, fills shelves with them round an enchanting table, and enchants its sword, armor and tools.",
-    href: "/docs/home/",
-  },
-  {
-    icon: GiFishingPole,
+    icon: GiChest,
     iconColor: "text-[#E7A83B]",
-    title: "It fishes and cooks",
-    text: "It fishes from the shore near home, cooks what it catches, and bakes bread from its wheat.",
-    href: "/docs/own-life/",
+    title: "It remembers your chests",
+    text: 'Ask "where are my diamonds?" and it tells you which chest it last saw them in.',
+    href: "/docs/home/#storage",
+  },
+  {
+    icon: GiShield,
+    iconColor: "text-[#F2F2F2]",
+    title: "It guards you",
+    text: "It stays close and fights monsters that come near you.",
+    href: "/docs/roles/#guard",
+  },
+  {
+    icon: GiReturnArrow,
+    iconColor: "text-[#3BABE7]",
+    title: "It goes back for its gear",
+    text: "When it dies, it remembers the spot and tries to get its things back before they disappear.",
+    href: "/docs/survival/#recovery",
+  },
+  {
+    icon: GiWoodCanoe,
+    iconColor: "text-[#E7A83B]",
+    title: "It rows a boat",
+    text: "When water gets in the way, it rows across and takes the boat with it for the next crossing.",
+    href: "/docs/commands/#GoByBoat",
   },
 ];
 
 // What a parent will want to know first
 const FOR_PARENTS = [
   { title: "It listens to one player", text: "The bot obeys the chat of its owner only, and ignores everyone else." },
-  { title: "You set the spending limit", text: "It uses an AI model from OpenAI, which costs money. You choose the most it may spend in a month; it never goes past that." },
+  { title: "You set the spending limit", text: "You set a monthly limit for OpenAI. The bot adds up the cost after each request and stops sending new ones when it reaches the limit." },
   { title: "It runs on your computer", text: "It joins your own world or your server as one more player. On a public server, check that bots are allowed." },
   { title: "It's open source", text: "All of its code is public and free to read, change and share." },
   { title: "Setting it up needs a grown-up, for now", text: "Today it's started from a terminal. An app you just install and open is on the way." },
@@ -192,7 +320,6 @@ const thumbnail = (id: string): string => `https://i.ytimg.com/vi/${id}/oar2.jpg
 const NEXT_UP = [
   { title: "A one-click app", text: "An installer with a window and buttons, so playing with it needs no terminal." },
   { title: "Bots working together", text: "Several bots in one world that share the work." },
-  { title: "The Nether and the End", text: "The road to the dragon is written and still being tested in real games." },
 ];
 
 // Accounts that don't exist yet: shown greyed out, with no link
@@ -227,9 +354,9 @@ const FeatureCard = ({ feature }: { feature: Feature }): React.JSX.Element => {
   );
 };
 
-// One thing the bot does: a real picture beside a few words; the sides swap from row to row
+// Each row swaps the picture and the text.
 const ShowcaseRow = ({ item, flip }: { item: Showcase; flip: boolean }): React.JSX.Element => (
-  <div className={`grid gap-8 md:gap-12 items-center ${item.wide ? "md:grid-cols-5" : "md:grid-cols-2"}`}>
+  <div id={item.id} className={`grid gap-8 md:gap-12 items-center ${item.wide ? "md:grid-cols-5" : "md:grid-cols-2"}`}>
     <figure className={`${flip ? "md:order-2" : ""} ${item.wide ? "md:col-span-3" : ""}`}>
       {item.frames ? (
         // Upright frames of its videos, each opening the video on YouTube
@@ -265,7 +392,7 @@ const ShowcaseRow = ({ item, flip }: { item: Showcase; flip: boolean }): React.J
       <figcaption className="mt-3 text-center text-lg text-gray-400">{item.caption}</figcaption>
     </figure>
     <div className={`${flip ? "md:order-1" : ""} ${item.wide ? "md:col-span-2" : ""}`}>
-      <h3 className="text-4xl md:text-5xl font-bold mb-4 text-[#7DAF2B]">{item.title}</h3>
+      <h3 className="text-4xl md:text-5xl font-bold mb-4 text-[#7DAF2B] text-balance">{item.title}</h3>
       <p className="text-xl md:text-2xl text-gray-100 leading-snug mb-5">{item.text}</p>
       <Link href={item.href} className="text-xl text-[#E7A83B] hover:text-[#F6C56B] underline">
         {item.more}
@@ -312,11 +439,11 @@ const MinecraftBotLanding = (): React.JSX.Element => (
             src="/images/world/home.webp"
             width={1800}
             height={1194}
-            alt="A piece of a Minecraft world seen from above: two stone castles, three fenced wheat fields, trees, a pond and grassy hills."
+            alt="A view from above of stone buildings, fenced wheat fields, trees and a pond among grassy hills."
             className="w-full h-auto"
           />
           <figcaption className="mt-2 text-lg text-gray-200">
-            A real home the bot made by itself: two castles, three wheat fields, and a mine under the ground.
+            The bot built its home here, planted the wheat fields and dug a mine underneath.
           </figcaption>
         </figure>
 
@@ -337,7 +464,7 @@ const MinecraftBotLanding = (): React.JSX.Element => (
       <div className="max-w-6xl mx-auto">
         <h2 className="text-3xl md:text-4xl font-bold mb-4 text-center text-[#E7A83B]">Look what it can do</h2>
         <p className="mb-14 text-center text-lg text-gray-300 max-w-2xl mx-auto">
-          Every picture here is real. Each one shows what the bot built in a real game, block for block.
+          See the places it explored, the things it built and the gear it made.
         </p>
 
         <div className="space-y-20">
@@ -362,7 +489,7 @@ const MinecraftBotLanding = (): React.JSX.Element => (
         </div>
 
         <h3 className="text-2xl font-bold mt-14 mb-6 text-center text-[#E7A83B]">Next up</h3>
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
           {NEXT_UP.map((item) => (
             <div key={item.title} className="bg-[#232B2B] p-5 pixel-border opacity-80">
               <span className="inline-block mb-2 px-2 text-sm text-[#1D1F21] bg-[#828282]">Soon</span>

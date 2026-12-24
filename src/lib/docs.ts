@@ -12,7 +12,7 @@ export const DOCS: DocEntry[] = [
   {
     slug: "getting-started",
     title: "Getting started",
-    blurb: "What you need, how to install it, and every setting.",
+    blurb: "What you need, how to install the bot and how to set it up.",
     ready: true,
   },
   {
@@ -24,7 +24,7 @@ export const DOCS: DocEntry[] = [
   {
     slug: "own-life",
     title: "Its own life",
-    blurb: "What it does left alone: the ladder of milestones from wooden tools to the Nether, the night, its chores.",
+    blurb: "How it gets from wooden tools to the Ender Dragon and looks after its home along the way.",
     ready: true,
   },
   {
@@ -60,7 +60,7 @@ export const DOCS: DocEntry[] = [
   {
     slug: "nether-and-end",
     title: "The Nether and the End",
-    blurb: "Obsidian, the portal, a base, the tunnel to a fortress, blaze rods, then the stronghold.",
+    blurb: "How it finds a fortress, opens the End portal, fights the dragon and gets home.",
     ready: true,
   },
   {

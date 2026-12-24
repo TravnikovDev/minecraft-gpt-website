@@ -25,7 +25,7 @@ const plexMono = IBM_Plex_Mono({
 });
 
 const DESCRIPTION =
-  "An open-source AI companion for Minecraft. It joins your world as a player, takes orders in chat, and left alone lives its own life: a shelter, a mine, a farm, iron, diamonds.";
+  "An open-source AI companion for Minecraft Java Edition. It plays alongside you and builds its own village. It has beaten the Ender Dragon and made it home.";
 
 // The picture shown with a shared link; made from scripts/share-image.html
 const SHARE_IMAGE = {

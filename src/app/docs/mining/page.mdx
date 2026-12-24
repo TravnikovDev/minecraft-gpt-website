@@ -7,7 +7,7 @@ export const metadata = {
 
 # The mine
 
-<p className="lede">The bot digs its mine under its own shelter, to a fixed plan. The map below walks through the plan a part at a time. The written guide under it says the same in words.</p>
+<p className="lede">The bot starts its first mine under its shelter. The map below walks through the plan a part at a time. The written guide under it says the same in words.</p>
 
 <MineExplorer />
 
@@ -16,28 +16,29 @@ export const metadata = {
 - A diagonal staircase goes down from the shelter's back wall, one block forward for each block down. It is 5 blocks high. Near the surface the steps are lower, down to 3 high, so at least two blocks of ground stay over them. The stairs never open to the sky.
 - Every step is a closed tube: its floor, both side walls and its roof are kept solid. Where the stairs cross a cave, the gaps are filled with dirt or cobblestone.
 - The stairs come first. Every trip starts by checking each step's floor, walls and roof, and filling what is open. With stairs still open after a second try, the bot mines nothing below them on that trip.
-- The way into the mine is by the shelter, then down the stairs. The bot never digs a shaft down from the grass.
+- The bot enters its first mine through the shelter and later mines through their entrance houses. The bot never digs a shaft down from the grass.
 - If the stairs are blown apart or filled in while the bot is below, it puts them back as planned from where it stands, a step at a time upward.
 - The stairs go down to just over bedrock. No floor is below y -54.
 
 ## Floors
 
-The first floor is 20 steps down. After that there is a floor every 15 blocks deeper.
+From the shelter the first floor is 20 steps down. In a new mine under an entrance house it's 40 steps down. The next floors are 15 blocks apart until the stairs reach the bottom.
 
 - The room is 3 by 3 and 3 high, ahead of the stairs' end. The stairs end in the middle of its back side, so its middle stays free for the walk from sleeve to sleeve. Gravel or sand that falls into the room is dug out again.
-- Four sleeves leave the room. The left and right ones leave from its middle line. The back one runs along its left row, beside the stairs. The forward one runs along its right row.
-- Every sleeve is 50 blocks long, 1 wide and 3 high. They are dug in this order: forward, right, left, back.
+- A full floor has four tunnels called sleeves. The left and right ones leave from its middle line. The back one runs along its left row, beside the stairs. The forward one runs along its right row.
+- A sleeve runs up to 50 blocks and is 1 wide and 3 high. The bot digs forward first, then right, left and back.
 - A sign on the room's wall names the floor. Floors are numbered by depth, then in the order they were dug: floor 7.1, floor 7.2.
-- A crafting table stands in the room's front-left corner, with a furnace in its back-right corner. The bot crafts and smelts down there, which saves the walk home.
-- Every floor from the second down has a chest. From the fourth floor down there are two.
+- At the far end of the room the bot cuts two niches into the side walls. The crafting table goes on the left and the furnace on the right. A chest fits above each one, leaving the whole room free to walk through.
 
 ## What it digs next
 
-A floor's four sleeves come first. After them comes a way down: forward, then right, then left, then back. The bot looks along each way before digging it. Water, lava, a cave or another part of its own mine on that line blocks it.
+Before it has iron armour, the bot normally digs one sleeve per floor at y 0 or higher and three below y 0. Once it has made a full set of iron armour, it can skip those sleeves and head straight down. At the bottom it digs all four.
+
+For the next flight of stairs the bot looks forward, then right, left and back. The bot looks along each way before digging it. Water, lava, a cave or another part of its own mine on that line blocks it.
 
 With every way down from a floor blocked, the bot tries the same on the floor above. If nothing is left there either, it digs side routes off its lowest floor's sleeves, every 3 blocks, 10 long.
 
-A mine with all of that done is dug out. The next mine starts under an entrance house of its own, a short walk from the old mine's mouth. The old mine stays the bot's mine, with all its floors and chests.
+When the mine runs out of routes, the bot can start a new one. It also looks for a new site once it has dug more than ten separate rooms near the bottom. The new mine has an entrance house of its own. The bot remembers the old stairs and can still fetch supplies from the old chests.
 
 ## Pokeholes
 
@@ -46,6 +47,8 @@ Along every sleeve, every 3 blocks, there is a pokehole on both sides. A pokehol
 Every tunnel is dug from inside itself, sleeve or pokehole. The bot steps back into the last block it dug, then digs the next column from there. No ordinary walk breaks a wall, floor or ceiling block of the mine. Reaching ore it can see is the one case where it may dig through a wall. Afterwards the floor of the sleeves and the room is mended, a block per hole. Pokeholes and roofs are never restored.
 
 ## Ore
+
+For ore the bot chooses a pickaxe that can harvest the block and prefers the highest Fortune level it carries. Without Fortune it prefers a pickaxe without Silk Touch. When two picks give the same drops it compares digging speed. It can smelt intact ore blocks in the mine or take them home to [the workshop](/docs/home/).
 
 - Ore is mined as it is uncovered. After each column of a sleeve or pokehole is dug, every ore block touching it is mined from inside the tunnel, along with the vein behind it. A hole in the floor is filled once its drops are picked up.
 - Ore beside its tunnels is taken too: what shows in the niches of its chests, in the holes that mined ore left and in small air pockets.

@@ -21,6 +21,7 @@ export const metadata = {
     <tr><td><code>src/commands/</code></td><td>One module per thing the owner can ask for, and the one list of them.</td></tr>
     <tr><td><code>src/managers/</code></td><td>Chat in, model calls, the command queue, memory on disk, the stuck watch.</td></tr>
     <tr><td><code>src/skills/</code></td><td>Longer behaviour: getting items, the milestones, the mine, the farm, the home, and <code>endgame/</code>.</td></tr>
+    <tr><td><code>src/building/</code></td><td>Choosing a site, designing buildings, gathering supplies, building and furnishing rooms.</td></tr>
     <tr><td><code>src/planner/</code></td><td>The diary, the goals, the day plan and its runner, spending.</td></tr>
     <tr><td><code>src/roles/</code></td><td>The jobs: one file each, and the runner that starts their shifts.</td></tr>
     <tr><td><code>src/config/</code>, <code>src/schemas/</code></td><td>Settings checked at start, and the Zod schemas for commands and memory.</td></tr>
@@ -57,7 +58,7 @@ Everything the bot does is a task in `core/arbiter.ts`. There is no queue in the
 </table>
 </div>
 
-A task is a `TaskSpec`: a `name`, a `bucket` and a `run` function, plus optional `interrupts`, `resume`, `yields`, `watchProgress`, `maxMs`, `onStart` and `onEnd`. `propose(spec)` hands it in.
+Each `TaskSpec` needs a `name`, a `bucket` and a `run` function. Optional fields include `interrupts`, `urgent`, `resume`, `yields`, `watchProgress`, `maxMs`, `onStart` and `onEnd`. `propose(spec)` hands it in.
 
 - A task in a lower bucket cuts in on the running one. In the same bucket, only one marked `interrupts` does, as when the owner calls the bot.
 - The task cut off gets its `resume` called and goes back to the front of the queue with what's left. Counted work says how far it got with `reportProgress`.
@@ -83,10 +84,10 @@ It returns an `ActionResult`:
 ```ts
 type ActionResult<T = void> =
   | { ok: true; value: T }
-  | { ok: false; reason: FailReason; detail: string };
+  | Failed;
 ```
 
-`FailReason` is a fixed list: `aborted`, `interrupted`, `timeout`, `disconnected`, `unreachable`, `out_of_reach`, `unknown_block`, `not_found`, `no_tool`, `refused`, `reverted`, `forbidden`, `occupied`, `no_support`, `full`, `missing_items`, `error`. Use `describeFailure(result)` to turn one into a chat line.
+[`core/result.ts`](https://github.com/TravnikovDev/Minecraft-GPT/blob/master/src/core/result.ts) defines `Failed` and the full list of reasons. A failure has a `reason` and a `detail`. It can also tell the caller how far the bot got, what item it needs or when to try again. Use `describeFailure(result)` to turn it into a chat line.
 
 The boundary check. `scripts/checkBoundaries.ts` counts direct game-changing calls outside `src/core/`: `bot.dig`, `bot.placeBlock`, `bot.equip`, `bot.chat` and the like, and any use of the pathfinder or combat plugins. Each file has an allowed count, and the count may only go down. `bun run check` fails if you add one.
 
@@ -170,7 +171,7 @@ bun run check   # types, the boundary check and the tests
 
 - Tests never call the model: the test setup puts the spending cap at zero.
 - Tests use throwaway memory files, never a real world's.
-- There are about 75 test files. Pure parts, like geometry, plans and choosing what to store, are tested without a game; `tests/fakeBody.ts` stands in for the bot where one is needed.
+- Tests for geometry, plans and storage run without a game. Where a test needs a bot, `tests/fakeBody.ts` stands in for it.
 
 What tests can't show is checked in a real game. `docs/testing-backlog.md` in the bot's repository lists what still waits for that.
 

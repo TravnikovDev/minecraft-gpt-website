@@ -12,7 +12,7 @@ export const metadata = {
 Ask in chat, in your own words, standing where the work is:
 
 - <span className="chat-line">be my guard</span>
-- <span className="chat-line">be my farmer here, put the wheat in the chest next to me</span>
+- <span className="chat-line">be my farmer here</span>
 - <span className="chat-line">mine iron for me</span>
 - <span className="chat-line">sort my chests</span>
 - <span className="chat-line">build a hut here</span>
@@ -50,7 +50,7 @@ A job is done in shifts: one bounded round of work, then a rest the job sets its
 
 When a shift fails, the bot tells you the reason once and rests before trying again: 30 seconds, then 1, 2, 4, 8 and at most 10 minutes. After three shifts in a row with nothing done it pauses for ten minutes and says so.
 
-## Guard
+<h2 id="guard">Guard</h2>
 
 It follows you 3 blocks behind and fights the hostile mobs that come for you: any within 10 blocks of you that it can see.
 
@@ -110,4 +110,4 @@ It builds one of three things at the spot, block by block:
 
 With `SERVER_AUTOMATION=forbidden` the bot takes no job: asked for one, it tells you the server doesn't allow it. Its own life is off as well, and it does only what you order. See [Getting started](/docs/getting-started/).
 
-<p className="note">Jobs are the newest part of the bot and have had the least play in real games. The numbers on this page are the ones in the code, in <a href="https://github.com/TravnikovDev/Minecraft-GPT/tree/master/src/roles">src/roles</a>.</p>
+<p className="note">The bot keeps the rules for each job in <a href="https://github.com/TravnikovDev/Minecraft-GPT/tree/master/src/roles">src/roles</a>.</p>
