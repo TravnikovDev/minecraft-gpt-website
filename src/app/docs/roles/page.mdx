@@ -22,7 +22,7 @@ The bot answers with what it took on, for example that it's your farmer for whea
 - The place of the job is where you stand when you ask. The farmer, the hauler and the builder need to see you, or they ask you to stand at the spot and say it again.
 - "The chest next to me" is the nearest chest or barrel within 6 blocks of you. Without one it uses the nearest chest it knows.
 - One job at a time. A new job replaces the old one.
-- The job is remembered across restarts.
+- The bot remembers its job across restarts. Say "go live your life" to end the job. The bot stops following you and resumes its own work.
 
 <div className="table-wrap">
 <table>
@@ -43,7 +43,7 @@ Both are answered in code, without the AI model.
 A job is done in shifts: one bounded round of work, then a rest the job sets itself. A shift starts only when there is work, so a farmer with nothing ripe just waits.
 
 - Your orders come first. An order cuts in on a shift; the job goes on afterwards.
-- A job comes before its own life. Between shifts the bot goes on with its [own life](/docs/own-life/).
+- A job comes before its own life. Between shifts the bot can get on with its [own life](/docs/own-life/) if you've left it on.
 - Reflexes pause a shift like any other work. See [Survival and reflexes](/docs/survival/).
 - "stop" ends the shift. The job is kept, and it starts again by itself a minute later. To end the job, say it's off duty.
 - Day and night. The farmer, the hauler and the builder rest from sunset to dawn. The guard and the miner work at night too.

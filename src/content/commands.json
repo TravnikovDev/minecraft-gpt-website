@@ -170,9 +170,8 @@
       "kill 3 sheep",
       "go hunting",
       "hunt some pigs",
-      "Go hunting",
       "Hunt for pigs",
-      "Kill 3 sheep"
+      "Kill the chicken"
     ],
     "parameters": [
       {
@@ -371,8 +370,7 @@
       "Go for a walk",
       "Random movement",
       "Find another spot",
-      "Roam around",
-      "GTFO"
+      "Roam around"
     ],
     "parameters": [
       {
@@ -742,11 +740,11 @@
     "summary": "Answers where something is, from what the bot remembers: where it died, the base, its bed, crafting tables, furnaces, mines and each floor of its mine, its shelter, fields, bridges, portals and what else it built, the chests it knows, or which chest holds an item. At any distance, in every dimension. Answers immediately, even while busy.",
     "examples": [
       "Where's the 4th floor?",
-      "), ",
-      " (what ",
-      "), ",
-      ", ",
-      ", "
+      "Where are your fields?",
+      "Where did you die?",
+      "Where is the base?",
+      "Where's your bed?",
+      "Where are the chests?"
     ],
     "parameters": [
       {
@@ -815,7 +813,6 @@
     "summary": "Says how far the bot is with its milestones (first day: tools, a shelter, food, a bed, chests). Answers immediately.",
     "examples": [
       "What's your progress?",
-      "How far are you?",
       "What are your goals?"
     ],
     "parameters": []
@@ -1157,8 +1154,7 @@
       "What are you doing today?",
       "Skip mining today, get food instead",
       "Let's build up iron today",
-      "Make a new plan",
-      "make a new plan"
+      "Make a new plan"
     ],
     "parameters": [
       {

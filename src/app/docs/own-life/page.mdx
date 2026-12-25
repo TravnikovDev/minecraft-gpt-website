@@ -9,10 +9,10 @@ export const metadata = {
 
 ## How it starts
 
-When the bot joins the game it greets you and waits 30 seconds for an order. With none, it starts on its next milestone.
+By default, the bot greets you if you're online and waits 30 seconds for an order. If you're offline, it waits about 8 seconds for the world to load before starting on its next milestone.
 
-- <span className="chat-line">stay with me</span> turns its own life off. It drops what it was doing for itself and does only what you ask. It remembers this across restarts.
-- <span className="chat-line">go live your life</span> turns it back on.
+- <span className="chat-line">stay with me</span> turns its own life off. It stops working on its milestones and remembers your choice across restarts.
+- <span className="chat-line">go live your life</span> turns it back on. The bot stops following you and ends any [job](/docs/roles/) you gave it.
 - `AUTONOMY=off` in the settings makes "off" the default.
 - With `SERVER_AUTOMATION=forbidden` it never lives its own life. See [Getting started](/docs/getting-started/).
 
@@ -58,9 +58,9 @@ The bot works through these milestones as it gets the tools and supplies it need
   </thead>
   <tbody>
     <tr><td>A mine</td><td>Stairs down from the shelter's back door to a first floor 20 steps below. <a href="/docs/mining/">The mine</a> has the whole plan.</td></tr>
-    <tr><td>Coal</td><td>16 coal, or charcoal when coal is hard to find.</td></tr>
+    <tr><td>Coal</td><td>32 pieces of coal or charcoal in total.</td></tr>
     <tr><td>Torches</td><td>16 torches, topped up when they run low.</td></tr>
-    <tr><td>Iron</td><td>10 raw iron.</td></tr>
+    <tr><td>Iron</td><td>10 pieces of iron in total, counting raw iron and ingots.</td></tr>
     <tr><td>An iron pickaxe</td><td>Smelted and crafted at home.</td></tr>
     <tr><td>A first field <small>extra</small></td><td>A fenced field near home.</td></tr>
     <tr><td>More fields, bridges, a stone shelter <small>spare time</small></td><td>A few more fields, bridges where the walk round water is long, and the shelter's weak blocks swapped for smooth stone.</td></tr>
@@ -76,13 +76,15 @@ The bot works through these milestones as it gets the tools and supplies it need
     <tr><th>Milestone</th><th>What it means</th></tr>
   </thead>
   <tbody>
-    <tr><td>An iron sword, a shield, a water bucket</td><td>What it needs before going deep.</td></tr>
-    <tr><td>Iron armor</td><td>All four pieces, the best one first.</td></tr>
-    <tr><td>Iron tools</td><td>An iron axe and shovel to go with the sword and pickaxe.</td></tr>
+    <tr><td>Iron tools</td><td>A shovel, an axe, a sword and a hoe to go with its pickaxe.</td></tr>
+    <tr><td>A shield and spares</td><td>One shield to carry, a spare shield and two spare iron pickaxes.</td></tr>
+    <tr><td>A water bucket</td><td>Water to put out fires and cool lava.</td></tr>
+    <tr><td>Iron armor</td><td>A chestplate first, then leggings, a helmet and boots.</td></tr>
     <tr><td>A first house</td><td>After 7 game days it can start a small home near the shelter. It can mine diamonds while it waits.</td></tr>
     <tr><td>Diamonds</td><td>Its first three, from the deep floors of the mine.</td></tr>
-    <tr><td>A diamond pickaxe, sword and chestplate</td><td>In that order.</td></tr>
-    <tr><td>Diamond armor</td><td>The other three pieces.</td></tr>
+    <tr><td>Diamond pickaxes</td><td>One for the mine and two spares.</td></tr>
+    <tr><td>Diamond tools</td><td>A shovel, an axe, a sword and a hoe.</td></tr>
+    <tr><td>Diamond armor</td><td>Once it has its tools, it makes a chestplate, leggings, a helmet and boots.</td></tr>
     <tr><td>Home lit farther <small>spare time</small></td><td>The torches around home reach two, then three times as far.</td></tr>
   </tbody>
 </table>
@@ -90,7 +92,7 @@ The bot works through these milestones as it gets the tools and supplies it need
 
 ### 4. The Nether
 
-With a house and diamond armour, the bot can head for the Nether. It builds a portal near home and a base on the other side. It tunnels to a fortress and fights blazes for their rods.
+With a house and diamond armour, the bot can head for the Nether. It builds a portal near home and a base on the other side. It tunnels to a fortress and fights blazes for their rods. Then it looks for a warped forest, where it [hunts Endermen for pearls](/docs/nether-and-end/#ender-pearls).
 
 ### 5. The End and the way home
 
@@ -108,7 +110,7 @@ Extras never hold the ladder up: when one can't be done right now, the next step
 
 ## When a milestone fails
 
-If a milestone fails, the bot tells you the reason and keeps it. The model is asked for a new plan at once, so it can decide what to do about the failure. A job that fails three times is off for the rest of that game day.
+If a milestone fails, the bot tells you what went wrong and records the reason for the [day planner](/docs/day-planner/). It can ask for a new plan. After three failures at the same job, it sets that job aside for the rest of the game day.
 
 Being too hurt or too hungry for the job is a wait. The bot writes it down without counting it, then tries again later.
 
@@ -122,7 +124,7 @@ See [The day planner](/docs/day-planner/).
 
 The bot works on after sunset. The night starts for it when a mob hurts it in the dark. Then it runs home, shuts itself in and uses the time: it puts things away, cooks, smelts, then goes on working in the mine, whose way down is inside the shelter.
 
-It sleeps at least every second night, since phantoms come for a player who stays awake too long. Alone on the server, it usually sleeps each night. It can stay up to hunt for ender pearls. When you go to bed, the bot goes to bed too.
+It sleeps at least every second night, since phantoms come for a player who stays awake too long. Alone on the server, it usually sleeps each night. Before bed it can hunt skeletons for arrows or spiders for string. When you go to bed, the bot goes to bed too.
 
 Once it has built houses, its home is the biggest one. Its bed there is where it spends its nights. From the mine it sleeps in its shelter.
 
@@ -156,4 +158,4 @@ Smaller jobs wait their turn as chores. A chore rises in priority the longer it 
 - A milestone it couldn't do yet, with the reason and when it'll try again. The same reason is said once.
 - News from the work: the place it chose for home, the mine started, a floor deeper, a field made, the first diamond tool.
 
-<p className="note">The ladder is the list in the bot's code, in <a href="https://github.com/TravnikovDev/Minecraft-GPT/blob/master/src/skills/milestones.ts">src/skills/milestones.ts</a>.</p>
+<p className="note">The bot's code lists the <a href="https://github.com/TravnikovDev/Minecraft-GPT/blob/master/src/skills/milestones.ts">milestones</a>, <a href="https://github.com/TravnikovDev/Minecraft-GPT/blob/master/src/skills/mine.ts">ore targets</a> and <a href="https://github.com/TravnikovDev/Minecraft-GPT/blob/master/src/skills/curriculum.ts">rules for choosing what to do next</a>.</p>

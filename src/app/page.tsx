@@ -186,7 +186,7 @@ const SHOWCASE: Showcase[] = [
   {
     id: "eyes-of-ender",
     title: "It hunts blazes and Endermen",
-    text: "In a Nether fortress, it blocks fireballs with its shield and strikes when a blaze flies close. At night, it looks an Enderman in the eye to lure it within reach of its sword.",
+    text: "In a Nether fortress, it blocks fireballs with its shield and strikes when a blaze flies close. In a warped forest, it catches an Enderman's eye and ducks under a low roof to fight it.",
     image: "/images/world/blazes-and-endermen.webp",
     width: 1160,
     height: 1017,
@@ -290,7 +290,7 @@ const FEATURES: Feature[] = [
     icon: GiReturnArrow,
     iconColor: "text-[#3BABE7]",
     title: "It goes back for its gear",
-    text: "When it dies, it remembers the spot and tries to get its things back before they disappear.",
+    text: "It remembers where it died. It goes back for valuable gear and can leave a cheap pickaxe behind if the trip is too dangerous.",
     href: "/docs/survival/#recovery",
   },
   {
@@ -305,8 +305,8 @@ const FEATURES: Feature[] = [
 // What a parent will want to know first
 const FOR_PARENTS = [
   { title: "It listens to one player", text: "The bot obeys the chat of its owner only, and ignores everyone else." },
-  { title: "You set the spending limit", text: "You set a monthly limit for OpenAI. The bot adds up the cost after each request and stops sending new ones when it reaches the limit." },
-  { title: "It runs on your computer", text: "It joins your own world or your server as one more player. On a public server, check that bots are allowed." },
+  { title: "You set the spending limit", text: "The bot checks your monthly total before each request and stops once it reaches your limit. The last request can take it over." },
+  { title: "It runs on your computer", text: "The bot joins your world as another player. For some tasks, it sends chat messages and details about the game to OpenAI." },
   { title: "It's open source", text: "All of its code is public and free to read, change and share." },
   { title: "Setting it up needs a grown-up, for now", text: "Today it's started from a terminal. An app you just install and open is on the way." },
 ];
@@ -560,8 +560,8 @@ const MinecraftBotLanding = (): React.JSX.Element => (
       <div className="max-w-5xl mx-auto">
         <h2 className="text-3xl font-bold mb-4 text-center text-[#E7A83B]">For parents</h2>
         <p className="mb-10 text-center text-lg text-gray-300 max-w-3xl mx-auto">
-          Minecraft-GPT is a free, open-source helper for Minecraft Java Edition. It plays by the game&apos;s own
-          rules, like any other player.
+          Minecraft-GPT is free and open source. It plays Minecraft Java Edition with you. OpenAI charges for
+          requests the bot makes with your API key. Check that your server allows bots before it joins.
         </p>
 
         <div className="grid md:grid-cols-2 gap-6">

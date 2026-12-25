@@ -13,9 +13,9 @@ The owner is the player named in the `OWNER_USERNAME` setting. Chat from anyone 
 
 You can write in public chat or whisper to it. It answers on the channel you used. You can start a message with its name, like <span className="chat-line">MinecraftGPT, stop</span>, but you don't have to.
 
-## Words it answers at once
+## Phrases the bot recognizes
 
-These are handled in code, without the AI model. They work instantly, and they keep working when the model can't be reached or the month's spending cap is used up.
+You can use these phrases even when OpenAI is unavailable or you've reached your monthly limit.
 
 <div className="table-wrap">
 <table>
@@ -27,14 +27,14 @@ These are handled in code, without the AI model. They work instantly, and they k
     <tr><td><span className="chat-line">come</span></td><td>Walks to you. Also "come here", "come back".</td></tr>
     <tr><td><span className="chat-line">follow me</span></td><td>Follows you until you say stop.</td></tr>
     <tr><td><span className="chat-line">status</span></td><td>Says what it's doing right now, with the version it runs. Also "what are you doing?".</td></tr>
-    <tr><td><span className="chat-line">where are you?</span></td><td>Names the place: its house, its shelter, a field, a bridge, which floor of its mine.</td></tr>
+    <tr><td><span className="chat-line">where are you?</span></td><td>Names the place and gives its coordinates. "How far are you?" also gives the distance if it can see you.</td></tr>
     <tr><td><span className="chat-line">come to 505 67 -1085</span></td><td>Walks to those coordinates.</td></tr>
     <tr><td><span className="chat-line">go to the Nether</span></td><td>Uses its portal. In the Nether, "go home" brings it back.</td></tr>
     <tr><td><span className="chat-line">go for blaze rods</span></td><td>Packs at home for the trip to the fortress.</td></tr>
     <tr><td><span className="chat-line">check this chest</span></td><td>Comes over to look in the chest near you.</td></tr>
     <tr><td><span className="chat-line">I got your things</span></td><td>Stops looking for its lost gear.</td></tr>
     <tr><td><span className="chat-line">what did you do today?</span></td><td>Reads you its diary for the day.</td></tr>
-    <tr><td><span className="chat-line">what's your plan?</span></td><td>Tells you its plan for the day.</td></tr>
+    <tr><td><span className="chat-line">what's your plan?</span></td><td>Reads its current plan without calling OpenAI. If it has no plan and planning is enabled, it can ask OpenAI to make one.</td></tr>
     <tr><td><span className="chat-line">what's your job?</span></td><td>Says which job it has.</td></tr>
     <tr><td><span className="chat-line">you're off duty</span></td><td>Ends its job.</td></tr>
     <tr><td><span className="chat-line">how much have you spent?</span></td><td>Says what the AI model has cost this month, against your cap.</td></tr>
@@ -64,9 +64,11 @@ The [command reference](/docs/commands/) lists everything it can do.
 
 ## Its own life
 
-When it joins the game it says hello, tells you where it is on its way, then comes over. It waits 30 seconds for an order. With none, it starts living its own life, working toward its next milestone. When you go to bed, it goes to bed too.
+If you're online when the bot joins, it says hello and tells you how far it's gotten. For example, it can tell you how many more pearls it needs to start looking for the stronghold. If it can see you, it comes over to ask if you need help.
 
-- <span className="chat-line">stay with me</span> turns its own life off. It then does only what you ask.
-- <span className="chat-line">go live your life</span> turns it back on.
+By default it waits 30 seconds for your orders. If you're offline, it waits about 8 seconds for the world to load before getting to work. When you go to bed, it goes to bed too.
+
+- <span className="chat-line">stay with me</span> pauses its own work. If you gave it a [job](/docs/roles/), say "you're off duty" to end that too.
+- <span className="chat-line">go live your life</span> turns its own life back on. It stops following you and ends any job you gave it.
 
 On a server that doesn't allow bots to act on their own, set `SERVER_AUTOMATION=forbidden`. It then never starts its own life or a job, and does only what you ask. See [Getting started](/docs/getting-started/).

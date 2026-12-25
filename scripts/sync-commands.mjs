@@ -22,9 +22,22 @@ const title = (name) => {
   return words[0].toUpperCase() + words.slice(1);
 };
 
-/** Quoted phrases of a text that read as something an owner might say (not single field values like "bed"). */
-const quoted = (text) =>
-  [...text.matchAll(/"([^"\n]{2,90})"/g)].map((m) => m[1]).filter((q) => q.includes(" ") || /^[A-Z]/.test(q));
+/** Keep chat phrases and single-word commands such as "Stop". */
+function examplesOf(name, description) {
+  const examples = new Map();
+  // Match every pair before filtering. Even "4" in a floor argument has two quotes.
+  for (const [, text] of description.matchAll(/"([^"\n]*)"/g)) {
+    const phrase = text.trim();
+    if (phrase.length > 90 || !/^[A-Za-z]/.test(phrase)) continue;
+    if (!phrase.includes(" ") && !/^[A-Z][a-z]+$/.test(phrase)) continue;
+    const key = phrase.toLowerCase();
+    // The chat gateway always routes this question to TellLocation.
+    if (name === "Progress" && key === "how far are you?") continue;
+    if (!examples.has(key)) examples.set(key, phrase);
+    if (examples.size === 6) break;
+  }
+  return [...examples.values()];
+}
 
 /** What the command does: the description up to its examples, cut at a sentence end when long. */
 function summaryOf(description) {
@@ -91,7 +104,7 @@ for (const name of names) {
     continue;
   }
   const description = literal(source, at.index + at[0].length, at[1]).trim();
-  commands.push({ name, title: title(name), summary: summaryOf(description), examples: quoted(description).slice(0, 6), parameters: parameters(source) });
+  commands.push({ name, title: title(name), summary: summaryOf(description), examples: examplesOf(name, description), parameters: parameters(source) });
 }
 
 mkdirSync(dirname(outFile), { recursive: true });

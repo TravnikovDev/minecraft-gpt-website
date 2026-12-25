@@ -32,7 +32,7 @@ export const metadata = {
 ## From a chat line to an action
 
 1. `index.ts` listens for chat and whispers and passes them to `handleChat` in `managers/chatGateway.ts`. Anyone but the owner is ignored.
-2. `tryFastPath` answers a fixed set of phrases in code: stop, come, follow me, status, coordinates, the diary, the plan, spending, the job. No model call.
+2. `tryFastPath` recognizes common phrases such as "stop", "come" and "what's your plan?" without asking the model to choose a command. The `Plan` command reads an existing plan locally. If there's no plan and planning is enabled, it can request one from OpenAI.
 3. Anything else goes to `managers/aiManager.ts`, which sends it to the model with the recent conversation, a line about the bot's state, and every command as a strict tool.
 4. Each tool call the model returns becomes a command. A few answer at once; the rest go through `queueCommand` in `managers/actionManager.ts`, which proposes a task to the arbiter.
 5. The arbiter runs the task: the command's `execute` calls actions, the actions call primitives, and the command speaks through the narrator.
@@ -58,10 +58,12 @@ Everything the bot does is a task in `core/arbiter.ts`. There is no queue in the
 </table>
 </div>
 
-Each `TaskSpec` needs a `name`, a `bucket` and a `run` function. Optional fields include `interrupts`, `urgent`, `resume`, `yields`, `watchProgress`, `maxMs`, `onStart` and `onEnd`. `propose(spec)` hands it in.
+Each `TaskSpec` needs a `name`, a `bucket` and a `run` function. Optional fields include `interrupts`, `urgent`, `resume`, `yields`, `waitsTurn`, `watchProgress`, `maxMs`, `onStart` and `onEnd`. `propose(spec)` hands it in.
 
-- A task in a lower bucket cuts in on the running one. In the same bucket, only one marked `interrupts` does, as when the owner calls the bot.
-- The task cut off gets its `resume` called and goes back to the front of the queue with what's left. Counted work says how far it got with `reportProgress`.
+- A lower bucket number usually means higher priority. A task marked `waitsTurn` waits for the current task to finish.
+- Routine `Upkeep` waits while a `Self` task runs, unless the upkeep is `urgent` or the running task yields.
+- In the same bucket, a new task can take over if it sets `interrupts` or the current task sets `yields`. Following the owner yields to the next order.
+- If the interrupted task has a `resume` function, the arbiter calls it. If it returns a task, that task goes to the front of the queue. Tasks can record how much work they finished with `reportProgress`.
 - "stop", a stuck task and a task past its `maxMs` are cancelled without a resume.
 - Inside a task, check `isCommandCancelled()` in loops.
 
@@ -102,7 +104,7 @@ Everything the bot says goes through `core/narrator.ts`. Don't call `bot.chat`.
   </thead>
   <tbody>
     <tr><td><code>reply(text)</code></td><td>An answer to the owner.</td><td>Never dropped. Goes back on the channel the owner used.</td></tr>
-    <tr><td><code>report(text)</code></td><td>How a task ended.</td><td>The same line isn't repeated within 30 seconds. Held while the owner is offline.</td></tr>
+    <tr><td><code>report(text)</code></td><td>How a task ended.</td><td>The bot suppresses repeats for 30 seconds. When the owner joins, the bot drops old reports and greets them with its current progress.</td></tr>
     <tr><td><code>chatter(text, topic)</code></td><td>Running commentary.</td><td>The newest line per topic wins. Dropped when the task ends.</td></tr>
   </tbody>
 </table>

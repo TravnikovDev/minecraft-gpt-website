@@ -55,7 +55,7 @@ On each floor of [the mine](/docs/mining/) the bot cuts spaces into the walls fo
 
 The bot can start its first house after 7 game days. It finishes this small home beside the shelter before heading to the Nether. For the next regular building it waits at least 20 game days and checks how full its storage is. More than half the slots in the shelter and homes together must be in use.
 
-- Each building has a job. There are homes, a smithy, a smelting house, a workshop, a storehouse, a library, a watchtower, a castle for its valuables. The bot picks what it lacks most, placing it near what it serves.
+- Each building has a job. There are homes, a smithy, a smelting house, a workshop, a storehouse, a library, a watchtower and a treasury for its valuables. The bot picks what it lacks most, placing it near what it serves.
 - It designs the building itself. A stronger AI model draws the building for the place, from what the bot has in stock. A second drawing adds the furniture, with a garden round the walls. No two come out the same.
 - Before the first layer it clears the space round the plot, fells the trees on it and levels the ground.
 - It builds layer by layer, then furnishes the rooms: a bed, chests, barrels, lights, paintings.
@@ -97,9 +97,9 @@ What stays on it: tools, weapons, armor, the shield, buckets, food, torches, and
 
 What goes in the chests: the bulk beyond those amounts, and half of everything else. Armor no better than what it wears is stored. Wooden tools it has outgrown are burned as fuel.
 
-There's no sorting at home: it fills the nearest chest with room, then the next. Sorting chests by kind is the [hauler's job](/docs/roles/).
+The bot usually fills the nearest chest with room. If it has a treasury nearby, it puts valuables there first. You can also give it a [hauler's job](/docs/roles/) to sort your chests by kind.
 
-The shelter gets no chests beyond its own places for them. Once those are nearly full, the bulky stock moves to the chests of its buildings. The bot keeps limits for cheap things. What is over a limit is thrown away, far from where it walks. Cobblestone is never thrown away.
+When the shelter's chests are nearly full, the bot moves bulky supplies to its other buildings. It looks first for a chest that already holds the same items, then for the nearest one with room. When it has more than 2,560 blocks of cobblestone in storage, it can drop the surplus well away from its paths.
 
 A full bag in the middle of a job is emptied into a chest it knows. With none near, it crafts a chest, places it out of the way and tells you.
 
@@ -145,9 +145,9 @@ It looks at the fields every few minutes while above ground. When enough crops a
 
 <h2 id="animals">Raising animals</h2>
 
-Once it has two fields, it builds a fenced pen for each kind of animal it finds nearby. It looks for chickens first, then sheep, cows, pigs and rabbits. The [builder](/docs/roles/) can make a pen for you too.
+Once it has two fields, the bot looks for pairs of animals nearby. It builds a separate pen for each kind. It usually starts with chickens, then looks for sheep, cows, pigs and rabbits. When it needs leather for [library books](#library), it can choose cows or rabbits for the next pen. The [builder](/docs/roles/) can make a pen for you too.
 
-The bot holds out food to lead a pair through the gate. It uses seeds for chickens and wheat for cows and sheep. It feeds the adults in pairs so they breed. When the pen fills up, it takes only the extra adults for meat, leather or feathers.
+The bot holds out food to lead animals through the gate. It uses seeds for chickens and wheat for cows and sheep. Before breeding a pair, it checks that it has enough food for both adults. When it needs arrows to [fight blazes](/docs/nether-and-end/#blaze-rods), it breeds chickens first for their feathers. It leaves the young alone and takes only the extra adults for meat, leather or feathers.
 
 <h2 id="fishing">Fishing</h2>
 
@@ -175,4 +175,4 @@ It also cuts down the trees right around its entrance, and closes the doors it o
 
 On a server with protected land the bot notices when its blocks keep being put back, and stays away from that patch for a while.
 
-<p className="note">The numbers on this page are the ones in the bot's code: <a href="https://github.com/TravnikovDev/Minecraft-GPT/blob/master/src/actions/building.ts">building.ts</a>, <a href="https://github.com/TravnikovDev/Minecraft-GPT/blob/master/src/skills/farm.ts">farm.ts</a>, <a href="https://github.com/TravnikovDev/Minecraft-GPT/blob/master/src/skills/roads.ts">roads.ts</a>, <a href="https://github.com/TravnikovDev/Minecraft-GPT/blob/master/src/skills/bridge.ts">bridge.ts</a>. The buildings are in <a href="https://github.com/TravnikovDev/Minecraft-GPT/tree/master/src/building">src/building</a>.</p>
+<p className="note">The bot's rules for its home are in <a href="https://github.com/TravnikovDev/Minecraft-GPT/blob/master/src/actions/building.ts">building.ts</a>, <a href="https://github.com/TravnikovDev/Minecraft-GPT/blob/master/src/skills/farm.ts">farm.ts</a>, <a href="https://github.com/TravnikovDev/Minecraft-GPT/blob/master/src/skills/pens.ts">pens.ts</a>, <a href="https://github.com/TravnikovDev/Minecraft-GPT/blob/master/src/skills/roads.ts">roads.ts</a> and <a href="https://github.com/TravnikovDev/Minecraft-GPT/blob/master/src/skills/bridge.ts">bridge.ts</a>. Storage limits are in <a href="https://github.com/TravnikovDev/Minecraft-GPT/blob/master/src/core/limits.ts">limits.ts</a>. The buildings are in <a href="https://github.com/TravnikovDev/Minecraft-GPT/tree/master/src/building">src/building</a>.</p>

@@ -24,7 +24,7 @@ The trip is part of [its own life](/docs/own-life/). Once it has diamond armour 
     <tr><td>A base in the Nether</td><td>A room round the far side of the portal, with doors.</td></tr>
     <tr><td>A Nether fortress</td><td>Found by its nether bricks, then reached by a tunnel.</td></tr>
     <tr><td>Blaze rods</td><td>8 of them, from the fortress's blaze spawner.</td></tr>
-    <tr><td>Ender pearls</td><td>From Endermen in the Overworld or a warped forest in the Nether.</td></tr>
+    <tr><td>Ender pearls</td><td>From Endermen in a warped forest in the Nether.</td></tr>
     <tr><td>Eyes of ender</td><td>Made at home from the pearls and the rods.</td></tr>
     <tr><td>The stronghold</td><td>The bot follows the eyes and digs down to the portal room.</td></tr>
     <tr><td>A shortcut home</td><td>A covered route through the Nether, checked both ways.</td></tr>
@@ -71,7 +71,7 @@ On the far side the bot builds a base round its portal before anything else. Whe
 - For a tunnelling trip the bot packs iron armour with two pieces of gold so piglins leave it alone. On the shortcut to the stronghold it wears a gold helmet with its fighting gear.
 - It follows its own tunnels and covered paths to the fortress. It remembers the way back to the portal.
 - It keeps off lava, crossing a lava lake only on a floor of its own strong blocks.
-- It turns back when hurt, when out of food, or after 15 minutes.
+- It usually turns back after 15 minutes, or sooner if it gets hurt or runs out of food. On a finished hunting platform in a warped forest, it can stay for another shift.
 - Nothing of its own cuts in on a Nether trip, apart from starving and the reflexes.
 
 ## The tunnel to the fortress
@@ -109,11 +109,11 @@ If the bot dies in the Nether, it doesn't walk back at once. Its next trip picks
 
 <h2 id="ender-pearls">Hunting Endermen for pearls</h2>
 
-At night the bot looks for Endermen in the Overworld. It looks one in the eye to draw it close, fights it with its sword and picks up any pearl it drops.
+After collecting blaze rods, the bot searches for a warped forest from its Nether tunnels. It hunts Endermen only in this biome, day or night. It builds a platform with a low roof and a way down to the forest floor.
 
-The bot can also hunt from a platform with a low roof. It steps out to catch an Enderman's eye, then ducks back under cover. The Enderman is too tall to follow, so the bot can strike from underneath.
+The bot walks out among the trees and looks an Enderman in the eye. As soon as the Enderman gives chase, the bot runs back under the roof. The Enderman is too tall to follow. The bot blocks its blows with a shield, strikes with its sword and collects any pearls when the way is clear.
 
-If the bot still needs pearls after it has checked the shortcut to the stronghold, it searches for a warped forest from its Nether tunnels. It can hunt there during the day too.
+The bot can start its stronghold search with six Eyes of Ender. It counts the eyes and pearls it already has together. For example, if it has two eyes and one pearl, it hunts for three more pearls.
 
 ### Making Eyes of Ender
 
@@ -141,6 +141,8 @@ It digs stairs down from dry land. If the eye dives out at sea, the bot comes ba
 ## A shortcut to the stronghold
 
 The bot builds a Nether portal in a sheltered spot inside the stronghold. From its base in the Nether it digs a covered tunnel to the matching portal. It checks the trip in both directions before taking its best gear through.
+
+Once the shortcut works both ways, the bot checks how many eyes it still needs for the empty frames. If it needs more pearls, it returns to the warped forest to hunt.
 
 Back in the portal room, it fills the lava pools with stone, including the lava under the frame. It fits an eye into each empty frame and checks that the portal has opened.
 

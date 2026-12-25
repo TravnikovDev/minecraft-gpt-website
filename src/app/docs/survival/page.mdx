@@ -23,8 +23,8 @@ Saying <span className="chat-line">stop</span> also ends a fight and keeps the f
     <tr><th>Danger</th><th>When it starts</th><th>What the bot does</th></tr>
   </thead>
   <tbody>
-    <tr><td>Creeper</td><td>One in sight within 9 blocks by day, 16 at night.</td><td>With a sword or an axe it walks up, hits and steps back after each hit. It runs instead when it has no weapon, when its health is under half, or when the creeper is hissing right beside it.</td></tr>
-    <tr><td>No air</td><td>Under water with about 9 seconds of air left.</td><td>Finds a way to the surface and swims up, or sideways from under a ceiling. With no way out it digs through the block overhead. After coming up twice in a short time it swims for dry land.</td></tr>
+    <tr><td>Creeper</td><td>One in sight within 9 blocks by day or 12 at night. At night, the range grows to 16 blocks when the bot has fewer than 5 hearts.</td><td>With a sword or an axe it walks up, hits and steps back after each hit. It runs instead when it has no weapon, when its health is under half, or when the creeper is hissing right beside it.</td></tr>
+    <tr><td>No air</td><td>Under water with about 9 seconds of air left.</td><td>It swims up or finds a way out from under a ceiling. If air is more than 6 blocks away or the way is blocked, it can place a door underwater and breathe in the air pocket. If trapped, it can dig through the block overhead.</td></tr>
     <tr><td>Lava</td><td>The moment it touches lava.</td><td>Heads for the nearest ground with no lava beside it. Still burning, it goes to water, or pours its own water bucket at its feet.</td></tr>
     <tr><td>Buried</td><td>Its head is inside gravel, sand, dirt or stone.</td><td>Digs the block out at once.</td></tr>
     <tr><td>Attacked</td><td>A hostile mob within 3.5 blocks by day or 8 at night, anything close after it was hurt, or an archer in sight.</td><td>Fights back with its best sword or axe.</td></tr>
@@ -37,7 +37,7 @@ Saying <span className="chat-line">stop</span> also ends a fight and keeps the f
 - It fights the game's hostile mobs with its best sword. Its shield is up in a fight, also against archers between their shots. In the Nether it shoots blazes with a bow.
 - It leaves neutral mobs alone unless they hurt it: piglins, zombified piglins, wolves, bees and the like. Spiders in daylight are left alone too. Iron golems are never fought.
 - It defends you when a hostile mob attacks.
-- For pearls it hunts Endermen in the Overworld and in warped forests in the Nether.
+- It hunts Endermen for pearls only in [warped forests in the Nether](/docs/nether-and-end/#ender-pearls). Elsewhere it can defend itself if one attacks.
 - It only goes for mobs that can reach it. Shut in its shelter, it ignores what's outside.
 - It doesn't chase flying mobs. One that comes within reach gets a swing.
 - A fight ends when the mob is dead, has run 14 blocks off or is out of sight. A mob it can't get to in 30 seconds is left alone for a minute.
@@ -49,8 +49,6 @@ When the bot runs short of arrows, it hunts skeletons. It raises its shield as i
 
 If a zombie gets close, the bot fights it too. A zombie can drop a carrot, though it rarely does. The bot can plant that carrot in [one of its fields](/docs/home/#fields).
 
-Once it has diamond gear, it can hunt Endermen for the pearls it needs to [make Eyes of Ender](/docs/nether-and-end/#ender-pearls).
-
 ## In the End
 
 Here the bot avoids looking Endermen in the eye. If one attacks, the bot tries to stand in water from its bucket with its shield up. It leaves the Enderman behind as soon as it can. When the dragon breathes out a purple cloud, the bot runs clear of it.
@@ -59,7 +57,7 @@ The [dragon fight](/docs/nether-and-end/) takes the bot to the towers first, the
 
 ## Food
 
-It eats when its hunger bar is at 14 of 20 or lower, or when its health is at half or lower. It picks the most filling food it carries.
+The bot usually eats when its hunger bar drops to 14 out of 20. It can eat sooner to heal. At half health or less it prefers food that keeps it full longer.
 
 - It eats between two moves of its job. Starving or badly hurt, it stops and eats at once.
 - Rotten flesh is eaten only with nothing better on it. Poisonous food only when it's starving.
@@ -104,7 +102,7 @@ Waiting to heal or to eat is written in its diary as a wait, never as a failure.
 
 ## The night
 
-The bot works on after sunset. It usually sleeps every night when alone. A pearl hunt can keep it up at night. When you go to bed, it does too. The night routine starts when a mob hurts it after dark.
+The bot works on after sunset. It usually sleeps every night when alone. It can go out for arrows or string before bed. When you go to bed, it does too. The night routine starts when a mob hurts it after dark.
 
 1. It mends its shelter, or digs one if it has none, and runs home.
 2. It shuts itself in.
@@ -115,13 +113,13 @@ This is part of its own life, so it doesn't happen while its own life is off. Se
 
 <h2 id="recovery">After a death</h2>
 
-It remembers where it died and how much it was carrying, even across a restart. When it comes back to life it goes for its things without being asked:
+It remembers where it died and what it dropped, even across a restart. It goes back for valuable gear on its own. For cheaper items it waits for daylight and only goes if the spot is out in the open and it hasn't died nearby recently. It stays away from ocean monuments and stops after three attempts.
 
-1. It sets off at once. On the way it takes what its chests near by give it: a sword, a pickaxe, armour, food. It never waits for gear.
+1. It sets off with whatever gear it can pick up on the way. It checks nearby chests for a sword, a pickaxe, armour and food.
 2. It walks back to the place. If it died in its mine it goes down through the mine.
 3. It picks up what's lying there, the things worth the most first, then tells you what it got back.
 
-Dropped things vanish after five minutes in loaded land, so the trip is given up once that time has passed. After a death in lava it doesn't go back: everything burned. Things lost in the Nether are picked up on its next trip there.
+Dropped items disappear after five minutes while the area is loaded. The bot skips the trip if its gear burned in lava. For items lost in the Nether it waits until its next trip there.
 
 ### Getting its gear back in the End
 
@@ -130,7 +128,8 @@ The bot sets its spawn at the stronghold bed before crossing. Once it knows the 
 ## What it keeps away from
 
 - Ocean monuments: it stays 90 blocks off, leaving at once when it sees a guardian.
-- Pillager patrols: it keeps 20 blocks off without hitting first. A patrol that blocks its way for over a minute is fought, unless villagers are near.
+- It gives pillager patrols 20 blocks of space. If a patrol blocks its way for over a minute, it fights back unless villagers are near.
+- If the bot gets Bad Omen, it can milk a nearby cow and drink the milk to prevent a raid. It checks that the effect has gone before setting out again for ore, sand or clay.
 - Sculk sensors and shriekers: nothing is dug within 16 blocks of one.
 - Deep water: with no boat it swims 10 blocks at most, going round on land for anything longer.
 - Dark caves, deep pits, steps beside lava, powder snow, jumps over deep gaps.

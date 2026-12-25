@@ -23,12 +23,11 @@ export default function CommandsPage(): React.JSX.Element {
     <article className="doc">
       <h1>Command reference</h1>
       <p className="lede">
-        Everything you can ask the bot to do: {list.length} commands. You don&apos;t type their names. You say what
-        you want in chat, in your own words, and the AI model picks the command and fills in its details.
+        The bot knows {list.length} commands. Say what you want in chat, in your own words. The bot recognizes
+        common phrases itself. For other messages, it asks the AI model to choose a command.
       </p>
       <p className="note">
-        This page is made from the bot&apos;s own command definitions, so the descriptions are the ones the model
-        reads. The phrases are examples; other wordings work too. See{" "}
+        These descriptions and examples come from the bot&apos;s command definitions. Other wordings work too. See{" "}
         <Link href="/docs/talking/">Talking to the bot</Link> for who it listens to.
       </p>
 
